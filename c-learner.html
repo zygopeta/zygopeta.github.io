@@ -68,6 +68,21 @@
   .quizx .opt:disabled{cursor:default;opacity:1}
   .quizx .exp{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #e0d5ae;font-size:14px;color:#6b5d33}
   .quizx .exp.show{display:block}
+  /* ===== 知识点清单 / 深入折叠 ===== */
+  .klist{background:#f7f9ff;border:1px solid #e0e7f8;border-left:5px solid var(--brand);border-radius:12px;padding:14px 18px 12px;margin:16px 0}
+  .klist h4{margin:0 0 8px;font-size:15px;color:#2b3ab5}
+  .klist ul{margin:0;padding-left:20px}
+  .klist li{margin:6px 0;font-size:14.7px;color:#2a3245;line-height:1.7}
+  .klist li b{color:#1c2333}
+  .klist li code{background:#eef1fa;border:1px solid #dfe5f3;border-radius:5px;padding:1px 6px;font-family:Consolas,monospace;font-size:.88em;color:#2b3ab5}
+  .fold{margin:16px 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .fold summary{cursor:pointer;padding:11px 16px;font-weight:700;font-size:14.5px;background:#f7f9ff;color:#2b3ab5;list-style:none}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::before{content:"▸ ";color:var(--brand)}
+  .fold[open] summary::before{content:"▾ "}
+  .fold .foldbody{padding:6px 18px 12px;font-size:14.5px;color:#2a3245;line-height:1.75}
+  .fold .foldbody p{margin:9px 0}
+  .fold .foldbody code{background:#eef1fa;border-radius:5px;padding:1px 6px;font-family:Consolas,monospace;font-size:.88em;color:#2b3ab5}
   /* ===== 交互组件 ===== */
   .wg{background:#0f1526;border-radius:15px;padding:16px;margin:18px 0;color:#dbe4f6;box-shadow:0 8px 22px rgba(12,17,34,.3)}
   .wg .wg-title{font-size:13px;letter-spacing:1px;color:#8fa2cc;margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -864,6 +879,67 @@ int main(void)               /* 2: 程序的大门，从这里开始执行 */
       ]},
       { t:"warn", h:"新手三大高频翻车：① 用了中文标点 <code>；（）“”</code>（输入法切全角了）；② 漏分号；③ printf 拼成 printF。报错时优先检查这三样。" },
       { t:"quiz", q:"printf 输出后想让下一次输出换到新的一行，需要什么？", opts:["在 printf 后加一个空格","字符串末尾加 \\n","再写一个 printf 就自动换行","按回车键"], ans:1, exp:"\\n 是转义字符，代表『换行』这一动作。printf 不会自动换行，按回车更是不影响输出内容——程序里的换行必须由 \\n 完成。" }
+    ]},
+    { id:"c1s5", title:"程序的三层结构：预处理 → 函数 → 语句", blocks:[
+      { t:"p", h:"把 Hello World 放大看，任何 C 程序都由三层套起来：<b>预处理指令</b>（# 开头，编译前先处理）→ <b>函数</b>（装步骤的盒子）→ <b>语句</b>（一条条具体动作，以分号结尾）。先建立这个层次感，后面读几百行的代码才不会迷路。" },
+      { t:"code", cap:"一个稍完整的程序：把三层都标出来", c:`#include <stdio.h>        /* ① 预处理：把工具箱说明书搬进来 */
+#define NAME "同学"       /* ① 预处理：定义宏，编译前做文本替换 */
+
+int square(int x)        /* ② 函数：square 是自定义零件 */
+{
+    return x * x;        /* ③ 语句：算完把结果交回去 */
+}
+
+int main(void)           /* ② 函数：主函数，程序唯一入口 */
+{
+    int n = 7;           /* ③ 语句：定义变量 */
+    printf("你好，%s\\n", NAME);          /* ③ 语句：调用函数 */
+    printf("%d 的平方是 %d\\n", n, square(n));
+    return 0;            /* ③ 语句：结束 */
+}` },
+      { t:"list", h:"三层速记", items:[
+        "<b>预处理指令</b>：写在文件顶部、以 <code>#</code> 开头，<b>不是 C 语句、不加分号</b>。<code>#include</code> 复制声明、<code>#define</code> 做文本替换。",
+        "<b>函数</b>：C 程序的基本积木。所有动作都必须写在某个函数里，函数外面只能放声明、宏、全局变量。",
+        "<b>语句</b>：以 <code>;</code> 结尾的一次动作；<code>{ }</code> 把多条语句捆成一块（复合语句），函数体本身就是一块。",
+        "<b>执行顺序</b>：永远从 <code>main</code> 第一条语句开始，遇到函数调用才跳过去，返回后接着往下走。"
+      ]},
+      { t:"table", head:["报错关键词","含义","优先检查"], rows:[
+        ["<code>expected ';' </code>","少分号","上一行末尾"],
+        ["<code>expected declaration</code>","多/少大括号、中文标点","全角符号；<code>{ }</code> 配对"],
+        ["<code>undeclared identifier</code>","名字没定义或拼错","变量名大小写、是否忘了声明"],
+        ["<code>undefined reference to 'main'</code>","没有 main 或拼成 mian","主函数名"],
+        ["<code>stray '\\xxx' in program</code>","混进了中文/全角字符","输入法切回半角重新敲"]
+      ]},
+      { t:"tip", h:"第一次编译报错别慌，<b>从第一条错误开始改</b>（后面几十条往往是连锁反应），改完一条重新编译一次。报错行号指向的常常是『错误被发现的地方』，真正写错的可能在前一行。" }
+    ]},
+    { id:"c1s6", title:"标识符、关键字与写代码的手感", blocks:[
+      { t:"p", h:"给变量、函数起名字，用的是<b>标识符</b>。规则不多但必须记牢，考试爱考：" },
+      { t:"table", head:["规则","合法示例","非法示例"], rows:[
+        ["只能由字母、数字、下划线组成","<code>score</code>、<code>_tmp</code>","<code>a-b</code>（减号）"],
+        ["不能以数字开头","<code>s2</code>","<code>2s</code>"],
+        ["区分大小写","<code>Sum</code> 和 <code>sum</code> 是两个变量","—"],
+        ["不能用关键字","<code>count</code>","<code>int</code>、<code>if</code>、<code>return</code>"],
+        ["见名知意（不是语法，是职业习惯）","<code>student_count</code>","<code>a1</code>、<code>aaa</code>"]
+      ]},
+      { t:"code", cap:"注释的两种写法 + 好风格长什么样", c:`/* 块注释：可以跨多行
+   解释一段算法或函数的用途时用 */
+int total = 0;          // 行注释：C99 起支持，短说明用它
+
+/* 好风格：缩进 4 空格、运算符两侧留空、一行只做一件事 */
+for (int i = 0; i < n; i++) {
+    if (score[i] >= 60) {
+        total += score[i];
+    }
+}` },
+      { t:"list", h:"32 个关键字（C89，混个眼熟即可）", items:[
+        "类型相关：<code>char short int long float double signed unsigned void</code>",
+        "构造类型：<code>struct union enum typedef</code>",
+        "存储类别：<code>auto register static extern const volatile</code>",
+        "流程控制：<code>if else switch case default for while do break continue goto return</code>",
+        "其他：<code>sizeof</code>。C99 之后还新增了 <code>_Bool _Complex _Imaginary inline restrict</code> 等。"
+      ]},
+      { t:"warn", h:"注释不会被编译，但<b>别写『这行是给 i 加 1』这种废话</b>。好注释解释『为什么这么做』，坏注释复述『这行在干什么』。另外块注释 <code>/* ... */</code> 不能嵌套，里面再套一个就会提前结束。" },
+      { t:"quiz", q:"下面哪个是合法的 C 标识符？", opts:["2num","int","_score2","a-b"], ans:2, exp:"_score2 只含字母、数字、下划线且不以数字开头，也不是关键字。2num 数字开头、int 是关键字、a-b 含减号，全部非法。" }
     ]}
   ]
 });
@@ -940,6 +1016,78 @@ printf("%.2f\\n", (double)a / b); /* 3.50 —— 强制转换 (double)a */` },
       { t:"ana", h:"同类型运算结果还是同类型：int ÷ int = int，小数部分直接<b>砍掉</b>（不是四舍五入）。想得到小数，式子里至少要有一个小数参与者，或提前强制转换。" },
       { t:"warn", h:"求平均数 <code>avg = sum / n;</code> 是重灾区：sum 和 n 都是 int 时结果永远是整数。写成 <code>sum / (double)n</code>。" },
       { t:"quiz", q:"printf(\"%f\", 3/2); 输出什么？", opts:["1.5","1.000000","1","0"], ans:1, exp:"3/2 先按整数算出 1，再转成 double 传给 %f，所以打印 1.000000。想得到 1.5 要写 3/2.0 或 3.0/2。" }
+    ]},
+    { id:"c2s6", title:"常量与字面量：写好『不会变的值』", blocks:[
+      { t:"p", h:"程序里既有会变的变量，也有固定不变的量。C 提供三种写法，用途和『身份』完全不同：" },
+      { t:"code", cap:"三种常量写法", c:`#define PI 3.1415926          /* ① 宏常量：编译前文本替换，无类型、不占内存 */
+const double TAX = 0.06;   /* ② const 变量：有类型、只读，编译器能查类型 */
+
+int main(void)
+{
+    const int MAX = 100;    /* 局部只读变量：定义时必须给初值 */
+    /* MAX = 200;          ← 编译直接报错，const 挡住了修改 */
+    printf("%f %f %d\\n", PI, TAX, MAX);
+    printf("%d\\n", 2026);  /* ③ 字面量：直接写在代码里的值 */
+    return 0;
+}` },
+      { t:"table", head:["写法","本质","优点","注意"], rows:[
+        ["<code>#define PI 3.14</code>","预处理文本替换","能当数组长度、case 标签用","没有类型检查，调试时看不到名字"],
+        ["<code>const int N = 10;</code>","只读变量","有类型、有作用域、能取地址","C 里 <code>const int N</code> <b>不是</b>常量表达式，不能当数组长度（C++ 可以）"],
+        ["字面量 <code>42</code>、<code>3.14</code>","直接写死的值","最直白","叫『魔法数字』，重复出现时该提成常量"]
+      ]},
+      { t:"code", cap:"字面量的后缀与进制", c:`int   a = 42;        /* 十进制 */
+int   b = 0x2A;      /* 十六进制 0x 开头 = 42 */
+int   c = 052;       /* 八进制 0 开头 = 42（别多写个 0！） */
+long  d = 100000L;   /* L 后缀：long */
+float e = 3.14f;     /* f 后缀：float；不加 f 默认是 double */
+unsigned u = 10u;   /* u 后缀：unsigned */
+double g = 1.2e3;   /* 科学计数 = 1200.0 */
+char  ch = 'A';      /* 字符字面量，本质是小整数 65 */` },
+      { t:"list", h:"字符与 ASCII：char 其实是 1 字节整数", items:[
+        "<code>char c = 'A';</code> 存的是<b>编码值 65</b>，不是字母形状。<code>printf(\"%d\", c)</code> 打印 65，<code>printf(\"%c\", c)</code> 才打印 A。",
+        "常用对照：<code>'0'=48</code>、<code>'A'=65</code>、<code>'a'=97</code>。所以 <code>'a' - 'A' = 32</code>，大小写转换就是 <code>ch - 32</code>。",
+        "数字字符转真实数值：<code>'7' - '0'</code> = 7。判断是不是数字字符用 <code>ch &gt;= '0' &amp;&amp; ch &lt;= '9'</code>。",
+        "<code>char</code> 只有 1 字节，<code>signed char</code> 通常 -128~127；存中文要用字符数组（UTF-8 一个汉字占 3 字节），别指望单个 char。"
+      ]},
+      { t:"fold", h:"深入一步：整数溢出会发生什么？", items:[
+        "<code>int</code> 通常 4 字节，范围约 -21 亿 ~ 21 亿。<code>int x = 2147483647; x + 1;</code> 的结果在<b>有符号整数上是未定义行为</b>，常见表现是绕回 -2147483648（像汽车里程表翻表）。",
+        "unsigned 溢出则是<b>明确定义</b>的按 2³² 取模：<code>unsigned u = 0; u - 1;</code> 得到 4294967295。循环里写 <code>for (unsigned i = n-1; i &gt;= 0; i--)</code> 会永远出不去，就是这个坑。",
+        "实用做法：预估数据规模，<b>大数用 <code>long long</code></b>（约 ±9.2×10¹⁸），阶乘、累加、时间戳尤其要留意。"
+      ]}
+    ]},
+    { id:"c2s7", title:"转义字符与 printf / scanf 速查表", blocks:[
+      { t:"p", h:"格式化输入输出是 C 第一道拦路虎，也是考试高频点。与其死记，不如把常用表放手边，用两次就熟了。" },
+      { t:"table", head:["转义字符","含义","典型用途"], rows:[
+        ["<code>\\n</code>","换行","每行输出结尾"],
+        ["<code>\\t</code>","制表符（Tab）","对齐表格列"],
+        ["<code>\\\\</code>","一个反斜杠","打印 Windows 路径"],
+        ["<code>\\\"</code>","一个双引号","字符串里嵌引号"],
+        ["<code>\\'</code>","一个单引号","字符字面量里的撇号"],
+        ["<code>\\0</code>","空字符（字符串结束符）","ASCII 值为 0，不是数字 0"],
+        ["<code>\\r</code>","回车（回到行首）","进度条刷新"],
+        ["<code>%% </code>","打印一个 %","<code>printf(\"通过率 100%%\")</code>"]
+      ]},
+      { t:"table", head:["格式符","printf 输出","scanf 输入"], rows:[
+        ["<code>%d / %i</code>","int 十进制","int（<code>&amp;x</code>）"],
+        ["<code>%u %o %x</code>","无符号 十进制/八进制/十六进制","对应无符号整数"],
+        ["<code>%lld</code>","long long","long long"],
+        ["<code>%f / %lf</code>","double（printf 里 %f 即可）","<b>float 用 %f，double 用 %lf</b>"],
+        ["<code>%e / %g</code>","科学计数 / 自动选最短","同 double"],
+        ["<code>%c</code>","单个字符","char（注意吃掉回车）"],
+        ["<code>%s</code>","字符串（到 \\0 为止）","字符数组，遇空白停止"],
+        ["<code>%p</code>","指针地址（十六进制）","—"]
+      ]},
+      { t:"code", cap:"修饰符：宽度、精度、对齐、限长", c:`double v = 3.14159;
+printf("%f\\n", v);       /* 3.141590 默认 6 位小数 */
+printf("%.2f\\n", v);      /* 3.14 精度 2 */
+printf("%8.2f\\n", v);     /* [    3.14] 宽度 8 右对齐 */
+printf("%-8.2f|\\n", v);   /* [3.14    |] 左对齐 */
+printf("%+d %05d\\n", 5, 42);  /* +5 00042 补零 */
+
+char name[8];
+scanf("%7s", name);    /* 最多读 7 个字符，留 1 格给 \\0，防溢出 */` },
+      { t:"warn", h:"<b>printf 与 scanf 的 double 不对称</b>：输入 double 必须 <code>%lf</code>，输出用 <code>%f</code>（或 <code>%lf</code>，C99 起等价）。反过来 scanf 用 <code>%f</code> 读 double 会写坏内存。另外 <code>scanf</code> 的格式串里别顺手加 <code>\\n</code>——它会让你必须再敲一个非空白字符才结束。" },
+      { t:"quiz", q:"char c = 'A'; printf(\"%d\", c); 会输出什么？", opts:["A","65","97","编译错误"], ans:1, exp:"char 本质存的是 ASCII 编码值，'A' = 65。%d 按整数打印编码 65；想看到字母要用 %c。同理 '0' 是 48、'a' 是 97。" }
     ]}
   ]
 });
@@ -1009,6 +1157,53 @@ if (x == 0 || 10 / x > 1) {   /* 左边为真 → 右边短路 */
 reg = reg & ~(1 << 5);   /* 把第5位 清0（熄灭） */
 flag = (reg >> 3) & 1;   /* 读出第3位是0还是1 */` },
       { t:"quiz", q:"表达式 1 << 4 的值是？", opts:["5","8","16","10000"], ans:2, exp:"左移 4 位 = 乘 2⁴ = 16。写成二进制：1 后面跟 4 个 0，即 10000₂。位运算快速心算：左移几位就是乘几个 2。" }
+    ]},
+    { id:"c3s6", title:"条件运算符、逗号运算符与 sizeof", blocks:[
+      { t:"p", h:"除了前面那些，还有三个『出场率不高但一考就懵』的运算符，一次补齐。" },
+      { t:"code", cap:"三种特殊运算符", c:`int a = 5, b = 3;
+
+/* ① 条件运算符 ?: —— C 里唯一的三目运算符，if-else 的表达式版 */
+int max = (a > b) ? a : b;        /* max = 5 */
+printf("%s\\n", a % 2 ? "奇数" : "偶数");  /* 条件里非0即真 */
+
+/* ② 逗号运算符 —— 从左到右依次算，整个式子的值取最后一个 */
+int x = (a = 1, b = 2, a + b);    /* x = 3，a=1，b=2 */
+for (int i = 0, j = 9; i < j; i++, j--) { /* for 头里常用 */ }
+
+/* ③ sizeof —— 运算符（不是函数！），编译期就求出字节数 */
+printf("%zu %zu\\n", sizeof(int), sizeof a);   /* 4 4，类型要括号，变量可省 */
+int arr[10];
+printf("%zu\\n", sizeof(arr));        /* 40：整个数组 */
+printf("%zu\\n", sizeof(arr)/sizeof(arr[0])); /* 10：数组元素个数 */` },
+      { t:"list", h:"逐个拆开说", items:[
+        "<b><code>?:</code></b> 格式：<code>条件 ? 表达式1 : 表达式2</code>。条件真取前者、假取后者，<b>只计算被选中的那一个</b>。可以嵌套但可读性差，嵌套超过一层就改写 if。",
+        "<b>逗号运算符</b>优先级<b>最低</b>（比赋值还低），所以想让整串生效必须加括号：<code>x = (1, 2);</code> 得 2；写成 <code>x = 1, 2;</code> 会被当成两条语句。注意<b>函数参数里的逗号是分隔符，不是逗号运算符</b>。",
+        "<b>sizeof</b> 在编译期求值，<code>sizeof(i++)</code> 里的 <code>i++</code> <b>根本不会执行</b>；返回值类型是 <code>size_t</code>（无符号），打印用 <code>%zu</code>。",
+        "<code>sizeof(数组)/sizeof(数组[0])</code> 是求数组长度的<b>唯一通用写法</b>——但只在数组本体所在的作用域有效，数组一旦传进函数就退化成指针，量不出长度了。"
+      ]},
+      { t:"tip", h:"<code>%zu</code> 是 C99 给 <code>size_t</code> 准备的占位符。老教材可能写 <code>%d</code>，在 64 位系统上会警告甚至打错，用 <code>%zu</code> 最稳。" }
+    ]},
+    { id:"c3s7", title:"求值顺序与未定义行为：别写『聪明代码』", blocks:[
+      { t:"ana", h:"C 标准只规定了运算符优先级，<b>没规定操作数的求值先后</b>。编译器可以先算左边、也可以先算右边，还能为了优化打乱顺序。一旦你在同一个表达式里多次修改同一个变量，结果就<b>没有标准答案</b>——这叫未定义行为（UB）。" },
+      { t:"code", cap:"看着聪明，实际是地雷", c:`int i = 1;
+int a = i++ + i++;      /* ✘ 同一表达式改了 i 两次：结果不确定 */
+printf("%d %d\\n", i++, i++);  /* ✘ 参数求值顺序未规定，输出可能是 1 2 也可能是 2 1 */
+i = i++ + 1;            /* ✘ 经典 UB 面试题 */
+a[i] = i++;             /* ✘ 下标用 i、右边又改 i */
+
+/* ✔ 正确做法：拆成多条语句，顺序一目了然 */
+int j = 1;
+int b = j++;
+int c = j++;
+printf("b=%d c=%d j=%d\\n", b, c, j);` },
+      { t:"warn", h:"未定义行为最可怕的地方：<b>它不是『结果随机』，而是『编译器可以为所欲为』</b>。同一份代码在 Debug 版、Release 版、不同编译器上可能给出不同答案，甚至被优化掉整段逻辑。别试图记住某台机器上的输出，那没有意义。" },
+      { t:"list", h:"安全写法的四条规矩", items:[
+        "一条语句里，<b>同一个变量最多修改一次</b>；要改两次就分两行写。",
+        "如果既读又写同一个变量，也要拆开：<code>arr[i] = i;</code> 可以，<code>arr[i++] = i;</code> 不行。",
+        "函数参数里不要放会改同一变量的表达式：<code>f(i++, i++)</code> 是大忌。",
+        "打开编译警告 <code>gcc -Wall -Wextra</code>，现代编译器会对这类写法给出 <code>operation on 'i' may be undefined</code> 警告。"
+      ]},
+      { t:"quiz", q:"int i = 1; int a = i++ + i++; 执行后 a 的值？", opts:["2","3","4","标准未规定，属于未定义行为"], ans:3, exp:"同一表达式里对 i 做了两次自增且中间没有序列点，C 标准不规定求值顺序，结果可能是 2、3 或别的，属于未定义行为。别去记某个编译器的输出，把代码拆成两句才是正解。" }
     ]}
   ]
 });
@@ -1098,6 +1293,76 @@ do {
       { t:"p", h:"嵌套循环最重要的应用之一是排序。下面这个动画就是双重循环的经典——冒泡排序，亲手点几下看每一轮怎么把最大值冒到右边：" },
       { t:"wg", name:"bubble" },
       { t:"quiz", q:"while (1) { ... } 是什么循环？", opts:["语法错误","死循环，必须在体内用 break 跳出","只执行一次","条件永远为假"], ans:1, exp:"1 非 0 即真，条件永成立，是无限循环。菜单程序经常这样写：while(1) 转着，用户选『退出』时 break 出去。忘了写退出条件 = 程序卡死。" }
+    ]},
+    { id:"c4s6", title:"循环设计套路：五种模型直接套", blocks:[
+      { t:"p", h:"90% 的入门题都是这五种模型的组合。看懂模板，遇到新题先问自己『它属于哪一类』，比硬想快得多。" },
+      { t:"code", cap:"五个万能骨架", c:`/* ① 累加/累乘：先置初值，再一趟加进去 */
+int sum = 0; double prod = 1;
+for (int i = 0; i < n; i++) { sum += a[i]; prod *= a[i]; }
+
+/* ② 计数/统计：满足条件才 +1 */
+int cnt = 0;
+for (int i = 0; i < n; i++) if (a[i] >= 60) cnt++;
+
+/* ③ 求最值：先拿第一个当擂主，别从 0 开始！ */
+int mx = a[0], pos = 0;
+for (int i = 1; i < n; i++)
+    if (a[i] > mx) { mx = a[i]; pos = i; }
+
+/* ④ 穷举：把所有可能一个个试过去 */
+for (int x = 0; x <= 100; x++)
+    for (int y = 0; y <= 100; y++)
+        if (3*x + 5*y == 100) printf("%d %d\\n", x, y);
+
+/* ⑤ 标志变量：找到一个就收工 */
+int found = 0;
+for (int i = 0; i < n && !found; i++)
+    if (a[i] == target) { printf("在 %d\\n", i); found = 1; }` },
+      { t:"list", h:"写循环前的四问", items:[
+        "<b>从哪开始、到哪结束</b>：下标 0 到 n-1 还是 1 到 n？<code>&lt;</code> 还是 <code>&lt;=</code>？先在纸上写两个边界值验证。",
+        "<b>循环变量谁来改</b>：for 的第三个表达式自己会改；while 必须<b>在循环体内</b>手动 <code>i++</code>，忘了就是死循环。",
+        "<b>初值怎么设</b>：累加从 0、累乘从 1、求最大值从 <code>a[0]</code>、求最小值别设 0（全正数时会一直保持 0）。",
+        "<b>什么时候提前收工</b>：找到答案就 <code>break</code>，能省掉大量无效循环。"
+      ]},
+      { t:"table", head:["死循环症状","高概率原因","修法"], rows:[
+        ["while 转个不停","体内忘了改循环变量","补 <code>i++</code> 或改条件"],
+        ["continue 之后卡住","<b>while 里 continue 跳过了 i++</b>","把 i++ 挪到 continue 之前，或改用 for"],
+        ["差一次 / 多一次","边界写成 <code>&lt;= n</code>","改成 <code>&lt; n</code>；或用 <code>sizeof(a)/sizeof(a[0])</code>"],
+        ["浮点当循环变量","<code>0.1</code> 累加有误差，永远不等于 1.0","改用整数计数，或用 <code>fabs(x-1.0) &lt; 1e-6</code> 判断"],
+        ["循环变量被体内改掉","内层误用同一个 i","内外层用不同名字（i / j）"]
+      ]},
+      { t:"quiz", q:"int i=0; while (i < 10) { if (i % 2) continue; i++; } 会怎样？", opts:["打印 0~9","正常结束，i=10","i=1 时死循环","编译报错"], ans:2, exp:"i=0 时走到 i++ 变成 1；i=1 满足 i%2，continue 直接跳回条件判断，把 i++ 跳过了——i 永远是 1，死循环。这是 while + continue 最经典的坑，用 for 就不会（for 的 i++ 在 continue 之后仍会执行）。" }
+    ]},
+    { id:"c4s7", title:"输入校验与 goto：跳出多重循环", blocks:[
+      { t:"code", cap:"do-while 做输入校验：至少问一次", c:`int score;
+do {
+    printf("请输入 0~100 的成绩：");
+    if (scanf("%d", &score) != 1) {   /* 检查读入是否成功 */
+        while (getchar() != '\\n');  /* 清掉这行残留的垃圾输入 */
+        score = -1;
+    }
+} while (score < 0 || score > 100);  /* 不合法就再问一遍 */
+printf("有效成绩：%d\\n", score);` },
+      { t:"ana", h:"<code>scanf</code> 的返回值是<b>成功读到的项数</b>。用户敲了字母时返回 0，如果不处理，变量保持旧值、输入缓冲区里的字母还在，下一轮循环会瞬间又失败——界面疯狂刷屏就是从这来的。" },
+      { t:"code", cap:"双层循环想一次跳光：两种办法", c:`/* 办法 A：标志变量（推荐，结构清晰） */
+int done = 0;
+for (int i = 0; i < n && !done; i++)
+    for (int j = 0; j < m; j++)
+        if (a[i][j] == target) { done = 1; break; }
+
+/* 办法 B：goto 直接跳到统一出口（C 里少见但合理） */
+for (int i = 0; i < n; i++)
+    for (int j = 0; j < m; j++)
+        if (a[i][j] == target) goto FOUND;
+FOUND:
+printf("查找结束\\n");` },
+      { t:"warn", h:"<code>goto</code> 的名声不好，是因为<b>乱跳会破坏结构</b>（俗称面条代码）。但「从深层嵌套里跳到统一清理出口」是它在 C 里公认的合理用途——Linux 内核里到处这么写。原则：<b>只往前跳、只跳到同一个函数内、用来做统一收尾</b>，绝不拿 goto 代替循环。" },
+      { t:"list", h:"本节知识点清单", items:[
+        "<code>break</code> 只跳出<b>一层</b>循环 / 一个 switch；想跳多层用标志变量或 goto。",
+        "<code>continue</code> 在 for 里跳到「i++」，在 while 里跳到「条件判断」——差别会决定生死循环。",
+        "<code>return</code> 直接结束整个函数，是比 break 更彻底的跳出方式。",
+        "所有输入都要校验：<code>if (scanf(...) != 1)</code> + 范围判断 + 清空缓冲区，课设里能少挨一半的 bug。"
+      ]}
     ]}
   ]
 });
@@ -1161,6 +1426,83 @@ for (int i = 0; i < 3; i++) {
     printf("学生%d 平均 %.1f\\n", i + 1, s / 4.0);
 }` },
       { t:"tip", h:"内存里它其实还是一条直线（按行排好），『二维』只是你看待它的方式。初始化时行数可省（<code>int s[][4]</code>），但<b>列数不能省</b>。" }
+    ]},
+    { id:"c5s5", title:"初始化细节、求长度与『数组退化』", blocks:[
+      { t:"code", cap:"初始化的四种写法", c:`int a[5] = {1, 2};              /* 部分初始化：1,2,0,0,0 —— 剩余自动补 0 */
+int b[5] = {0};                  /* 全清零的标准写法 */
+int c[]  = {1, 2, 3};            /* 省略长度：编译器数出 3 */
+int d[5] = {[2] = 9, [4] = 7};   /* C99 指定初始化：0,0,9,0,7 */
+char s[] = "Hi";                 /* 字符数组：自动算长度 3（含 \\0） */
+
+int n = sizeof(a) / sizeof(a[0]);   /* 5：通用求长度公式 */
+/* 注意：这个公式只在 a 是『真数组』时成立 */` },
+      { t:"warn", h:"<code>int a[5];</code> 之后写 <code>a = {1,2,3};</code> 是<b>非法</b>的——数组名不能整体赋值，只能逐个元素改，或用 <code>memcpy</code> / 循环复制。定义时给初值叫『初始化』，之后叫『赋值』，两者语法不同。" },
+      { t:"code", cap:"退化：数组传进函数后量不出长度了", c:`void test(int arr[])
+{
+    printf("%zu\\n", sizeof(arr));  /* 8（64位）：拿到的是指针，不是数组！ */
+}
+
+int main(void)
+{
+    int a[10];
+    printf("%zu\\n", sizeof(a));     /* 40：这里是真数组 */
+    test(a);                         /* 传进去后退化成 int* */
+    return 0;
+}` },
+      { t:"list", h:"数组名退化的三个例外", items:[
+        "<code>sizeof(a)</code>：拿到整个数组的字节数（不退化）。",
+        "<code>&amp;a</code>：取到的是『整个数组的地址』，类型是 <code>int (*)[10]</code>，和 <code>&amp;a[0]</code> 数值相同但类型不同。",
+        "<b>字符串字面量初始化</b>：<code>char s[] = \"Hi\";</code> 时是把内容拷进数组，不是退化成指针。",
+        "除此之外，表达式里写 <code>a</code> 基本都等价于 <code>&amp;a[0]</code>。这就是为什么函数参数必须额外传 <code>n</code>。"
+      ]},
+      { t:"fold", h:"深入一步：变长数组 VLA 与 C 标准", items:[
+        "<code>int a[n];</code>（n 是变量）是 <b>C99 的变长数组 VLA</b>，<b>C11 起变成可选特性</b>，MSVC 干脆不支持。它分配在栈上，n 很大会直接爆栈。",
+        "课程作业里老师用 Dev-C++ / GCC 一般能跑，但写可移植代码请用 <code>malloc</code>（第 11 章）或定义时写死最大长度。",
+        "另外 VLA <b>不能在定义时初始化</b>：<code>int a[n] = {0};</code> 非法，得用循环或 <code>memset</code> 清零。"
+      ]}
+    ]},
+    { id:"c5s6", title:"数组五大常用算法（课设直接抄）", blocks:[
+      { t:"code", cap:"① 顺序查找 ② 二分查找（必须有序！）", c:`/* ① 顺序查找：找到返回下标，没找到返回 -1 */
+int find(int a[], int n, int key)
+{
+    for (int i = 0; i < n; i++)
+        if (a[i] == key) return i;
+    return -1;
+}
+
+/* ② 二分查找：每次砍掉一半，100 万个数据最多比 20 次 */
+int bsearch_int(int a[], int n, int key)
+{
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;   /* 防 lo+hi 溢出 */
+        if (a[mid] == key) return mid;
+        if (a[mid] < key) lo = mid + 1;
+        else              hi = mid - 1;
+    }
+    return -1;
+}` },
+      { t:"code", cap:"③ 插入 ④ 删除 ⑤ 逆序", c:`int a[100] = {3, 7, 12, 20}; int n = 4;
+
+/* ③ 在下标 pos 插入 val：从尾部开始整体后挪，别从前往后（会覆盖） */
+for (int i = n; i > pos; i--) a[i] = a[i-1];
+a[pos] = 9;  n++;               /* 3,9,7,12,20 */
+
+/* ④ 删除下标 pos：从 pos 开始整体前挪 */
+for (int i = pos; i < n-1; i++) a[i] = a[i+1];
+n--;                            /* 3,9,12,20 */
+
+/* ⑤ 逆序：头尾对称交换，只走 n/2 趟 */
+for (int i = 0; i < n/2; i++) {
+    int t = a[i]; a[i] = a[n-1-i]; a[n-1-i] = t;
+}` },
+      { t:"list", h:"复杂度直觉（不用背公式，记住量级）", items:[
+        "顺序查找 / 遍历求和 / 求最值：<b>O(n)</b>，n 翻倍，时间翻倍。",
+        "二分查找：<b>O(log n)</b>，n 从 100 万涨到 200 万，只多比 1 次——前提是<b>数组已排序</b>。",
+        "冒泡排序这类双重循环：<b>O(n²)</b>，n=1000 就要约 100 万次操作，n=100000 基本跑不动。",
+        "数组插入/删除要挪动元素，也是 <b>O(n)</b>；这正是第 9 章链表存在的理由。"
+      ]},
+      { t:"quiz", q:"对无序数组直接用二分查找，结果会？", opts:["照样能找到","结果不可靠，可能误判为不存在","自动先排序","编译报错"], ans:1, exp:"二分查找的每一步都依赖『左半边都更小、右半边都更大』这个前提，数组无序时前提不成立，比较后砍掉的那一半可能正好藏着目标。用二分前必须先排序，或改用顺序查找。" }
     ]}
   ]
 });
@@ -1238,6 +1580,79 @@ int main(void)
       { t:"wg", name:"recur" },
       { t:"warn", h:"递归两大铁律：① <b>必须有出口</b>（没有 = 无限调用，栈被撑爆，程序崩溃『栈溢出』）；② 每次调用必须<b>朝出口逼近</b>（n 递减）。忘了写出口是新手递归第一杀手。" },
       { t:"quiz", q:"递归函数缺少出口（终止条件）会发生什么？", opts:["编译报错","运行到 n=0 自动停止","无限递归 → 栈溢出崩溃","自动返回 0"], ans:2, exp:"编译器不管逻辑死活。运行时每次调用都压栈，内存有限的栈很快耗尽，程序崩溃（stack overflow）。写递归先写出口，是铁律。" }
+    ]},
+    { id:"c6s6", title:"函数原型、头文件与 main 的参数", blocks:[
+      { t:"code", cap:"声明与定义分离（多文件工程的雏形）", c:`/* ---------- calc.h（头文件：只放声明，像目录） ---------- */
+#ifndef CALC_H
+#define CALC_H
+int  add(int a, int b);      /* 函数原型：名字、参数、返回类型，末尾分号 */
+double avg(int a[], int n);
+#endif
+
+/* ---------- calc.c（实现文件：放函数体） ---------- */
+#include "calc.h"            /* 自己写的头文件用双引号 */
+int add(int a, int b) { return a + b; }
+double avg(int a[], int n) { int s=0; for(int i=0;i<n;i++) s+=a[i]; return (double)s/n; }
+
+/* ---------- main.c（使用方） ---------- */
+#include <stdio.h>
+#include "calc.h"            /* 只需 include 声明，就能调用 */
+int main(void) { printf("%d\\n", add(3, 5)); return 0; }` },
+      { t:"list", h:"声明 / 定义 / 头文件，一次分清", items:[
+        "<b>声明（原型）</b>：<code>int add(int a, int b);</code> —— 告诉编译器『有这个函数，长这样』，不分配空间，可以写很多次。",
+        "<b>定义</b>：带 <code>{ }</code> 函数体的那份 —— 真正实现，<b>整个程序只能有一份</b>（否则链接报重复定义）。",
+        "<b>头文件</b>：把一堆声明集中成 <code>.h</code>，谁用谁 <code>#include</code>。<code>&lt;...&gt;</code> 找系统库，<code>\"...\"</code> 先找当前目录。",
+        "<b>头文件守卫</b> <code>#ifndef ... #define ... #endif</code>：防止同一头文件被重复 include 导致声明/类型重复定义。",
+        "编译多文件：<code>gcc main.c calc.c -o app</code>；分工上 cal.c 只管实现，改实现不用动使用方。"
+      ]},
+      { t:"code", cap:"main 也能收命令行参数", c:`#include <stdio.h>
+int main(int argc, char *argv[])
+{
+    printf("参数个数（含程序名）：%d\\n", argc);
+    for (int i = 0; i < argc; i++)
+        printf("argv[%d] = %s\\n", i, argv[i]);
+    return 0;
+}
+/* 运行： ./app hello 42
+   argc=3, argv[0]="./app", argv[1]="hello", argv[2]="42"
+   注意 argv 里全是字符串，要数字得用 atoi(argv[2]) */` },
+      { t:"table", head:["写法","含义","说明"], rows:[
+        ["<code>int main(void)</code>","不收参数","最常用，标准写法"],
+        ["<code>int main()</code>","旧式：参数未指定","C 里别写，用 void 明确"],
+        ["<code>int main(int argc, char *argv[])</code>","收命令行参数","等价 <code>char **argv</code>"],
+        ["<code>return 0;</code>","main 正常结束","C99 起 main 省略 return 默认返回 0"],
+        ["<code>exit(1)</code>","任意位置立即结束程序","需 <code>stdlib.h</code>，非 0 表示出错"]
+      ]},
+      { t:"quiz", q:"int main(void){ f(); return 0; } 之前只写了 void f(void); 而 f 的定义放在文件末尾，能编译通过吗？", opts:["报错：f 未定义","报错：链接时找不到","能，声明已告诉编译器 f 的样子，链接时找到定义","能，但必须写成 extern"], ans:2, exp:"函数原型声明让编译器知道参数与返回类型，编译阶段就能生成调用代码；链接阶段再去别处（同文件后面或另一个 .c）找函数体。这正是头文件能工作的原理。" }
+    ]},
+    { id:"c6s7", title:"递归 vs 迭代：为什么斐波那契不能用递归硬算", blocks:[
+      { t:"code", cap:"同一个问题的两种写法", c:`/* 递归版：漂亮，但 fib(40) 就能卡住你 */
+long long fib_r(int n) {
+    if (n <= 1) return n;
+    return fib_r(n-1) + fib_r(n-2);
+}
+
+/* 迭代版：只保留最近两个数，O(n) 秒出 */
+long long fib_i(int n) {
+    long long a = 0, b = 1;
+    for (int i = 0; i < n; i++) {
+        long long t = a + b; a = b; b = t;
+    }
+    return a;
+}` },
+      { t:"ana", h:"<code>fib_r(40)</code> 会把 <code>fib_r(39)</code>、<code>fib_r(38)</code> 各算一遍，而它们又各自重复……调用次数约 2ⁿ 级（约 3 亿次）。<b>递归不等于慢，重复计算才慢</b>。迭代版一路滚下去只算 40 次。" },
+      { t:"table", head:["场景","更合适","原因"], rows:[
+        ["阶乘、累加、斐波那契","迭代","线性结构，循环直白且不会爆栈"],
+        ["二叉树遍历、目录树、分治（快排/归并）","递归","问题天然自相似，递归代码短一半"],
+        ["汉诺塔、排列组合、迷宫回溯","递归","需要『退回上一步』，栈天然帮你记状态"],
+        ["层数可能上万","迭代","每次递归都压栈，栈空间通常只有几 MB"]
+      ]},
+      { t:"fold", h:"深入一步：尾递归与编译器优化", items:[
+        "如果递归调用是函数的<b>最后一个动作</b>（尾递归），编译器可以把它改写成循环，不再增加栈帧。例如 <code>return fact(n-1, n*acc);</code> 这种把结果放参数里往下传的写法。",
+        "但 <b>C 标准不保证</b>一定做尾递归优化（TCO），取决于编译器和 <code>-O2</code> 等优化开关，别把它当正确性依据。",
+        "递归三问：出口在哪？每次有没有朝出口靠近？栈最深深到多少？三问都答得出，再写递归。"
+      ]},
+      { t:"tip", h:"库函数思维：<code>printf</code>、<code>strlen</code>、<code>malloc</code> 都是别人写好的函数，你只要会『查声明 → 传对参数 → 接住返回值』。以后学任何新库都是这套动作，不必背实现。" }
     ]}
   ]
 });
@@ -1320,6 +1735,82 @@ printf("%d\\n", **pp);   /* 顺着两层找：→p→a = 10 */
 *pp = NULL;       /* 通过 pp 改了 p 本身：p 现在是 NULL */` },
       { t:"tip", h:"现阶段知道它存在、能看懂即可。它的主战场是『函数里要修改一个指针变量本身』（如链表头插法）和 main 的参数 <code>char *argv[]</code>。别急着深钻。" },
       { t:"quiz", q:"int a=5, *p=&a; 执行 *p = *p + 2; 后 a 是？", opts:["5","7","编译错误","p 变成 7"], ans:1, exp:"*p 就是 a 的别名：*p + 2 算出 7，顺着 p 的地址放回去，a 变成 7。p 本身（存的地址）没变。" }
+    ]},
+    { id:"c7s6", title:"const 与指针：四种组合一次分清", blocks:[
+      { t:"p", h:"<code>const</code> 放的位置不同，锁住的东西就不同。判断口诀只有一句：<b>看 const 在 <code>*</code> 的哪一边</b>——在左边锁『指向的内容』，在右边锁『指针本身』。" },
+      { t:"table", head:["写法","读作","不能改的是","能改的是"], rows:[
+        ["<code>const int *p</code>","指向常量 int 的指针","<code>*p = ...</code>","<code>p = &amp;b</code> 换指向"],
+        ["<code>int const *p</code>","同上（等价写法）","同上","同上"],
+        ["<code>int * const p</code>","指向 int 的常量指针","<code>p = &amp;b</code>","<code>*p = 5</code> 改内容"],
+        ["<code>const int * const p</code>","指向常量 int 的常量指针","两个都不能改","只能读"]
+      ]},
+      { t:"code", cap:"用代码验证一遍", c:`int a = 10, b = 20;
+const int *p1 = &a;
+/* *p1 = 99;  ← 编译报错：别改我指的那家 */
+p1 = &b;              /* ✔ 允许：小抄可以换一家抄 */
+
+int * const p2 = &a;
+*p2 = 99;             /* ✔ 允许：改 a 的值 */
+/* p2 = &b;          ← 编译报错：这张小抄写死了 */
+
+const int * const p3 = &a;   /* 只读到底 */
+
+/* 函数参数里最常见：const 表示『我只看，不改你的数据』 */
+void print_arr(const int *arr, int n) {
+    for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+    /* arr[0] = 0;  ← 编译器立刻拦下 */
+}` },
+      { t:"list", h:"为什么库函数都爱用 const", items:[
+        "<code>void print_arr(const int *arr, int n)</code> 里的 const 是<b>给调用者的承诺</b>：传进来的数据我只读不写，你可以放心把常量数组传给我。",
+        "反过来 <code>char *strcpy(char *dst, const char *src)</code>：src 只读、dst 要写，看签名就知道谁是输入谁是输出。",
+        "<code>const char *s = \"Hello\";</code> 必须加 const：字符串字面量在只读区，用普通 <code>char*</code> 接住后误改会崩溃（第 8 章细讲）。",
+        "const 是<b>编译期约束</b>，不是加密——强转 <code>(int *)p</code> 仍能改，但那是故意绕开规则，属于自找麻烦。"
+      ]},
+      { t:"tip", h:"读复杂声明的万能法：<b>从变量名开始，先往右看、再往左看</b>。<code>const int *p</code> → p 是(*) 指针 → 指向 int → const 修饰 int。第 15 章还会用它读函数指针。" }
+    ]},
+    { id:"c7s7", title:"void*、指针运算与函数指针速览", blocks:[
+      { t:"code", cap:"void*：不带类型的通用地址", c:`#include <stdlib.h>
+#include <string.h>
+
+int a[5] = {1,2,3,4,5};
+void *raw = a;             /* 任何指针都能隐式转 void* */
+/* raw[0] = 9;            ← 非法：void* 不知道一格多大，不能解引用/做算术 */
+int *p = (int *)raw;       /* 用前先转回具体类型 */
+p[0] = 9;
+
+/* 标准库里的 void*：memset / qsort / malloc 都靠它接任意类型 */
+memset(a, 0, sizeof(a));   /* 把整块内存按字节清零 */` },
+      { t:"code", cap:"指针运算：加减带单位、相减得元素个数", c:`int a[5] = {10, 20, 30, 40, 50};
+int *p = a;
+printf("%d\\n", *(p + 2));     /* 30：+2 表示 +2 个 int = 地址+8字节 */
+printf("%td\\n", p + 3 - p);   /* 3：同数组内指针相减得『元素个数差』 */
+printf("%d\\n", p < a + 5);    /* ✔ 可比较：同一数组内才有意义 */
+
+/* 常见写法：用指针区间遍历 */
+for (int *q = a; q != a + 5; ++q) printf("%d ", *q);` },
+      { t:"warn", h:"指针运算的边界：<b>只有指向同一数组（含末尾后一格）的指针才能相减/比较</b>，跨两个无关变量的指针相减是未定义行为。<code>a+5</code> 这个『尾后指针』可以用来当终点判断，但<b>不能解引用</b> <code>*(a+5)</code>。" },
+      { t:"code", cap:"函数指针：把函数当数据传", c:`#include <stdio.h>
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+
+int calc(int (*op)(int, int), int x, int y)  /* 参数是一个函数指针 */
+{
+    return op(x, y);
+}
+
+int main(void) {
+    printf("%d %d\\n", calc(add, 3, 2), calc(sub, 3, 2));  /* 5 1 */
+    return 0;
+}
+/* 读法：op 是(*)指针 → 指向(int,int)函数 → 返回 int
+   标准库 qsort 的第四个参数就是这种比较函数指针 */` },
+      { t:"list", h:"本节知识点清单", items:[
+        "<code>void *</code> 只存地址、不带步长信息，<b>必须强转后才能解引用或做 +- 运算</b>；它存在的意义是让 <code>malloc</code>、<code>memcpy</code>、<code>qsort</code> 能接任意类型。",
+        "指针 +n = 地址 + n × <code>sizeof(所指类型)</code>；两个同数组指针相减返回 <code>ptrdiff_t</code>，打印用 <code>%td</code>。",
+        "函数指针声明 <code>int (*op)(int,int)</code> 的括号不能省：写成 <code>int *op(int,int)</code> 就变成『返回 int* 的函数』了。",
+        "<code>char *argv[]</code> 是「指针数组」（数组里装指针）；<code>int (*p)[5]</code> 是「数组指针」（一个指向整个数组的指针）——面试爱考，先看括号里谁先结合。"
+      ]},
+      { t:"quiz", q:"const int *p = &a; 之后，下面哪一句是合法的？", opts:["*p = 5;","p = &b;","两句都合法","两句都非法"], ans:1, exp:"const 在 * 左边，锁的是『指向的内容』：不能通过 p 改 a，但 p 本身（存的地址）可以改指别人。想连指向也锁死要用 int * const p。" }
     ]}
   ]
 });
@@ -1375,6 +1866,86 @@ fgets(name, 32, stdin);     /* ② 推荐：整行读，含空格，
 
 /* gets(name);              ③ 已被废弃：无长度限制，黑客最爱 */` },
       { t:"tip", h:"fgets 会把回车也收进来，需要时去掉：<code>name[strcspn(name, \"\\n\")] = '\\0';</code>。记住这套，写课设读输入就稳了。" }
+    ]},
+    { id:"c8s5", title:"ctype.h 字符处理 + 手写字符串函数", blocks:[
+      { t:"p", h:"<code>ctype.h</code> 里有一批判断/转换单个字符的小工具，配合遍历字符串特别好用。注意它们收的是 <code>int</code>（字符编码值），返回非 0 表示真。" },
+      { t:"table", head:["函数","作用","示例"], rows:[
+        ["<code>isalpha(c)</code>","是否字母","<code>isalpha('A')</code> → 真"],
+        ["<code>isdigit(c)</code>","是否数字字符","<code>isdigit('7')</code> → 真"],
+        ["<code>isalnum(c)</code>","字母或数字","常用于校验用户名"],
+        ["<code>isspace(c)</code>","空白（空格/换行/Tab）","手写分词时用"],
+        ["<code>isupper / islower</code>","大写 / 小写","配合转换"],
+        ["<code>toupper / tolower</code>","转换大小写","<code>tolower('A')</code> → 'a'"]
+      ]},
+      { t:"code", cap:"手写 string.h：把原理彻底吃透", c:`#include <string.h>
+
+/* strlen：数到 \\0 为止 */
+size_t my_strlen(const char *s) {
+    size_t n = 0;
+    while (s[n] != '\\0') n++;
+    return n;
+}
+
+/* strcpy：连 \\0 一起复制，调用方负责 dst 够大 */
+char *my_strcpy(char *dst, const char *src) {
+    char *p = dst;
+    while ((*p++ = *src++) != '\\0') { }   /* 经典一行流：赋值后判断 */
+    return dst;
+}
+
+/* strcmp：按字符逐个比编码，返回差值符号 */
+int my_strcmp(const char *a, const char *b) {
+    while (*a && *a == *b) { a++; b++; }
+    return (unsigned char)*a - (unsigned char)*b;
+}` },
+      { t:"ana", h:"看懂这三个函数，就懂了 C 字符串的全部秘密：<b>没有长度字段，全靠指针一路走到 <code>\\0</code></b>。所以字符串长度是 O(n) 算出来的，越界写、漏写 <code>\\0</code> 都会让这些循环冲出边界。" },
+      { t:"code", cap:"实战：统计一行里各类字符", c:`char line[256];
+fgets(line, sizeof(line), stdin);
+int letters = 0, digits = 0, spaces = 0;
+for (int i = 0; line[i] != '\\0'; i++) {
+    unsigned char ch = (unsigned char)line[i];
+    if (isalpha(ch)) letters++;
+    else if (isdigit(ch)) digits++;
+    else if (isspace(ch)) spaces++;
+}
+printf("字母%d 数字%d 空白%d\\n", letters, digits, spaces);` },
+      { t:"warn", h:"ctype 系列的参数必须是 <code>unsigned char</code> 或 EOF。直接传带符号的 <code>char</code> 且值是负数（比如 UTF-8 中文的某个字节）属于未定义行为，强转一下最稳。" }
+    ]},
+    { id:"c8s6", title:"字符串 ↔ 数字、格式化到字符串与安全函数", blocks:[
+      { t:"code", cap:"字符串与数字互转", c:`#include <stdio.h>
+#include <stdlib.h>
+
+char buf[64];
+int year = 2026;
+double gpa = 3.87;
+
+sprintf(buf, "%d 年 GPA=%.2f", year, gpa);   /* 格式化『写进字符串』 */
+printf("%s\\n", buf);
+
+snprintf(buf, sizeof(buf), "%d 年 GPA=%.2f", year, gpa); /* ✔ 推荐：带长度上限 */
+
+char s[] = "2026 3.87";
+int y; double g;
+sscanf(s, "%d %lf", &y, &g);      /* 从字符串里『读』，等于 scanf 的字符串版 */
+
+printf("%d %.2f\\n", atoi("42"), atof("3.14"));   /* 简单转换 */
+char *end;
+long v = strtol("123abc", &end, 10);  /* ✔ 更安全：v=123，end 指向 'a'，能查错 */` },
+      { t:"warn", h:"<b>永远用 <code>snprintf</code> 代替 <code>sprintf</code></b>：后者不知道目标缓冲区多大，写爆了就是缓冲区溢出（当年无数漏洞的源头）。同理，输入用 <code>fgets</code> / <code>%Ns</code> 限长，<code>gets</code> 已从 C 标准里删除。" },
+      { t:"table", head:["函数","安全版本","要点"], rows:[
+        ["<code>strcpy</code>","<code>strncpy(dst,src,n)</code>","strncpy <b>不保证补 \\0</b>，要手动 <code>dst[n-1]='\\0'</code>"],
+        ["<code>strcat</code>","<code>strncat</code>","同样要留一格给 \\0"],
+        ["<code>sprintf</code>","<code>snprintf</code>","第二个参数传 sizeof(buf)"],
+        ["<code>gets</code>","<code>fgets</code>","gets 已废弃，无长度限制"],
+        ["<code>atoi</code>","<code>strtol</code>","atoi 转换失败返回 0，无法区分『输入就是 0』"]
+      ]},
+      { t:"fold", h:"深入一步：中文、编码与 char 数组", items:[
+        "源文件里的 <code>\"你好\"</code> 在 UTF-8 编码下占 <b>6 个字节 + 1 个 \\0</b>，所以 <code>char s[7]</code> 才装得下，用 <code>strlen</code> 得到 6 而不是 2。",
+        "想按『字』处理中文不能用 <code>s[i]</code> 逐字节切，会切出乱码；需要宽字符 <code>wchar_t</code> / 多字节函数 <code>mbstowcs</code>，或直接用现成库。",
+        "Windows 控制台默认 GBK、Linux/macOS 默认 UTF-8，同一份源码换台机器中文乱码，多半是<b>源文件编码与终端编码不一致</b>，不是 C 语法问题。",
+        "课程作业里最省事的做法：源文件存 UTF-8、字符串只用英文提示，中文放注释里。"
+      ]},
+      { t:"quiz", q:"char d[4]; strncpy(d, \"abcdef\", 3); printf(\"%s\", d); 会怎样？", opts:["输出 abc","输出 ab","可能输出 abc 后面带乱码（没补 \\0）","编译报错"], ans:2, exp:"strncpy 只复制 3 个字符 'a','b','c'，恰好填满 d 且不会自动补 '\\0'；d[3] 是未初始化的随机字节，printf %s 会一直往后读直到撞见 0。正确写法：strncpy(d, src, 3); d[3] = '\\0';" }
     ]}
   ]
 });
@@ -1434,6 +2005,87 @@ for (Node *p = head; p != NULL; p = p->next)
     printf("%d ", p->data);      /* 1 2 3 */` },
       { t:"tip", h:"链表是大二数据结构课的绝对主角（配合第 11 章的 malloc 动态造节点）。现在看懂这个 20 行的小例子，到时候就是复习而不是新课。" },
       { t:"quiz", q:"Node *p 指向某节点，访问它的 data 成员写成？", opts:["p.data","p->data 或 (*p).data","*p.data","p::data"], ans:1, exp:"p 是指针，用箭头 p->data；等价写法是先解引用再点号 (*p).data。直接 p.data 是给本体用的写法，指针这么写编译直接报错。" }
+    ]},
+    { id:"c9s4", title:"typedef、枚举与共用体（union）", blocks:[
+      { t:"code", cap:"typedef：给类型起短名", c:`/* ① 给结构体起别名（最常用） */
+typedef struct {
+    char name[20];
+    int  id;
+    double score;
+} Student;                 /* 以后直接 Student s; 不用写 struct */
+
+/* ② 给数组/指针起别名 */
+typedef int Arr10[10];      /* Arr10 a; 等价 int a[10]; */
+typedef char *Str;          /* Str p; 等价 char *p; */
+
+/* ③ 给函数指针起别名（可读性救命） */
+typedef int (*Cmp)(const void *, const void *);` },
+      { t:"ana", h:"typedef <b>不创建新类型</b>，只是给已有类型取了个外号，编译期完全等价。它和 <code>#define</code> 的区别在指针上很明显：<code>typedef char *Str; Str a, b;</code> 两个都是指针；而 <code>#define Str char*</code> 展开成 <code>char* a, b;</code> —— b 其实是 char！" },
+      { t:"code", cap:"enum：给整数起有意义的名字", c:`enum Week { MON = 1, TUE, WED, THU, FRI, SAT, SUN };
+/* 不写值就从 0 开始递增；写了 1 后面依次 2,3,... */
+
+enum Week today = WED;
+printf("%d\\n", today);       /* 3：枚举本质就是 int */
+if (today == WED) printf("周中\\n");
+
+/* 常配合 switch 用，比 case 1 / case 2 好读十倍 */
+switch (today) {
+    case SAT: case SUN: printf("休息\\n"); break;
+    default:           printf("上课\\n");
+}` },
+      { t:"code", cap:"union：同一块内存，多种看法", c:`union Value {
+    int   i;
+    float f;
+    char  bytes[4];
+};
+
+union Value v;
+v.i = 0x40490fdb;
+printf("%f\\n", v.f);       /* 3.141593 —— 同一串字节按 float 解读 */
+printf("%zu\\n", sizeof(v)); /* 4：按最大成员算，不是相加 */` },
+      { t:"table", head:["对比","struct 结构体","union 共用体"], rows:[
+        ["内存","各成员<b>各占各的</b>，同时有效","所有成员<b>共用一块</b>，同一时刻只有一个有效"],
+        ["sizeof","约等于各成员之和 + 对齐填充","等于最大成员大小（含对齐）"],
+        ["典型用途","描述一个实体的多个属性","节省内存 / 查看同一批字节的不同解释 / 解析协议"],
+        ["易错","成员多时拷贝开销大","改了 i 再去读 f，值就『变了』"]
+      ]},
+      { t:"tip", h:"枚举 + switch、结构体 + 数组，是课设里最常出现的一对组合。把「状态」写成 <code>enum { STATE_RUN, STATE_PAUSE, STATE_STOP }</code>，比满屏 0/1/2 的魔法数字好维护得多。" }
+    ]},
+    { id:"c9s5", title:"内存对齐与结构体数组排序", blocks:[
+      { t:"code", cap:"qsort：给结构体数组按成绩排序", c:`#include <stdlib.h>
+#include <string.h>
+
+typedef struct { char name[20]; int id; double score; } Stu;
+
+/* 比较函数：qsort 要求的固定签名，返回值 负数/0/正数 */
+int cmp_by_score(const void *pa, const void *pb)
+{
+    const Stu *a = (const Stu *)pa, *b = (const Stu *)pb;
+    if (a->score < b->score) return -1;
+    if (a->score > b->score) return  1;
+    return 0;
+    /* 整数可简写成 return a->id - b->id; 但浮点/大数相减会溢出，别偷懒 */
+}
+
+int main(void) {
+    Stu cls[3] = {{"张三",1,88},{ "李四",2,95},{ "王五",3,76}};
+    qsort(cls, 3, sizeof(Stu), cmp_by_score);
+    for (int i = 0; i < 3; i++) printf("%s %.0f\\n", cls[i].name, cls[i].score);
+    return 0;
+}` },
+      { t:"list", h:"qsort 四个参数怎么记", items:[
+        "<code>qsort(首地址, 元素个数, 每个元素字节数, 比较函数)</code> —— 顺序：数组、n、sizeof、cmp。",
+        "比较函数签名固定为 <code>int cmp(const void *a, const void *b)</code>：先把 <code>void*</code> 强转成具体类型再用。",
+        "返回 <b>负数 = a 排前，正数 = b 排前，0 = 相等</b>；想降序就把比较反过来。",
+        "<code>strcmp</code> 的返回值正好符合这个约定，所以字符串排序直接 <code>return strcmp(x, y);</code>。"
+      ]},
+      { t:"fold", h:"深入一步：结构体内存对齐", items:[
+        "CPU 按『字』读内存更高效，所以编译器会在成员之间插入<b>填充字节</b>，让每个成员的地址是自身大小的整数倍。",
+        "<code>struct { char c; int i; };</code> 不是 1+4=5 字节，而是 <b>8 字节</b>（c 后补 3 字节）；把成员按大小从大到小排，往往能少浪费内存。",
+        "<code>sizeof</code> 会把填充算进去，所以<b>别用 sizeof 猜成员偏移</b>，用 <code>offsetof(struct S, i)</code>（<code>stddef.h</code>）。",
+        "写二进制文件 / 网络协议时对齐会坑人：直接 <code>fwrite(&s, sizeof(s), 1, fp)</code> 会把填充字节也写进去，换台编译器读可能错位。要逐字段序列化。"
+      ]},
+      { t:"quiz", q:"在常见的 64 位编译器上，struct { char c; int i; }; 的 sizeof 通常是？", opts:["5","8","4","16"], ans:1, exp:"char 占 1 字节，但 int 要求 4 字节对齐，编译器会在 c 后面补 3 个填充字节，总共 8。把成员按大小降序排列（int 在前、char 在后）常能减少这种浪费。" }
     ]}
   ]
 });
@@ -1479,6 +2131,75 @@ while (fgets(line, sizeof(line), fp) != NULL) {   /* 读到文件尾返回NULL *
 }
 fclose(fp);` },
       { t:"tip", h:"fprintf / fscanf 就是 printf / scanf 加了个文件参数；fgets 是最稳的整行读取。读写二进制（图片等）用 fread/fwrite，需要时查表即可。" }
+    ]},
+    { id:"c10s3", title:"格式化读写与二进制读写", blocks:[
+      { t:"code", cap:"文本方式：fprintf 写、fscanf 读，格式必须对齐", c:`#include <stdio.h>
+
+typedef struct { char name[20]; int id; double score; } Stu;
+
+/* 写：每条记录一行，字段用空格分隔 */
+FILE *fp = fopen("stu.txt", "w");
+Stu a = {"张三", 2026001, 92.5};
+fprintf(fp, "%s %d %.1f\\n", a.name, a.id, a.score);
+fclose(fp);
+
+/* 读：格式串要和写的时候一一对应，并检查返回值 */
+Stu b;
+fp = fopen("stu.txt", "r");
+while (fscanf(fp, "%19s %d %lf", b.name, &b.id, &b.score) == 3)
+    printf("%s %d %.1f\\n", b.name, b.id, b.score);
+fclose(fp);` },
+      { t:"warn", h:"<code>fscanf</code> 的返回值是<b>成功匹配的字段数</b>，用它当循环条件最稳。<code>%19s</code> 里的 19 是限长（数组 20 要留一格给 <code>\\0</code>），不加就是潜在的溢出漏洞。" },
+      { t:"code", cap:"二进制方式：整块内存直接读写", c:`Stu cls[3] = { /* ... */ };
+
+FILE *fp = fopen("stu.dat", "wb");        /* 注意 b：binary */
+fwrite(cls, sizeof(Stu), 3, fp);         /* 一次写 3 个结构体 */
+fclose(fp);
+
+Stu in[3];
+fp = fopen("stu.dat", "rb");
+size_t got = fread(in, sizeof(Stu), 3, fp);  /* 返回成功读到的『块数』 */
+printf("读到 %zu 条\\n", got);
+fclose(fp);` },
+      { t:"table", head:["对比","文本模式 (r/w/a)","二进制模式 (rb/wb/ab)"], rows:[
+        ["存储内容","字符（人能看懂，可用记事本打开）","内存原始字节（记事本打开是乱码）"],
+        ["换行符","Windows 下 <code>\\n</code> 自动转 <code>\\r\\n</code>","原样写入，不转换"],
+        ["读写函数","fprintf / fscanf / fgets / fputs","fwrite / fread"],
+        ["可移植性","高，换个平台也能读","低：结构体对齐、大小端、类型长度都可能不同"],
+        ["适合","配置文件、成绩单、日志","图片、音频、大量数值、需要精确复位的存档"]
+      ]},
+      { t:"tip", h:"跨平台的长期存档一律用<b>文本方式</b>。二进制快，但把 <code>sizeof(struct)</code> 的填充字节、机器的大小端一起写进文件，换台电脑就可能读错——第 9 章的对齐坑在这里会再次出现。" }
+    ]},
+    { id:"c10s4", title:"文件定位、状态判断与错误处理", blocks:[
+      { t:"code", cap:"fseek / ftell：在文件里随意跳", c:`FILE *fp = fopen("data.bin", "rb");
+fseek(fp, 0, SEEK_END);        /* 挪到文件末尾 */
+long size = ftell(fp);          /* 当前位置 = 文件总字节数 */
+rewind(fp);                     /* 回到开头，等价 fseek(fp,0,SEEK_SET) */
+
+fseek(fp, 3 * sizeof(int), SEEK_SET);  /* 直接跳到第 4 个 int */
+int x;
+fread(&x, sizeof(int), 1, fp);
+
+if (ferror(fp)) perror("读取失败");   /* perror 会打印具体系统原因 */
+fclose(fp);` },
+      { t:"table", head:["函数","作用"], rows:[
+        ["<code>fseek(fp, offset, origin)</code>","移动读写位置；origin 取 <code>SEEK_SET</code> 开头 / <code>SEEK_CUR</code> 当前 / <code>SEEK_END</code> 末尾"],
+        ["<code>ftell(fp)</code>","返回当前位置距开头的字节数（long）"],
+        ["<code>rewind(fp)</code>","回到开头并清除错误标志"],
+        ["<code>feof(fp)</code>","是否<b>已经</b>读到过文件尾（注意：读失败之后才置位）"],
+        ["<code>ferror(fp)</code>","是否发生读写错误"],
+        ["<code>perror(\"提示\")</code>","打印上一次系统调用失败的具体原因"],
+        ["<code>remove(\"x.txt\")</code> / <code>rename</code>","删除 / 重命名文件"]
+      ]},
+      { t:"list", h:"文件操作的六条纪律", items:[
+        "<b>每次 fopen 都判 NULL</b>：路径写错、文件被占用、权限不足都会失败，而且报错信息藏在 <code>perror</code> 里。",
+        "<b>打开模式别选错</b>：<code>\"w\"</code> 会<b>清空原文件</b>，调试时一不留神就把数据洗没了；要保留旧内容用 <code>\"a\"</code>。",
+        "<b>读写成对检查返回值</b>：<code>fscanf</code> 看匹配数、<code>fread/fwrite</code> 看块数、<code>fgets</code> 看是否 NULL。",
+        "<b>fclose 不能省</b>：缓冲区要等关闭（或 <code>fflush</code>）才真正落盘，程序异常退出时没关的文件可能丢数据。",
+        "<b>别用 <code>while(!feof(fp))</code></b> 当循环条件，会多处理一轮，见下面这道题。",
+        "<b>路径用相对路径</b>：写 <code>\"data.txt\"</code> 落在程序的工作目录（不一定是 exe 所在目录），找不到文件时先打印当前目录排查。"
+      ]},
+      { t:"quiz", q:"while (!feof(fp)) { fgets(line, 128, fp); puts(line); } 常见的问题是？", opts:["完全正常","最后一行会被多处理一次","第一行读不到","编译报错"], ans:1, exp:"feof 只有在『读取已经失败』之后才置位。最后一次 fgets 返回 NULL（line 里还是上一次的旧内容），循环体仍执行一遍，于是最后一行被重复打印。正确写法：while (fgets(line, sizeof(line), fp) != NULL) puts(line);" }
     ]}
   ]
 });
@@ -1543,6 +2264,856 @@ double r = SQUARE(3);      /* 替换成 ((3) * (3)) = 9 */` },
       ]},
       { t:"tip", h:"最后一条建议，也是最值钱的一条：<b>每天写代码，哪怕只有 20 分钟</b>。编程是手艺，不是知识——看会了不算会，敲对了才算会。祝入门顺利 🎉" },
       { t:"quiz", q:"以下哪项不是内存泄漏的表现？", opts:["free 之后继续使用指针","忘了 free 申请的内存","申请的地址弄丢了","程序占的内存持续增长"], ans:0, exp:"free 后继续用是『悬垂指针』（随时崩溃）；内存泄漏指忘了 free 或丢了地址没法 free，导致内存持续被占、不释放。两者都是堆区管理事故，但表现不同。" }
+    ]},
+    { id:"c11s6", title:"calloc / realloc 与堆内存完整清单", blocks:[
+      { t:"table", head:["函数","作用","初值","典型用法"], rows:[
+        ["<code>malloc(n)</code>","申请 n 字节","<b>不初始化</b>（垃圾值）","动态数组、节点"],
+        ["<code>calloc(k, size)</code>","申请 k 个 size 字节","<b>自动清零</b>","需要全 0 的数组/位图"],
+        ["<code>realloc(p, n)</code>","调整已申请块的大小","新增部分不初始化","数组不够长时扩容"],
+        ["<code>free(p)</code>","归还","—","必须与申请一一对应"]
+      ]},
+      { t:"code", cap:"realloc 扩容的正确姿势", c:`int cap = 4, n = 0;
+int *a = malloc(cap * sizeof(int));
+
+/* ✘ 危险写法：realloc 失败返回 NULL，原来的地址直接丢了 → 内存泄漏 */
+/* a = realloc(a, cap * 2 * sizeof(int)); */
+
+/* ✔ 正确写法：用临时变量接住 */
+if (n == cap) {
+    int *tmp = realloc(a, cap * 2 * sizeof(int));
+    if (tmp != NULL) { a = tmp; cap *= 2; }
+    else { /* 扩容失败：a 仍有效，可以报错或按原容量继续 */ }
+}
+free(a);
+a = NULL;` },
+      { t:"ana", h:"<code>realloc</code> 可能<b>原地扩容</b>，也可能因为后面空间不够而<b>另找一块、搬走数据、释放旧块</b>。所以旧指针在调用后<b>一律作废</b>，只能用返回值；而且失败时原块仍然有效，千万别把 NULL 直接赋回给唯一的指针。" },
+      { t:"list", h:"堆内存八条铁律", items:[
+        "<code>malloc/calloc/realloc</code> 返回值<b>先判 NULL</b> 再用，尤其是申请很大内存时。",
+        "算大小写 <code>n * sizeof(*p)</code> 而不是 <code>n * sizeof(int)</code>——改类型时不用改两处。",
+        "<b>谁申请谁释放</b>，且恰好一次：<code>free</code> 两次 = 崩溃；一次都不 free = 泄漏。",
+        "<code>free</code> 之后立刻 <code>p = NULL</code>，防悬垂指针被误用（free(NULL) 是安全的，什么都不做）。",
+        "<b>不要 free 非 malloc 来的地址</b>：栈变量、字符串字面量、malloc 块中间的指针，free 了就是未定义行为。",
+        "越界写堆块（<code>a[n]=...</code>）常常不立刻崩，而是悄悄破坏 malloc 的记账信息，几行之后才在 free 时炸——最难查的 bug 之一。",
+        "结构体里有指针成员时，<b>先释放成员再释放结构体</b>，否则成员占的堆内存就漏了。",
+        "长期运行的程序（服务器、嵌入式）尤其要查泄漏：Linux 下 <code>valgrind</code>，或编译器开 <code>-fsanitize=address</code>。"
+      ]},
+      { t:"quiz", q:"int *p = realloc(p, new_size); 这样写最大的风险是？", opts:["编译报错","realloc 失败返回 NULL 时，原内存地址丢失导致泄漏","一定扩容失败","新内存不会清零"], ans:1, exp:"realloc 失败时返回 NULL 且原块保持不变。直接赋回 p 会把唯一能找到原块的指针覆盖掉，既没法继续用、也没法 free。务必用临时变量接住，失败时保留原指针。" }
+    ]},
+    { id:"c11s7", title:"多文件工程、static / extern 与 gcc 编译链", blocks:[
+      { t:"code", cap:"static 与 extern：控制『谁能看见我』", c:`/* ---------- util.c ---------- */
+int  g_count = 0;              /* 外部链接：别的文件能访问 */
+static int s_hidden = 0;       /* 内部链接：只在本文件可见，不怕重名 */
+
+static int helper(void) { return s_hidden++; }  /* 只给本文件用的私有函数 */
+int  public_api(void) { return helper(); }
+
+/* ---------- main.c ---------- */
+extern int g_count;            /* 声明：g_count 定义在别的文件 */
+/* extern int s_hidden;        ← 链接报错：人家是 static 私有的 */
+int main(void) { g_count = public_api(); return 0; }` },
+      { t:"list", h:"四个易混的作用域关键字", items:[
+        "<b><code>static</code> 修饰全局变量/函数</b>：改成「内部链接」，只在当前 .c 可见——相当于给文件加了一层私有封装，避免多文件重名冲突。",
+        "<b><code>static</code> 修饰局部变量</b>：不改范围，只把寿命延长到程序结束、值在多次调用间保留（第 6 章讲过）。<b>同一个关键字，两种完全不同的用途</b>，考试爱考。",
+        "<b><code>extern</code></b>：声明「这个变量/函数定义在别处」，不分配新空间。头文件里放声明，某个 .c 里放唯一定义。",
+        "<b><code>const</code></b>：只读，不等于常量表达式；<b>头文件里别放全局变量定义</b>，否则每个 include 它的 .c 都各自定义一份，链接时重复定义。"
+      ]},
+      { t:"table", head:["阶段","命令","做了什么","典型报错"], rows:[
+        ["预处理","<code>gcc -E main.c -o main.i</code>","展开 #include、#define、条件编译","找不到头文件 / 宏展开错"],
+        ["编译","<code>gcc -S main.i -o main.s</code>","C 代码 → 汇编，检查语法类型","语法错误、类型不匹配"],
+        ["汇编","<code>gcc -c main.s -o main.o</code>","汇编 → 机器码目标文件","—"],
+        ["链接","<code>gcc main.o util.o -o app</code>","把多个 .o 和库拼成可执行文件","<code>undefined reference</code> / 重复定义"]
+      ]},
+      { t:"code", cap:"日常一条命令就够了", c:`gcc -std=c11 -Wall -Wextra -O2 main.c util.c -o app
+#  -std=c11   指定语言标准（别让编译器用几十年前的默认方言）
+#  -Wall -Wextra  打开全部常用警告，把隐患扼杀在编译期
+#  -O2       优化（调试时改用 -g -O0，配合 gdb）
+
+# 先只编译不链接，适合大项目增量构建：
+gcc -c main.c -o main.o
+gcc -c util.c -o util.o
+gcc main.o util.o -o app
+
+# 或者直接交给 make / CMake 管理，文件多了别手敲命令` },
+      { t:"tip", h:"第 1 章的编译流水线在这里落地了：写课设时把功能拆成 <code>main.c</code> + <code>stu.c</code> + <code>stu.h</code>，编译命令只是多写一个文件名，但代码结构会清爽十倍。" }
+    ]},
+    { id:"c11s8", title:"C 标准、未定义行为清单与写好代码的习惯", blocks:[
+      { t:"table", head:["标准","年份","你可能感受到的变化"], rows:[
+        ["C89 / C90","1989","老教材的基准：变量必须在块开头声明，<code>//</code> 注释不支持"],
+        ["C99","1999","<b>现在最常用的基准</b>：<code>for(int i=...)</code>、<code>//</code>、<code>long long</code>、变长数组、指定初始化"],
+        ["C11","2011","<code>_Static_assert</code>、原子操作、匿名结构体/联合体，VLA 改为可选"],
+        ["C17 / C23","2018 / 2023","C17 主要是修 bug；C23 增加了 <code>nullptr</code>、<code>typeof</code> 等，工具链还在跟进"]
+      ]},
+      { t:"warn", h:"写代码前先确认老师/判题机用的是哪个标准。OJ 上 <code>for (int i=0; ...)</code> 报「'for' loop initial declarations are only allowed in C99」，就是编译器按 C89 在编译；加 <code>-std=c99</code> 即可。" },
+      { t:"list", h:"十大未定义行为（UB）避雷清单", items:[
+        "访问<b>未初始化</b>的局部变量（值是垃圾）。",
+        "数组<b>越界</b>读写，包括 <code>a[n]</code> 这种『刚好一位』。",
+        "解引用 <b>NULL / 野指针 / 已释放</b> 的指针。",
+        "<b>有符号整数溢出</b>、除零、<code>%</code> 对负数以外的坑。",
+        "同一表达式里<b>多次修改同一变量</b>（<code>i++ + i++</code>）。",
+        "函数参数求值顺序依赖（<code>f(i++, i++)</code>）。",
+        "修改<b>字符串字面量</b>：<code>char *p=\"Hi\"; p[0]='h';</code>。",
+        "返回<b>指向局部变量</b>的指针 / 数组。",
+        "类型不匹配的指针强转后解引用、<code>printf</code> 占位符与实参类型不符。",
+        "跨函数使用已 <code>free</code> 的内存、<code>free</code> 两次或非堆地址。"
+      ]},
+      { t:"fold", h:"深入一步：让编译器替你抓 bug", items:[
+        "永远开 <code>-Wall -Wextra -Wpedantic</code>，并<b>把警告当错误对待</b>。『未使用的变量』『格式串不匹配』『可能未初始化』这些警告，几乎每条都对应一个真实隐患。",
+        "<code>gcc -fsanitize=address,undefined -g main.c -o app</code>：运行时会精确报出越界、Use-After-Free、整数溢出，是查内存 bug 的利器（Clang 同样支持）。",
+        "调试版用 <code>-g -O0</code>（保留符号、不优化，断点才对得上行号）；发布版再用 <code>-O2</code>。",
+        "断言：<code>#include &lt;assert.h&gt;</code> 后写 <code>assert(p != NULL);</code>，发布时用 <code>-DNDEBUG</code> 一键关掉，不占运行时开销。"
+      ]},
+      { t:"list", h:"从『能跑』到『写得像样』的六条习惯", items:[
+        "变量<b>定义即初始化</b>；指针没合法地址就先 <code>= NULL</code>。",
+        "一个函数只做一件事，超过 50 行就该考虑拆；函数名用动词，变量名用名词。",
+        "所有魔法数字提成 <code>const</code> 或 <code>#define</code>，数组长度统一用 <code>sizeof</code> 算。",
+        "所有输入都校验返回值与范围；所有资源（文件、堆内存）都成对开关。",
+        "把重复逻辑提成函数，别复制粘贴——复制一份就多一份要改的 bug。",
+        "提交前用「边界值」自测：n=0、n=1、n=最大值、空输入、全相同数据。"
+      ]},
+      { t:"quiz", q:"想让一个全局变量只在当前 .c 文件内可见，应该？", opts:["加 extern","加 static","加 const","加 volatile"], ans:1, exp:"文件作用域的 static 把外部链接改成内部链接，其他 .c 即使 extern 声明也链接不到它——这是 C 里做『文件私有』的标准手法。注意和函数内 static 局部变量（延长寿命）区分开。" }
+    ]}
+  ]
+});
+
+/* ---------- 第 12 章 常用算法与解题套路 ---------- */
+CH.push({
+  id:"ch12", title:"常用算法：把语法变成解题能力", desc:"数位拆解、素数与公约数、查找排序、枚举递推、递归分治，附复杂度直觉。",
+  secs:[
+    { id:"c12s1", title:"从题目到代码：四步翻译法", blocks:[
+      { t:"ana", h:"学完语法却『看题发懵』，是因为缺一层翻译能力。别急着写代码，先把题目拆成四句话：<b>输入是什么 → 要输出什么 → 中间要记哪些状态 → 用什么循环把状态推到答案</b>。" },
+      { t:"code", cap:"示例：统计一串成绩里的最高分、平均分和不及格人数", c:`/* 输入：n 个成绩；输出：最高分、平均分、不及格人数
+   状态：max / sum / fail；循环：一个个读进来更新状态 */
+int n; scanf("%d", &n);
+int max = -1, sum = 0, fail = 0;
+for (int i = 0; i < n; i++) {
+    int s; scanf("%d", &s);
+    if (s > max) max = s;
+    sum += s;
+    if (s < 60) fail++;
+}
+printf("最高 %d 平均 %.2f 不及格 %d\\n", max, sum / (double)n, fail);` },
+      { t:"list", h:"四步翻译法", items:[
+        "<b>① 输入</b>：几个数据？什么类型？范围多大？（决定用 int 还是 long long、开多大数组）",
+        "<b>② 输出</b>：一个数、一行、还是一张表？格式要求（保留几位小数）常是扣分点。",
+        "<b>③ 状态</b>：循环过程中要记住什么？累加和、计数器、最大值、标志位，还是整个数组？",
+        "<b>④ 循环</b>：遍历一遍够不够？要不要双重循环？边界从 0 还是 1 开始？",
+        "写完先<b>手算一组小数据</b>（n=1、n=3），再上机跑——这一步能挡掉一半的低级 bug。"
+      ]},
+      { t:"tip", h:"题目里出现「所有」「任意一个」「最多/最少」「一共多少种」，基本都在提示你用<b>穷举 + 计数/最值</b>；出现「已经排好序」「找某个值」，就该想到二分。" }
+    ]},
+    { id:"c12s2", title:"数学类：数位拆解、素数与公约数", blocks:[
+      { t:"code", cap:"五个必背小程序", c:`/* ① 数位拆解：/10 去尾、%10 取尾 */
+int n = 2026, sum = 0, rev = 0, cnt = 0;
+while (n > 0) {
+    int d = n % 10;      /* 个位数 */
+    sum += d;            /* 各位数字之和 */
+    rev = rev * 10 + d;  /* 反转数字 */
+    cnt++;
+    n /= 10;
+}
+/* sum=10, rev=6202, cnt=4 */
+
+/* ② 判断素数：只需试到 sqrt(n)，别试到 n-1 */
+int is_prime(int x) {
+    if (x < 2) return 0;
+    for (int i = 2; i * i <= x; i++)   /* i*i<=x 避免 sqrt 浮点 */
+        if (x % i == 0) return 0;
+    return 1;
+}
+
+/* ③ 最大公约数：辗转相除 */
+int gcd(int a, int b) { while (b) { int t = a % b; a = b; b = t; } return a; }
+
+/* ④ 最小公倍数 = a/gcd*b（先除后乘防溢出） */
+int lcm(int a, int b) { return a / gcd(a,b) * b; }
+
+/* ⑤ 快速幂：二分思路，O(log n) */
+long long qpow(long long a, int n) {
+    long long r = 1;
+    while (n) { if (n & 1) r *= a; a *= a; n >>= 1; }
+    return r;
+}` },
+      { t:"table", head:["任务","核心手法","容易错的地方"], rows:[
+        ["判断回文数","反转后与原数比较","n 会被循环改掉，先存一份 orig"],
+        ["水仙花数 / 完数","穷举 + 数位拆解","内层循环用错的变量"],
+        ["素数判定","试除到 <code>i*i&lt;=x</code>","写成 <code>i&lt;x</code> 太慢；<code>sqrt(x)</code> 有浮点误差"],
+        ["最大公约数","辗转相除","忘了处理负数，先取绝对值"],
+        ["进制转换","反复 %base 和 /base，倒序输出","用数组存每位，别边算边正序打印"]
+      ]},
+      { t:"warn", h:"<code>i * i &lt;= x</code> 在 x 接近 int 上限时 <code>i*i</code> 自己会溢出！更稳的写法是 <code>i &lt;= x / i</code>。这种『边界值溢出』是算法题最隐蔽的失分点。" }
+    ]},
+    { id:"c12s3", title:"查找与排序：从 O(n²) 到 O(n log n)", blocks:[
+      { t:"code", cap:"选择排序：每轮从剩下里挑最小的", c:`void selection_sort(int a[], int n)
+{
+    for (int i = 0; i < n - 1; i++) {
+        int k = i;                       /* 记录最小值的下标 */
+        for (int j = i + 1; j < n; j++)
+            if (a[j] < a[k]) k = j;
+        if (k != i) { int t = a[i]; a[i] = a[k]; a[k] = t; }
+    }
+}
+/* 无论数据怎样都固定比约 n²/2 次，交换最多 n-1 次 */` },
+      { t:"code", cap:"冒泡排序加个『提前收工』开关", c:`void bubble_sort(int a[], int n)
+{
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0;
+        for (int j = 0; j < n - 1 - i; j++)
+            if (a[j] > a[j+1]) {
+                int t = a[j]; a[j] = a[j+1]; a[j+1] = t;
+                swapped = 1;
+            }
+        if (!swapped) break;   /* 这一轮没换过 = 已经有序，直接收工 */
+    }
+}` },
+      { t:"table", head:["算法","平均复杂度","空间","稳定性","一句话点评"], rows:[
+        ["顺序查找","O(n)","O(1)","—","最简单，不要求有序"],
+        ["二分查找","O(log n)","O(1)","—","<b>必须有序</b>，快得离谱"],
+        ["冒泡排序","O(n²)","O(1)","稳定","教学用，实际很少用"],
+        ["选择排序","O(n²)","O(1)","不稳定","交换次数少"],
+        ["插入排序","O(n²)","O(1)","稳定","<b>小规模/基本有序时最快</b>"],
+        ["qsort（标准库）","O(n log n)","O(log n)","不稳定","工程首选，会写 cmp 就行"]
+      ]},
+      { t:"list", h:"复杂度直觉速记", items:[
+        "n=1000：O(n²) 约 100 万次，眨眼完成；n=100000：O(n²) 就是 100 亿次，跑到天荒地老。",
+        "O(n log n) 与 O(n) 的差距在 n=100 万时大约是 20 倍，而 O(n²) 与 O(n log n) 差的是<b>几万倍</b>。",
+        "判断规模：题目给 n ≤ 10⁵，基本排除双重循环；n ≤ 20，才可能是穷举/搜索。",
+        "空间换时间很常见：用哈希表/桶数组能把查找从 O(n) 降到 O(1)，代价是多占内存。"
+      ]},
+      { t:"quiz", q:"对 10 万个整数排序，下面哪个选择最不合理？", opts:["标准库 qsort","自己写冒泡排序","先排序再二分查找","用归并/快排思路"], ans:1, exp:"冒泡是 O(n²)，10 万数据约 50 亿次比较，可能要跑几分钟甚至更久；qsort / 快排 / 归并是 O(n log n)，通常零点几秒。数据规模一大，算法选择比代码优化重要得多。" }
+    ]},
+    { id:"c12s4", title:"枚举、递推与贪心：三种最实用的思路", blocks:[
+      { t:"code", cap:"枚举：百钱百鸡（三重循环可优化成两重）", c:`/* 公鸡5元 母鸡3元 三只小鸡1元，100元买100只 */
+for (int x = 0; x <= 20; x++)          /* 公鸡最多 20 只 */
+    for (int y = 0; y <= 33; y++) {     /* 母鸡最多 33 只 */
+        int z = 100 - x - y;            /* 小鸡数由前两个决定，少一层循环 */
+        if (z >= 0 && z % 3 == 0 && 5*x + 3*y + z/3 == 100)
+            printf("%d %d %d\\n", x, y, z);
+    }` },
+      { t:"code", cap:"递推：从已知推未知（斐波那契 / 前缀和）", c:`/* 前缀和：一次预处理，之后任意区间和 O(1) */
+int a[1000], pre[1001] = {0};
+for (int i = 0; i < n; i++) pre[i+1] = pre[i] + a[i];
+int range_sum(int l, int r) { return pre[r+1] - pre[l]; }  /* 闭区间 [l,r] */
+
+/* 杨辉三角：每个数由上一行两个相邻数推出 */
+int tri[10][10] = {0};
+for (int i = 0; i < 10; i++) {
+    tri[i][0] = 1;
+    for (int j = 1; j <= i; j++) tri[i][j] = tri[i-1][j-1] + tri[i-1][j];
+}` },
+      { t:"ana", h:"三种思路的区别：<b>枚举</b>把所有可能都试一遍（保证不漏，但要会剪枝）；<b>递推</b>用已经算出来的结果滚出下一个（把重复计算消掉）；<b>贪心</b>每一步都选眼前最好的（不总是对的，必须证明，典型反例是「找零钱」用最大面额不一定最优）。" },
+      { t:"tip", h:"枚举优化三板斧：<b>缩小范围</b>（公鸡最多 20 只）、<b>用约束消去一维</b>（z 直接算出来）、<b>提前 break</b>（已经超过目标就别往下试）。能减一层循环，速度就是数量级的差别。" }
+    ]},
+    { id:"c12s5", title:"递归分治：把大问题切成两半", blocks:[
+      { t:"code", cap:"分治模板：二分查找 + 归并的合并步骤", c:`/* 分治三步：切分 → 分别解决 → 合并答案 */
+int bsearch_(int a[], int lo, int hi, int key)
+{
+    if (lo > hi) return -1;                 /* 出口：区间空了 */
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == key) return mid;
+    if (a[mid] > key) return bsearch_(a, lo, mid-1, key);
+    else               return bsearch_(a, mid+1, hi, key);
+}
+
+/* 归并排序的核心是「合并两个已有序数组」 */
+void merge(int a[], int l, int m, int r, int tmp[])
+{
+    int i = l, j = m+1, k = l;
+    while (i <= m && j <= r)
+        tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];
+    while (i <= m) tmp[k++] = a[i++];
+    while (j <= r) tmp[k++] = a[j++];
+    for (int t = l; t <= r; t++) a[t] = tmp[t];
+}` },
+      { t:"list", h:"写递归分治的检查清单", items:[
+        "<b>出口</b>：区间为空 / 规模为 1 时直接返回，别忘。",
+        "<b>切分</b>：每次必须让规模严格变小（<code>mid-1</code> / <code>mid+1</code>，不能传回原区间）。",
+        "<b>合并</b>：把两个子答案合成整个答案，这一步最容易漏写。",
+        "<b>复杂度</b>：每次切一半、每层共 O(n)，层数 log n，总 O(n log n)。",
+        "<b>辅助空间</b>：归并需要额外数组，别在递归里反复 malloc，一次性开好传进去。"
+      ]},
+      { t:"fold", h:"深入一步：汉诺塔与递归树", items:[
+        "汉诺塔 <code>hanoi(n, A, B, C)</code> 的思路只有一句：先把上面 n-1 个从 A 借 C 挪到 B，再把最大的从 A 挪到 C，最后把 n-1 个从 B 借 A 挪到 C。移动次数 2ⁿ-1，n=64 就是天文数字。",
+        "画递归树能帮助估算工作量：fib 的递归树每层翻倍（指数级），二分查找的递归树每层只有一个节点（log n 级）。",
+        "递归改迭代的通用工具是<b>栈</b>（第 9 章链表 / 数组模拟栈都行），但入门阶段先看懂递归写法即可。"
+      ]}
+    ]}
+  ]
+});
+
+/* ---------- 第 13 章 调试、测试与代码质量 ---------- */
+CH.push({
+  id:"ch13", title:"调试与代码质量：从能跑到可靠", desc:"三类错误分诊、printf/断点调试、断言与防御式编程、测试用例设计。",
+  secs:[
+    { id:"c13s1", title:"先分诊：编译错、链接错、运行时错、逻辑错", blocks:[
+      { t:"table", head:["类型","发生阶段","典型信息","处理方向"], rows:[
+        ["编译错误","编译","<code>error: expected ';'</code>","语法：符号、括号、类型声明"],
+        ["警告","编译","<code>warning: unused variable</code>","<b>不是错但要当错看</b>，常藏着隐患"],
+        ["链接错误","链接","<code>undefined reference to ...</code>","函数只声明没定义 / 忘了把 .c 加进编译命令 / 拼错名字"],
+        ["运行时错误","运行","闪退、Segmentation fault","指针、越界、除零、scanf 忘 &"],
+        ["逻辑错误","运行","能跑完但答案不对","算法边界、初值、整数除法、条件写反"]
+      ]},
+      { t:"ana", h:"最折磨人的是最后一类：<b>程序不报错，只是答案错</b>。编译器已经帮不了你了，这时候靠的是『把中间状态打印出来』和『设计能暴露问题的小数据』。" },
+      { t:"list", h:"排查顺序（照着走，别乱猜）", items:[
+        "① 先确认<b>输入真的读进来了</b>：读完立刻 printf 一遍，很多『算法错』其实是 scanf 格式串写错。",
+        "② 在循环里打印<b>关键状态</b>：i、sum、max 每轮的值，看哪一轮开始偏。",
+        "③ 检查<b>边界</b>：n=0、n=1、刚好等于阈值、数组最后一个元素。",
+        "④ 检查<b>类型</b>：整数除法、int 溢出、float 精度、%d 打 double。",
+        "⑤ 缩小范围：注释掉一半代码，确认问题还在不在，二分定位。"
+      ]},
+      { t:"tip", h:"改 bug 的铁律：<b>一次只改一处，改完立刻重新编译运行</b>。同时改三处，好了也不知道是哪处起作用，坏了更没法回滚。" }
+    ]},
+    { id:"c13s2", title:"printf 调试法与断点调试器", blocks:[
+      { t:"code", cap:"插桩：把程序的『心跳』打出来", c:`#include <stdio.h>
+#define DBG(x) printf("[DEBUG %s:%d] %s = %d\\n", __FILE__, __LINE__, #x, (x))
+
+int main(void)
+{
+    int sum = 0;
+    for (int i = 0; i < 5; i++) {
+        sum += i;
+        DBG(sum);          /* 不用手写变量名，#x 自动把表达式变字符串 */
+    }
+    printf("结果 %d\\n", sum);
+    return 0;
+}
+/* 输出：[DEBUG main.c:9] sum = 0 ... 一眼看出哪一轮开始不对 */` },
+      { t:"ana", h:"<code>__FILE__</code>、<code>__LINE__</code> 是预定义宏，<code>#x</code> 是宏里的『字符串化』操作符——把参数变成字符串字面量。这类小工具写一次，整个课设都能复用。" },
+      { t:"table", head:["gdb 命令","缩写","作用"], rows:[
+        ["<code>gcc -g main.c -o app</code>","—","编译时带调试信息（<b>必须</b>）"],
+        ["<code>gdb ./app</code>","—","启动调试器"],
+        ["<code>break 12</code>","<code>b 12</code>","在第 12 行设断点"],
+        ["<code>run</code>","<code>r</code>","运行到断点停住"],
+        ["<code>print sum</code>","<code>p sum</code>","查看变量当前值"],
+        ["<code>next</code> / <code>step</code>","<code>n</code> / <code>s</code>","执行下一行 / 进入函数"],
+        ["<code>continue</code>","<code>c</code>","继续跑到下一个断点"],
+        ["<code>backtrace</code>","<code>bt</code>","崩溃时看调用栈，定位是哪层函数炸的"]
+      ]},
+      { t:"list", h:"两种调试法怎么选", items:[
+        "<b>printf 插桩</b>：无需配置、任何环境都能用，适合查看循环里大量中间值、OJ 环境、嵌入式板子。",
+        "<b>断点调试</b>：能随时暂停、单步、看调用栈，适合指针/递归这类『状态复杂』的问题。",
+        "VS Code / Dev-C++ 里点行号左侧设红点、按 F5 启动，本质就是 gdb 的图形界面。",
+        "调试完记得<b>删掉或关掉调试输出</b>（用 <code>#ifdef DEBUG</code> 包起来最干净），别把一堆 DEBUG 行交上去。"
+      ]}
+    ]},
+    { id:"c13s3", title:"断言、错误码与防御式编程", blocks:[
+      { t:"code", cap:"assert：把『绝不该发生』的情况钉死", c:`#include <assert.h>
+#include <stdio.h>
+
+double avg(int a[], int n)
+{
+    assert(a != NULL);   /* 契约：调用方不能传空指针 */
+    assert(n > 0);        /* 契约：n 必须为正 */
+    int s = 0;
+    for (int i = 0; i < n; i++) s += a[i];
+    return (double)s / n;
+}
+
+int main(void)
+{
+    FILE *fp = fopen("data.txt", "r");
+    if (fp == NULL) { perror("打开失败"); return 1; }  /* 运行期错误用返回值处理 */
+    /* ... */
+    fclose(fp);
+    return 0;
+}` },
+      { t:"warn", h:"<b>assert 不是错误处理</b>：它用来抓『程序写错了』，发布时加 <code>-DNDEBUG</code> 会被整段编译掉。用户输入非法、文件打不开、内存申请失败这类<b>运行期正常可能发生的失败</b>，必须用 if + 返回值/错误码处理，不能靠 assert。" },
+      { t:"table", head:["手段","适用","例子"], rows:[
+        ["<code>assert</code>","内部契约、开发期","<code>assert(n &gt; 0)</code>"],
+        ["返回值","可能失败的操作","<code>if (scanf(...) != 1) return 1;</code>"],
+        ["<code>errno</code> / <code>perror</code>","系统调用失败","文件、网络、内存申请"],
+        ["日志/调试宏","长期运行的程序","<code>#ifdef DEBUG</code> 包裹输出"],
+        ["输入校验","一切外部输入","范围检查、长度限制、清缓冲区"]
+      ]},
+      { t:"list", h:"防御式编程六条", items:[
+        "所有指针参数先判 NULL；所有数组参数额外收一个长度 n。",
+        "循环边界用 <code>n</code> 或 <code>sizeof</code> 算出来，不写死数字。",
+        "除法前检查除数、开方前检查非负、下标使用前检查范围。",
+        "<code>if</code> 哪怕只有一行也写 <code>{ }</code>；<code>switch</code> 永远带 <code>default</code>。",
+        "函数返回错误时保持状态一致（别改了一半数据才失败）。",
+        "把「不可能」写成 assert：真发生了，程序立刻带着文件名行号停下，比默默算出错结果好一万倍。"
+      ]}
+    ]},
+    { id:"c13s4", title:"测试用例：怎么自己把 bug 找出来", blocks:[
+      { t:"code", cap:"给一个函数写自测（不用框架也能测）", c:`#include <assert.h>
+
+int max3(int a, int b, int c) {
+    int m = a;
+    if (b > m) m = b;
+    if (c > m) m = c;
+    return m;
+}
+
+int main(void)
+{
+    assert(max3(1,2,3) == 3);       /* 典型情况 */
+    assert(max3(3,2,1) == 3);       /* 最大值在第一个 */
+    assert(max3(2,3,2) == 3);       /* 有并列 */
+    assert(max3(-1,-5,-2) == -1);   /* 全负数 ← 最常漏 */
+    assert(max3(0,0,0) == 0);      /* 全零 */
+    printf("全部通过\\n");
+    return 0;
+}` },
+      { t:"list", h:"必测的六组边界数据", items:[
+        "<b>空 / 零</b>：n=0、空数组、空字符串——循环一次都不进时还正确吗？",
+        "<b>单个元素</b>：n=1，<code>for</code> 边界、<code>max=a[0]</code> 的初始化还成立吗？",
+        "<b>最大值/最小值</b>：INT_MAX 附近会不会溢出？",
+        "<b>重复 / 全相同</b>：排序、去重、查找的稳定性。",
+        "<b>已排序 / 逆序</b>：排序算法在最好/最坏输入下的表现。",
+        "<b>非法输入</b>：字母、负数、超长字符串、文件不存在——程序是优雅报错还是直接崩？"
+      ]},
+      { t:"tip", h:"OJ 题只给你「样例通过」，那是<b>最低要求</b>。自己补上 n=0、n=1、全负数、超长这四类再交，通过率会明显不一样。" },
+      { t:"quiz", q:"程序编译、链接都通过，运行也不崩，但输出结果不对——这属于？", opts:["编译错误","链接错误","运行时错误","逻辑错误"], ans:3, exp:"语法、符号、内存都没问题，说明机器执行无误，是『算法或条件写错了』——逻辑错误只能靠打印中间状态、边界测试和代码走查来定位，编译器帮不上忙。" }
+    ]}
+  ]
+});
+
+/* ---------- 第 14 章 标准库速查手册 ---------- */
+CH.push({
+  id:"ch14", title:"标准库速查手册：别重复造轮子", desc:"stdio / stdlib / string / ctype / math / time 常用函数与命令行参数、随机数的正确用法。",
+  secs:[
+    { id:"c14s1", title:"stdio.h 输入输出全家福", blocks:[
+      { t:"table", head:["函数","作用","要点"], rows:[
+        ["<code>printf / scanf</code>","格式化输出 / 输入","scanf 变量要 &amp;，返回值是成功项数"],
+        ["<code>putchar / getchar</code>","单个字符 输出 / 输入","getchar 返回 int（要能装下 EOF）"],
+        ["<code>puts / gets</code>","整行输出 / 输入","<b>gets 已废弃</b>，用 fgets"],
+        ["<code>fgets(s, n, fp)</code>","安全读一行","stdin 表示键盘；会保留换行符"],
+        ["<code>fprintf / fscanf</code>","文件的格式化读写","第一个参数是 FILE*"],
+        ["<code>sprintf / snprintf</code>","格式化写进字符串","<b>一律用 snprintf</b>"],
+        ["<code>sscanf</code>","从字符串里按格式读","解析配置行、拆分字段"],
+        ["<code>fopen / fclose</code>","打开 / 关闭","判 NULL、必配对"],
+        ["<code>fread / fwrite</code>","二进制块读写","返回成功块数"],
+        ["<code>fseek / ftell / rewind</code>","移动 / 查询位置","随机访问文件"],
+        ["<code>remove / rename</code>","删除 / 重命名","文件管理"]
+      ]},
+      { t:"code", cap:"EOF 与 getchar 的标准写法", c:`int ch;
+while ((ch = getchar()) != EOF) {   /* 必须用 int 接，不能用 char */
+    putchar(toupper(ch));
+}
+/* 终端里 Ctrl+D（Linux/macOS）或 Ctrl+Z + 回车（Windows）产生 EOF */` },
+      { t:"warn", h:"<code>getchar()</code> 返回 <code>int</code> 而不是 char，是为了能返回 <code>EOF</code>（通常是 -1）。用 <code>char</code> 接住时，值为 0xFF 的字节可能被误判成 EOF，循环提前结束。" }
+    ]},
+    { id:"c14s2", title:"stdlib / string / ctype / math 常用函数", blocks:[
+      { t:"table", head:["头文件","函数","用途"], rows:[
+        ["<code>stdlib.h</code>","<code>malloc calloc realloc free</code>","堆内存管理"],
+        ["","<code>atoi atof strtol strtod</code>","字符串 → 数字（推荐 strtol）"],
+        ["","<code>rand srand</code>","伪随机数"],
+        ["","<code>qsort bsearch</code>","通用排序 / 二分查找"],
+        ["","<code>abs labs exit system</code>","绝对值 / 退出 / 执行系统命令"],
+        ["<code>string.h</code>","<code>strlen strcpy strncpy strcat strncat</code>","长度与复制拼接"],
+        ["","<code>strcmp strncmp strchr strstr strtok</code>","比较与查找 / 分割"],
+        ["","<code>memcpy memmove memset memcmp</code>","按字节操作任意内存"],
+        ["<code>ctype.h</code>","<code>isalpha isdigit isspace toupper tolower</code>","单字符判断转换"],
+        ["<code>math.h</code>","<code>sqrt pow fabs ceil floor round sin cos log</code>","数学运算（链接加 <code>-lm</code>）"]
+      ]},
+      { t:"code", cap:"qsort 与 bsearch 配套使用", c:`#include <stdlib.h>
+int cmp_int(const void *a, const void *b) {
+    return *(const int*)a - *(const int*)b;   /* 升序 */
+}
+int main(void) {
+    int a[] = {9, 3, 7, 1, 5}, n = 5;
+    qsort(a, n, sizeof(int), cmp_int);        /* 1 3 5 7 9 */
+    int key = 7;
+    int *hit = bsearch(&key, a, n, sizeof(int), cmp_int);
+    if (hit) printf("找到 %d\\n", *hit);
+    return 0;
+}` },
+      { t:"warn", h:"<code>memcpy</code> 的两块内存<b>不能重叠</b>（重叠是 UB），重叠时用 <code>memmove</code>。<code>strtok</code> 会修改原字符串且内部用静态状态，不能在两次调用间嵌套使用——解析一行时先把原串拷一份。" },
+      { t:"tip", h:"用 math.h 编译时记得加 <code>-lm</code>：<code>gcc main.c -o app -lm</code>，否则会报 <code>undefined reference to 'sqrt'</code>——这是最常被误当成「代码写错」的链接问题。" }
+    ]},
+    { id:"c14s3", title:"随机数、时间与命令行参数", blocks:[
+      { t:"code", cap:"rand 的正确用法：只播种一次", c:`#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void)
+{
+    srand((unsigned)time(NULL));   /* 播种：整个程序只调用一次！ */
+    for (int i = 0; i < 5; i++)
+        printf("%d ", rand() % 100);        /* 0~99 */
+    printf("\\n随机小数 %.2f\\n", (double)rand() / RAND_MAX);
+
+    /* 生成 [lo, hi] 区间的整数 */
+    int lo = 10, hi = 20;
+    int x = lo + rand() % (hi - lo + 1);
+    return 0;
+}` },
+      { t:"warn", h:"两个高频错误：① <b>不 srand</b> —— 每次运行都得到同一串「随机数」；② <b>把 srand 放进循环</b> —— 一秒内 time(NULL) 不变，循环里每次都播同一个种子，打印出一串相同数字。播种放在 main 开头，且只播一次。" },
+      { t:"code", cap:"time.h：计时与格式化时间", c:`#include <time.h>
+clock_t t0 = clock();
+/* ... 要测速的代码 ... */
+printf("耗时 %.3f 秒\\n", (double)(clock() - t0) / CLOCKS_PER_SEC);
+
+time_t now = time(NULL);
+printf("%s", ctime(&now));      /* 直接打印可读时间，自带换行 */
+struct tm *p = localtime(&now);
+printf("%d-%02d-%02d\\n", p->tm_year+1900, p->tm_mon+1, p->tm_mday);` },
+      { t:"list", h:"知识点清单", items:[
+        "<code>rand() % n</code> 得到 0~n-1；<code>lo + rand() % (hi-lo+1)</code> 得到闭区间 [lo, hi]。",
+        "<code>rand()</code> 是<b>伪</b>随机（线性同余），别用来做密码学用途；C 里 RAND_MAX 通常只有 32767，取大范围要注意。",
+        "<code>time(NULL)</code> 返回自 1970-01-01 起的秒数（Unix 时间戳）；<code>clock()</code> 返回 CPU 时钟，用来测算法耗时。",
+        "<code>argc/argv</code> 让程序接收命令行参数，配合 <code>atoi(argv[1])</code> 就能写「带参数的小工具」。",
+        "<code>system(\"cls\")</code> 这类调用依赖操作系统，课设里能少用就少用——可移植性差且有不小的安全争议。"
+      ]},
+      { t:"quiz", q:"rand() % 100 产生的整数范围是？", opts:["1~100","0~99","0~100","-100~100"], ans:1, exp:"取模 100 的余数只能是 0 到 99。要 1~100 写成 rand()%100 + 1；要闭区间 [lo,hi] 用 lo + rand()%(hi-lo+1)。" }
+    ]},
+    { id:"c14s4", title:"不会用就查：手册的正确打开方式", blocks:[
+      { t:"list", h:"查一个陌生库函数的四步", items:[
+        "<b>看签名</b>：<code>void *memcpy(void *dst, const void *src, size_t n);</code> —— 参数顺序、类型、const 位置全写在里面。",
+        "<b>看返回值</b>：是成功/失败标志、还是结果本身？<code>strchr</code> 返回指针且可能 NULL，<code>strcmp</code> 返回 0 表示相等。",
+        "<b>看边界与所有权</b>：缓冲区要多大？要不要调用方 free？会不会改动传入的参数？",
+        "<b>写一个 10 行小程序验证</b>：打印返回值，比读十遍文档管用。"
+      ]},
+      { t:"table", head:["资源","怎么用","适合"], rows:[
+        ["编译器头文件","直接打开 <code>stdio.h</code> 看声明","确认本机实现、宏定义"],
+        ["<code>man 3 printf</code>","Linux/macOS 终端","最权威的函数手册"],
+        ["cppreference（C 部分）","在线检索","示例 + 标准版本标注"],
+        ["<code>gcc -Wall -Wextra</code>","编译","参数类型传错时立刻警告"],
+        ["IDE 跳转定义","VS Code 里 Ctrl+点击","快速看声明与实现"]
+      ]},
+      { t:"fold", h:"深入一步：C 标准库不包含什么", items:[
+        "C 标准库<b>没有</b>：字符串类型、动态数组容器、哈希表、JSON 解析、网络、图形界面、线程（C11 才有 <code>threads.h</code>，且很多实现不支持）。",
+        "这些都要自己用结构体 + 指针 + malloc 造，或用第三方库。这也解释了为什么学 C 一定要把指针和内存吃透——<b>标准库只给了砖，房子得自己盖</b>。",
+        "反过来看，Python/Java 里一行搞定的事，C 里要写 30 行；但你会因此清楚地知道那 30 行里每一步在内存里做了什么，这就是学 C 的价值。"
+      ]},
+      { t:"tip", h:"别把标准库函数当黑箱：<code>strlen</code> 是 O(n) 的，放在循环条件里 <code>for(i=0; i&lt;strlen(s); i++)</code> 会让整个循环退化成 O(n²)。先存 <code>int n = strlen(s);</code> 再用。" }
+    ]}
+  ]
+});
+
+/* ---------- 第 15 章 位、字节与底层表示 ---------- */
+CH.push({
+  id:"ch15", title:"底层必修：位、字节与补码", desc:"二进制与十六进制、补码与溢出、位运算实战、大小端与位域——单片机和操作系统的地基。",
+  secs:[
+    { id:"c15s1", title:"二进制、十六进制与内存单位", blocks:[
+      { t:"ana", h:"内存里没有 42 这个数，只有 32 个灯泡的亮灭。<b>1 字节 = 8 位</b>，能表示 0~255；两个十六进制位正好等于一字节，所以底层调试全用 0x 记法。" },
+      { t:"table", head:["记法","例子","换算"], rows:[
+        ["二进制（C23 才有 0b）","<code>0b00101010</code>","= 42"],
+        ["八进制","<code>052</code>","= 42（开头 0 是记号，别多写一个）"],
+        ["十进制","<code>42</code>","= 42"],
+        ["十六进制","<code>0x2A</code>","2×16 + 10 = 42"],
+        ["单位","1 B = 8 bit；1 KB = 1024 B","1 MB / 1 GB 同理按 1024 递进"]
+      ]},
+      { t:"code", cap:"用 printf 把同一个数的四种长相打出来", c:`#include <stdio.h>
+int main(void)
+{
+    int x = 42;
+    printf("十进制 %d\\n", x);
+    printf("八进制 %o\\n", x);      /* 52 */
+    printf("十六进制 0x%x / 0x%X\\n", x, x);  /* 0x2a / 0x2A */
+    printf("无符号 %u\\n", (unsigned)x);
+
+    /* 手写打印二进制：从最高位往低位逐位取 */
+    for (int i = 7; i >= 0; i--)
+        printf("%d", (x >> i) & 1);   /* 00101010 */
+    putchar('\\n');
+    return 0;
+}` },
+      { t:"list", h:"为什么程序员爱用十六进制", items:[
+        "1 个十六进制位 = 4 个二进制位，<code>0xFF</code> 一眼就是 11111111，比数 8 个 0/1 快得多。",
+        "地址、颜色（<code>#RRGGBB</code>）、寄存器配置、机器码全用十六进制表示。",
+        "位掩码常写成 <code>0x01 / 0x80 / 0xFF</code>；<code>1u &lt;&lt; n</code> 是造「第 n 位为 1」掩码的标准写法。",
+        "注意 <code>printf(&quot;%d&quot;, 0x2A)</code> 输出的仍是 42——<b>进制只是书写方式，值不变</b>。"
+      ]},
+      { t:"warn", h:"C 标准（C89~C17）里 <code>0b1010</code> <b>不是</b>合法字面量，只有 C23 和 GCC 扩展支持。写可移植代码请用十六进制或移位构造。" }
+    ]},
+    { id:"c15s2", title:"补码：负数到底怎么存", blocks:[
+      { t:"ana", h:"计算机不想为减法单独造电路，于是把负数存成「加它会溢出回目标值」的形式——<b>补码</b>。规则一句话：<b>按位取反再加 1</b>。" },
+      { t:"code", cap:"8 位示意：-5 的补码", c:`/* 8 位有符号 char 的视角 */
+  5     = 0000 0101
+  取反   = 1111 1010
+  +1     = 1111 1011   ← 这就是 -5 的补码（= 0xFB = 251 无符号）
+
+  5 + (-5) = 0000 0101 + 1111 1011 = 1 0000 0000
+             ↑ 第 9 位溢出被丢掉，剩下 0000 0000 = 0  ✔
+
+/* 亲眼看看 32 位 int 的 -5 长什么样 */
+int x = -5;
+printf("0x%08x\\n", (unsigned)x);   /* fffffffb */` },
+      { t:"table", head:["类型","位数","范围","溢出时的表现"], rows:[
+        ["<code>signed char</code>","8","-128 ~ 127","有符号溢出 = 未定义行为"],
+        ["<code>unsigned char</code>","8","0 ~ 255","明确按 256 取模回绕"],
+        ["<code>int</code>","通常 32","约 -2³¹ ~ 2³¹-1","UB，别依赖"],
+        ["<code>unsigned int</code>","通常 32","0 ~ 2³²-1","明确按 2³² 取模"],
+        ["<code>long long</code>","64","约 ±9.2×10¹⁸","UB"]
+      ]},
+      { t:"fold", h:"深入一步：右移、符号位与常见坑", items:[
+        "<b>右移负数</b>：C 标准没规定是算术右移（补符号位）还是逻辑右移（补 0），取决于编译器——所以别对负数做 <code>&gt;&gt;</code> 期望确定结果。用 <code>unsigned</code> 转换后右移才是纯位操作。",
+        "<b>移位位数越界</b>：<code>1 &lt;&lt; 32</code> 对 32 位 int 是未定义行为。造高位掩码请写 <code>1u &lt;&lt; 31</code>（u 表示 unsigned）。",
+        "<b>~0 = -1</b>：全 1 的位模式在补码里就是 -1，所以 <code>~(1u &lt;&lt; n)</code> 常用来造「除了第 n 位全 1」的清位掩码。",
+        "<b>char 的符号性</b>：<code>char</code> 到底等价于 signed 还是 unsigned char 是<b>实现定义</b>的，跨平台处理字节流时显式写 <code>unsigned char</code>。"
+      ]},
+      { t:"tip", h:"判断奇偶用 <code>x &amp; 1</code>、判断 2 的幂用 <code>x &amp;&amp; !(x &amp; (x-1))</code>、取低 8 位用 <code>x &amp; 0xFF</code>——这些位技巧在嵌入式和协议解析里天天见。" }
+    ]},
+    { id:"c15s3", title:"位运算实战：置位、清位、翻转、取位", blocks:[
+      { t:"code", cap:"寄存器操作四件套（用宏封装）", c:`#include <stdint.h>
+#define SET_BIT(r, n)  ((r) |=  (1u << (n)))        /* 第 n 位置 1 */
+#define CLR_BIT(r, n)  ((r) &= ~(1u << (n)))        /* 第 n 位清 0 */
+#define TGL_BIT(r, n)  ((r) ^=  (1u << (n)))        /* 第 n 位翻转 */
+#define GET_BIT(r, n)  (((r) >> (n)) & 1u)          /* 读第 n 位 */
+
+uint32_t reg = 0;
+SET_BIT(reg, 5);        /* 点亮第 5 位：0x20 */
+SET_BIT(reg, 0);
+CLR_BIT(reg, 5);         /* 熄灭：0x01 */
+TGL_BIT(reg, 0);         /* 翻转回 0x00 */
+printf("%u\\n", GET_BIT(reg, 5));` },
+      { t:"code", cap:"常用组合技", c:`unsigned x = 0x2A;         /* 0010 1010 */
+
+/* ① 取低 4 位 / 高 4 位 */
+unsigned lo = x & 0x0F;      /* 0xA */
+unsigned hi = (x >> 4) & 0x0F;/* 0x2 */
+
+/* ② 数一数有几个 1（Brian Kernighan 技巧） */
+int cnt = 0;
+for (unsigned t = x; t; t &= t - 1) cnt++;   /* 每次消掉最低位的 1 */
+
+/* ③ 判断是否为 2 的幂（x>0） */
+int is_pow2 = x && !(x & (x - 1));
+
+/* ④ 不用临时变量交换两数（仅趣味，实际别用） */
+int a = 3, b = 5;
+a ^= b; b ^= a; a ^= b;   /* a=5, b=3 */` },
+      { t:"table", head:["需求","写法","为什么"], rows:[
+        ["置 1 若干位","<code>r |= mask</code>","或运算：有 1 就 1，不影响别的位"],
+        ["清 0 若干位","<code>r &amp;= ~mask</code>","与运算：与 0 必为 0"],
+        ["翻转若干位","<code>r ^= mask</code>","异或：与 1 异或必翻转"],
+        ["读某一位","<code>(r &gt;&gt; n) &amp; 1</code>","先移到位 0，再与 1"],
+        ["乘 / 除 2ⁿ","<code>x &lt;&lt; n</code> / <code>x &gt;&gt; n</code>","仅对非负且无溢出时成立"]
+      ]},
+      { t:"warn", h:"异或交换两数有个致命前提：<b>a 和 b 不能是同一块内存</b>。若传的是同一个变量的地址（或数组里 a[i]、a[i]），第一次 <code>a ^= b</code> 就把值清成 0 了。老老实实用临时变量，编译器会优化成一样高效。" }
+    ]},
+    { id:"c15s4", title:"大小端、位域与寄存器思维", blocks:[
+      { t:"ana", h:"一个 4 字节整数 <code>0x12345678</code> 存进内存，高位字节放低地址还是高地址？<b>小端</b>（x86、多数 ARM）：低地址放 78；<b>大端</b>（网络协议、部分单片机）：低地址放 12。网络传输统一用大端，所以才有 <code>htonl/ntohl</code> 这组函数。" },
+      { t:"code", cap:"三行判断你的机器是大端还是小端", c:`int x = 0x12345678;
+unsigned char *p = (unsigned char *)&x;   /* 用 char* 才能逐字节看 */
+printf("首字节 = 0x%02x\\n", p[0]);
+/* 输出 0x78 → 小端；0x12 → 大端 */
+
+/* 位域：按『位』分配结构体成员，硬件寄存器描述常用 */
+struct Flags {
+    unsigned power : 1;   /* 只占 1 位：0/1 */
+    unsigned mode  : 3;   /* 占 3 位：0~7 */
+    unsigned       : 2;   /* 无名位域：留空 2 位 */
+    unsigned error : 1;
+};` },
+      { t:"list", h:"底层知识点清单", items:[
+        "<b>大小端只影响多字节数据</b>：char、字符串、UTF-8 字节流都不受影响。",
+        "用 <code>unsigned char *</code> 逐字节查看任意对象，是 C 里合法且常用的『透视』手段（其他类型指针强转后解引用可能违反严格别名规则）。",
+        "<b>位域</b>的具体布局（从高位还是低位开始、能否跨字节）是<b>实现定义</b>的，写跨平台协议别依赖位域，老老实实用移位 + 掩码。",
+        "<code>volatile</code> 告诉编译器「这个变量会被硬件/中断改，别优化掉读写」——操作内存映射寄存器时必须加，普通变量加了只会拖慢速度。",
+        "嵌入式常见套路：<code>volatile uint32_t *reg = (volatile uint32_t *)0x40020000; *reg |= (1 &lt;&lt; 5);</code> 一句话点亮某个外设位。"
+      ]},
+      { t:"quiz", q:"unsigned char x = 0x0F; 执行 x ^= 0xFF; 后 x 的值是？", opts:["0xF0","0x0F","0x00","0xFF"], ans:0, exp:"异或的规则是『不同为 1』：0x0F = 0000 1111，与 1111 1111 逐位异或后变成 1111 0000 = 0xF0。与全 1 异或等价于按位取反，常用于翻转一组标志位。" }
+    ]}
+  ]
+});
+
+/* ---------- 第 16 章 综合项目 ---------- */
+CH.push({
+  id:"ch16", title:"综合实战：学生成绩管理系统", desc:"把结构体、数组、函数、文件、菜单循环串成一个几百行的完整项目，并给出可扩展方向。",
+  secs:[
+    { id:"c16s1", title:"先设计，再敲代码", blocks:[
+      { t:"ana", h:"前面 15 章都是零件，这一章把它们装成一台机器。新手最容易犯的错是「打开编辑器就写 main」——正确顺序是<b>先定数据、再定功能、最后定菜单</b>。" },
+      { t:"table", head:["模块","要做什么","用到的知识点"], rows:[
+        ["数据模型","一个学生 = 姓名 + 学号 + 3 门成绩 + 平均分","结构体、数组、typedef"],
+        ["增","录入一条记录，检查学号不重复","循环、字符串、输入校验"],
+        ["删 / 改","按学号查找后删除或改分","数组元素挪动、查找"],
+        ["查","按姓名/学号查，或列出全部","遍历、字符串比较"],
+        ["排序","按平均分或学号排序","qsort / 选择排序、比较函数"],
+        ["存档","启动时读、退出时写","fopen / fprintf / fscanf / fclose"],
+        ["界面","循环打印菜单，按选项分派","do-while、switch、函数封装"]
+      ]},
+      { t:"list", h:"动手前先定好的四件事", items:[
+        "<b>容量</b>：<code>#define MAXN 100</code> 用静态数组，简单够用；想不限量再换 malloc 动态数组。",
+        "<b>唯一键</b>：学号 id 作为身份标识，录入时查重、查找/删除都按它来。",
+        "<b>数据落盘格式</b>：一行一个学生、字段空格分隔，用文本方式便于用记事本检查。",
+        "<b>函数清单</b>：每个功能一个函数，main 只负责菜单循环——改功能时不会牵一发动全身。"
+      ]},
+      { t:"tip", h:"建议按「先能录入和列出 → 再存盘 → 再查删改 → 最后排序」的顺序增量开发。<b>每加一个功能就编译运行一次</b>，别攒到 300 行才第一次编译。" }
+    ]},
+    { id:"c16s2", title:"数据模型与程序骨架", blocks:[
+      { t:"code", cap:"step1：头文件、结构体与全局数据", c:`#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define MAXN     100
+#define DATAFILE "students.txt"
+
+typedef struct {
+    char   name[20];
+    int    id;
+    double score[3];
+    double avg;
+} Stu;
+
+static Stu cls[MAXN];      /* static：只在本文件可见 */
+static int n = 0;           /* 当前学生数 */
+
+/* 函数原型：先声明，实现可以放 main 后面 */
+void   load(void);
+void   save(void);
+void   add_stu(void);
+void   list_all(void);
+int    find_by_id(int id);
+void   del_stu(void);
+void   sort_by_avg(void);
+void   menu(void);` },
+      { t:"code", cap:"step2：菜单与 main（程序的心跳）", c:`void menu(void)
+{
+    printf("\\n===== 学生成绩管理系统 =====\\n");
+    printf("1 录入  2 列表  3 查找  4 删除\\n");
+    printf("5 按平均分排序  0 保存并退出\\n");
+    printf("请选择：");
+}
+
+int main(void)
+{
+    load();                       /* 启动先把旧数据读回来 */
+    int choice;
+    do {
+        menu();
+        if (scanf("%d", &choice) != 1) {   /* 输入了字母？清掉这一行 */
+            while (getchar() != '\\n');
+            choice = -1;
+        }
+        switch (choice) {
+            case 1: add_stu();       break;
+            case 2: list_all();      break;
+            case 3: { int id; printf("学号："); scanf("%d", &id);
+                      int k = find_by_id(id);
+                      if (k >= 0) printf("%s 平均 %.1f\\n", cls[k].name, cls[k].avg);
+                      else printf("没找到\\n"); break; }
+            case 4: del_stu();        break;
+            case 5: sort_by_avg();   break;
+            case 0: save(); printf("已保存，再见\\n"); break;
+            default: printf("无效选项\\n");
+        }
+    } while (choice != 0);
+    return 0;
+}` },
+      { t:"list", h:"这段骨架里藏了前面哪些章", items:[
+        "<code>do-while + switch</code>：第 4 章的菜单循环；<code>scanf</code> 返回值校验：第 4/13 章。",
+        "<code>static Stu cls[]</code> 与 <code>static int n</code>：第 6/11 章的文件私有状态。",
+        "<code>case 3: { ... }</code> 里加花括号：switch 的 case 里定义局部变量必须包一块，否则编译报错。",
+        "函数原型统一放前面、实现放后面：第 6 章的声明/定义分离。"
+      ]}
+    ]},
+    { id:"c16s3", title:"核心功能与文件存档", blocks:[
+      { t:"code", cap:"step3：增、查、删、排序", c:`static void recalc(Stu *s)
+{
+    double sum = 0;
+    for (int i = 0; i < 3; i++) sum += s->score[i];
+    s->avg = sum / 3.0;              /* 3.0 保证浮点除法 */
+}
+
+int find_by_id(int id)
+{
+    for (int i = 0; i < n; i++) if (cls[i].id == id) return i;
+    return -1;
+}
+
+void add_stu(void)
+{
+    if (n >= MAXN) { printf("满了\\n"); return; }
+    Stu s;
+    printf("姓名 学号 三科成绩：");
+    if (scanf("%19s %d %lf %lf %lf", s.name, &s.id,
+              &s.score[0], &s.score[1], &s.score[2]) != 5) {
+        printf("输入格式错\\n"); while (getchar() != '\\n'); return;
+    }
+    if (find_by_id(s.id) >= 0) { printf("学号重复\\n"); return; }
+    recalc(&s);
+    cls[n++] = s;                     /* 结构体整体赋值，第 9 章 */
+    printf("已添加，平均 %.2f\\n", s.avg);
+}
+
+void list_all(void)
+{
+    printf("%-12s %-10s %s\\n", "姓名", "学号", "平均分");
+    for (int i = 0; i < n; i++)
+        printf("%-12s %-10d %.2f\\n", cls[i].name, cls[i].id, cls[i].avg);
+}
+
+void del_stu(void)
+{
+    int id; printf("要删除的学号："); scanf("%d", &id);
+    int k = find_by_id(id);
+    if (k < 0) { printf("没找到\\n"); return; }
+    for (int i = k; i < n-1; i++) cls[i] = cls[i+1];  /* 整体前挪 */
+    n--;  printf("已删除\\n");
+}
+
+int cmp_avg(const void *a, const void *b)
+{
+    double x = ((const Stu*)a)->avg, y = ((const Stu*)b)->avg;
+    return (x < y) - (x > y);        /* 降序改成 (y<x)-(y>x) */
+}
+void sort_by_avg(void)
+{
+    qsort(cls, n, sizeof(Stu), cmp_avg);   /* 第 14 章 */
+    printf("已按平均分排序\\n");
+}` },
+      { t:"code", cap:"step4：文本存档，读写格式必须完全一致", c:`void save(void)
+{
+    FILE *fp = fopen(DATAFILE, "w");
+    if (!fp) { perror("保存失败"); return; }
+    for (int i = 0; i < n; i++)
+        fprintf(fp, "%s %d %.1f %.1f %.1f\\n", cls[i].name, cls[i].id,
+                cls[i].score[0], cls[i].score[1], cls[i].score[2]);
+    fclose(fp);
+}
+
+void load(void)
+{
+    FILE *fp = fopen(DATAFILE, "r");
+    if (!fp) return;                  /* 第一次运行文件不存在，正常 */
+    while (n < MAXN) {
+        Stu s;
+        int got = fscanf(fp, "%19s %d %lf %lf %lf", s.name, &s.id,
+                         &s.score[0], &s.score[1], &s.score[2]);
+        if (got != 5) break;         /* 读到文件尾或格式坏，停 */
+        recalc(&s);
+        cls[n++] = s;
+    }
+    fclose(fp);
+    printf("已载入 %d 条记录\\n", n);
+}` },
+      { t:"warn", h:"<b>写和读的格式串必须逐字对应</b>：写用 <code>%.1f</code>，读就得用 <code>%lf</code>；多写一个字段、少写一个空格，都会让后面所有记录错位。改格式时记得删掉旧数据文件重新生成。" },
+      { t:"tip", h:"<code>recalc</code> 是 static 私有辅助函数，<code>find_by_id</code> 被多个功能复用——这就是第 6 章说的「不重复」。项目越写越大，靠的就是这种小拆分。" }
+    ]},
+    { id:"c16s4", title:"编译运行、自测与扩展方向", blocks:[
+      { t:"code", cap:"编译与运行", c:`gcc -std=c11 -Wall -Wextra -g main.c -o stu
+./stu          # Windows 下是 stu.exe
+
+# 想拆成多文件（推荐）：
+#   main.c  → 菜单、main
+#   stu.c   → 数据 + 各功能实现
+#   stu.h   → Stu 定义、函数原型、MAXN / DATAFILE
+gcc -std=c11 -Wall -Wextra main.c stu.c -o stu` },
+      { t:"table", head:["自测项","怎么测","期望"], rows:[
+        ["首次启动","删掉 students.txt 再运行","『已载入 0 条记录』，不崩"],
+        ["录入 + 退出 + 重启","录 2 人 → 0 退出 → 再运行","数据还在，平均分会重算"],
+        ["重复学号","录两次同一个 id","提示『学号重复』，不插入"],
+        ["输入字母","菜单处敲 abc","提示无效选项，不刷屏死循环"],
+        ["删到空","把所有记录删光再列表","只剩表头，无越界"],
+        ["容量上限","造 101 条（可临时把 MAXN 改小测）","提示『满了』，不越界写"]
+      ]},
+      { t:"list", h:"十一个可扩展方向（挑一个做就是课设加分项）", items:[
+        "① 按姓名模糊查找（<code>strstr</code>）；② 成绩修改功能；③ 单科排名与各科平均分统计。",
+        "④ 成绩等级 / 绩点换算；⑤ 导出 CSV 能用 Excel 打开；⑥ 输入成绩时做 0~100 范围校验。",
+        "⑦ 把静态数组换成 <code>malloc + realloc</code> 动态扩容，取消 MAXN 限制。",
+        "⑧ 用链表存学生，练习插入/删除（第 9 章）；⑨ 加简单的登录口令（<code>strcmp</code>）。",
+        "⑩ 用 <code>enum</code> 定义菜单选项替代魔法数字；⑪ 加 <code>assert</code> 与统一错误码。",
+        "进阶：拆多文件 + 写 Makefile + 用 git 管理版本，这就是一个像样的软件工程雏形了。"
+      ]},
+      { t:"fold", h:"深入一步：这个项目里的『工程味』在哪", items:[
+        "<b>状态与界面分离</b>：cls/n 是数据，menu/main 只管交互，功能函数只操作数据——改界面不会弄坏数据。",
+        "<b>单一职责</b>：recalc 只算平均分、find_by_id 只查下标，谁都能复用，改一处全局生效。",
+        "<b>契约与校验</b>：所有输入检查返回值、所有容量检查边界、文件打开必判 NULL。",
+        "<b>持久化</b>：数据不写死在代码里，运行时读、退出时写，程序关了数据还在。",
+        "把这四点想明白，以后写任何语言、任何项目都是同一套思路。"
+      ]},
+      { t:"quiz", q:"项目里 save() 用 fopen(DATAFILE, \"w\")，每次退出时都重写整个文件，风险是？", opts:["完全没风险","写过程中程序中断会留下半个文件，旧数据也没了","文件会越来越大","编译不过"], ans:1, exp:"\"w\" 会先清空文件再写。如果写到一半断电/崩溃，磁盘上就只剩半截数据，连原来的存档也找不回。稳妥做法是先写临时文件、成功后 rename 替换（原子写），或至少用 \"a\" 追加增量日志。这是真实项目里很常见的可靠性考量。" }
     ]}
   ]
 });
@@ -1563,6 +3134,12 @@ function renderBlock(b){
         b.rows.map(function(r){ return "<tr>" + r.map(function(x){ return "<td>" + x + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></figure>";
     case "wg":
       return '<div class="wg" data-wg="' + b.name + '"></div>';
+    case "list":
+      return '<div class="klist"><h4>' + (b.h || "知识点清单") + "</h4><ul>" +
+        b.items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
+    case "fold":
+      return '<details class="fold"><summary>' + b.h + "</summary><div class=\"foldbody\">" +
+        b.items.map(function(x){ return "<p>" + x + "</p>"; }).join("") + "</div></details>";
     case "quiz":
       return '<div class="quizx" data-ans="' + b.ans + '"><div class="q">随堂测 · ' + b.q + "</div>" +
         b.opts.map(function(o){ return '<button class="opt">' + o + "</button>"; }).join("") +
@@ -1601,27 +3178,35 @@ function initWidgets(root){
 
 function buildSide(){
   var side = document.getElementById("side");
-  var html = '<div class="grp">开始</div><a href="#/" data-r="/">🏠 总览</a><div class="grp">基础篇</div>';
+  var html = '<div class="grp">开始</div><a href="#/" data-r="/">🏠 总览</a>';
   CH.forEach(function(c, i){
+    if(i === 0)  html += '<div class="grp">基础篇</div>';
+    if(i === 6)  html += '<div class="grp">核心篇 · 指针与内存</div>';
+    if(i === 11) html += '<div class="grp">提高与实战</div>';
     html += '<a href="#/' + c.id + '" data-r="' + c.id + '"><span class="no">' + (i+1) + "</span>" + c.title + "</a>";
-    if(i === 4) html += '<div class="grp">进阶篇</div>';
   });
   side.innerHTML = html;
 }
 
 function homeView(){
+  var nSec = 0, nCode = 0, nWg = 0, nQuiz = 0;
+  CH.forEach(function(c){ c.secs.forEach(function(s){ nSec++; s.blocks.forEach(function(b){
+    if(b.t === "code") nCode++;
+    else if(b.t === "wg") nWg++;
+    else if(b.t === "quiz") nQuiz++;
+  }); }); });
   var cards = CH.map(function(c, i){
     return '<a class="chcard" href="#/' + c.id + '"><span class="no">' + (i+1) + "</span><h3>" + c.title + "</h3><p>" + c.desc + "</p></a>";
   }).join("");
   return '<div class="home-hero"><h1>零基础 C 语言 · 从入门到精通</h1>' +
     "<p>写给完全没写过代码的你：每一步都有类比、有图、有能玩的演示，还有随堂小测。学完能独立写出几百行的程序，并为数据结构、单片机打好地基。</p>" +
-    '<div class="chips"><span>11 章 · 36 个代码示例</span><span>9 个交互动画</span><span>16 道随堂测</span><span>手机可学</span></div></div>' +
+    '<div class="chips"><span>' + CH.length + ' 章 · ' + nSec + ' 节</span><span>' + nCode + ' 个代码示例</span><span>' + nWg + ' 个交互动画</span><span>' + nQuiz + ' 道随堂测</span><span>手机可学</span></div></div>' +
     '<div class="howto"><h3>怎么用这个网站</h3><ol>' +
     "<li>按顺序学，每章 20~40 分钟；跳级容易在指针处翻车。</li>" +
     "<li>所有代码必须<b>亲手敲一遍再运行</b>——看懂和会写是两回事。</li>" +
-    "<li>橙色『随堂测』答错没关系，看解析，回头翻。</li>" +
+    "<li>橙色『随堂测』答错没关系，看解析，回头翻；蓝色『知识点清单』用来复习速查。</li>" +
     "<li>碰到交互组件（深色卡片）就大胆点按钮、拖滑块，玩坏不了。</li>" +
-    "<li>学完第 11 章，回头把每章随堂测再刷一遍——全对就算入门完成。</li></ol></div>" +
+    "<li>学完第 " + CH.length + " 章，回头把每章随堂测再刷一遍——全对就算入门完成。</li></ol></div>" +
     '<div class="chgrid">' + cards + "</div>";
 }
 
