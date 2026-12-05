@@ -55,23 +55,29 @@ else
   echo "[同步] 已跳过（--no-sync）"
 fi
 
-# 2) 检查改动
+# 2) 检查改动；工作区干净时仍要检查有没有「已提交但没推上去」的提交
 git -C "$REPO" add -A
 if git -C "$REPO" diff --cached --quiet; then
-  echo "没有改动，无需推送。"
-  exit 0
-fi
-echo
-echo "[改动文件]"
-git -C "$REPO" diff --cached --stat
-echo
+  AHEAD=$(git -C "$REPO" rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)
+  case "$AHEAD" in ''|*[!0-9]*) AHEAD=0 ;; esac
+  if [ "$AHEAD" -eq 0 ]; then
+    echo "没有改动，也没有待推送的提交，无需操作。"
+    exit 0
+  fi
+  echo "工作区干净，但有 $AHEAD 个本地提交尚未推送，直接推送。"
+else
+  echo
+  echo "[改动文件]"
+  git -C "$REPO" diff --cached --stat
+  echo
 
-# 3) 提交
-if [ -z "$MSG" ]; then
-  MSG="更新博客内容 $(date '+%Y-%m-%d %H:%M')"
+  # 3) 提交
+  if [ -z "$MSG" ]; then
+    MSG="更新博客内容 $(date '+%Y-%m-%d %H:%M')"
+  fi
+  echo "[提交] $MSG"
+  git -C "$REPO" commit -m "$MSG"
 fi
-echo "[提交] $MSG"
-git -C "$REPO" commit -m "$MSG"
 
 # 4) 推送（代理偶发 502，重试 3 次）
 OK=0

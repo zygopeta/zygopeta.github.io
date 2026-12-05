@@ -75,10 +75,7 @@ if exist "%SRC%\integral-guide\index.html" (
 rem ---- stage & check ----
 "%GIT%" -C "%REPO%" add -A
 "%GIT%" -C "%REPO%" diff --cached --quiet
-if not errorlevel 1 (
-  echo Nothing to commit. Working tree is clean.
-  goto :end
-)
+if not errorlevel 1 goto :clean_tree
 echo.
 echo [changes]
 "%GIT%" -C "%REPO%" diff --cached --stat
@@ -92,7 +89,19 @@ if "%MSG%"=="" (
 echo [commit] %MSG%
 "%GIT%" -C "%REPO%" commit -m "%MSG%"
 if errorlevel 1 goto :fail
+goto :do_push
 
+:clean_tree
+rem Working tree clean, but there may be local commits not pushed yet
+set "AHEAD=0"
+for /f "delims=" %%i in ('"%GIT%" -C "%REPO%" rev-list --count @{u}..HEAD 2^>nul') do set "AHEAD=%%i"
+if "!AHEAD!"=="0" (
+  echo Nothing to commit or push. Working tree is clean and up to date.
+  goto :end
+)
+echo Working tree clean, !AHEAD! local commits pending. Pushing now...
+
+:do_push
 rem ---- push with 3 retries (proxy 502 happens from time to time) ----
 set "OK=0"
 for /L %%i in (1,1,3) do if "!OK!"=="0" (
