@@ -265,14 +265,14 @@
   <div class="hero-inner">
     <div class="kicker">高等数学 · 第三章 → 第四章</div>
     <h1>不定积分 · 定积分：从"听不懂"到"会套路"</h1>
-    <p class="lead">不定积分不是一门需要背下来的学问，而是一套<em>识别信号的流程</em>。这份笔记先讲清楚它为什么让人晕，再给你四个方法、六道难关、三十三道分层习题（含 7 道压轴），最后加一栏定积分把两章接起来。</p>
+    <p class="lead">不定积分不是一门需要背下来的学问，而是一套<em>识别信号的流程</em>。这份笔记先讲清楚它为什么让人晕，再给你四个方法、六道难关、三十三道分层习题（含 7 道压轴），最后用两节定积分（概念框架 + 28 道题型训练）把两章接起来。</p>
     <div class="chips">
       <span class="chip">四大方法：<b>凑微分 · 三角代换 · 分部积分 · 有理函数</b></span>
-      <span class="chip">33 道习题<span style="color:var(--ink-3)">（含 7 道压轴 + 提示答案）</span></span>
-      <span class="chip"><b>新增第 10 节</b>：定积分学习与 9 道配套题</span>
+      <span class="chip">70 道习题<span style="color:var(--ink-3)">（33 打卡 + 37 定积分）</span></span>
+      <span class="chip"><b>第 10–11 节</b>：定积分概念 + 28 道中等偏上题型</span>
       <span class="chip">每题都可以<b>求导验回去</b></span>
     </div>
-    <div class="hint-line">建议顺序：先读第 0、1 节理解"它在干什么"，再背第 2 节公式表，然后按 3→4→5→6 学方法，最后做习题（A→B→C→D 组）；学完不定积分再看第 10 节的定积分。<code>Ctrl/Cmd + P</code> 可直接打印成纸质笔记。</div>
+    <div class="hint-line">建议顺序：先读第 0、1 节理解"它在干什么"，再背第 2 节公式表，然后按 3→4→5→6 学方法，最后做习题（A→B→C→D 组）；学完不定积分再看第 10 节建立概念，再按第 11 节的 A→I 组刷题型。<code>Ctrl/Cmd + P</code> 可直接打印成纸质笔记。</div>
   </div>
 </header>
 
@@ -291,6 +291,7 @@
       <a href="#sec-8"><span class="toc-num">8</span>分层习题（33 题）</a>
       <a href="#sec-9"><span class="toc-num">9</span>考前检查清单</a>
       <a href="#sec-10"><span class="toc-num">10</span>定积分：从面积到牛莱公式</a>
+      <a href="#sec-11"><span class="toc-num">11</span>定积分题型全覆盖（28 题）</a>
     </nav>
     <div class="aside-note">
       <b>一句话原则</b><br>
@@ -1207,7 +1208,248 @@
 
       <div class="box tip">
         <span class="tag">这一栏的落点</span>
-        <p style="margin-bottom:0">定积分的题，<strong>八成工夫花在"求原函数"上，两成花在"代限与对称性"上</strong> —— 而这八成正好就是前面九节练的东西。所以顺序是：先把 D 组压轴题做顺，再回来做这一栏的 9 道题，会明显轻松。做完记得用求导或几何意义验回去。</p>
+        <p style="margin-bottom:0">定积分的题，<strong>八成工夫花在"求原函数"上，两成花在"代限与对称性"上</strong> —— 而这八成正好就是前面九节练的东西。所以顺序是：先把 D 组压轴题做顺，再回来做这一栏的 9 道题，会明显轻松。做完记得用求导或几何意义验回去；想再上一档，接着做第 11 节的 28 道题型训练。</p>
+      </div>
+    </section>
+
+    <!-- ============ 11 ============ -->
+    <section id="sec-11">
+      <div class="sec-head"><span class="sec-no">11</span><h2>定积分题型全覆盖：28 道中等偏上训练</h2></div>
+      <p class="sec-sub">第 10 节给的是骨架，这一节给的是<strong>看到题目怎么下手</strong>。九组题按「识别信号 → 固定动作」编排，T1–T26 为必做，T27–T28 是几何应用选做（若课程尚未讲到面积与旋转体，可跳过）。</p>
+
+      <div class="box why">
+        <span class="tag">难度说明</span>
+        <p style="margin-bottom:0">刻意避开了两类题：一是纯代限送分题（第 10 节的定 1–定 9 已经练过），二是需要竞赛技巧的偏题。这里每道题都要求<strong>先做一个结构性动作</strong>——拆区间、换限、区间再现、把 $x$ 提出积分号、先取极限——再动笔算，这正是期中期末里区分度最高的那部分。每题都配了提示，卡住时先看提示，别直接翻答案。</p>
+      </div>
+
+      <h3>题型地图：看到什么 → 用什么</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th style="width:26%">识别信号</th><th style="width:36%">固定动作</th><th>对应题号</th></tr></thead>
+        <tbody>
+          <tr><td class="m">$\int_{-a}^{a}$、被积函数含 $e^x$、$\sin^n+\cos^n$</td><td class="m">判奇偶；用区间再现 $x\to a+b-x$</td><td class="m">T1–T4</td></tr>
+          <tr><td class="m">绝对值、$\max$、$\lfloor x\rfloor$、分段函数、$\sqrt{u^2}$</td><td class="m">找零点/分界点，拆区间后逐段积分</td><td class="m">T5–T8</td></tr>
+          <tr><td class="m">$x^n\cdot$（三角/指数/对数）</td><td class="m">分部积分；循环型把 $I$ 解出来</td><td class="m">T9–T11</td></tr>
+          <tr><td class="m">$\sin^n x$、$\cos^n x$、区间 $0$ 到 $\pi$</td><td class="m">点火公式递推；先用区间再现去掉 $x$</td><td class="m">T12–T14</td></tr>
+          <tr><td class="m">上限含 $x$、被积函数也含 $x$、$\int_0^1 f=$ 常数</td><td class="m">链式求导；提 $x$；令 $A=\int_0^1 f$ 解方程</td><td class="m">T15–T18</td></tr>
+          <tr><td class="m">$\frac1n\sum$、$x^n$ 在 $[0,1]$</td><td class="m">写成黎曼和 $\int_0^1 f$；夹逼估值</td><td class="m">T19–T21</td></tr>
+          <tr><td class="m">$\infty$ 限、分母在 interval 内为零</td><td class="m">先取极限；瑕点在内必须拆两段</td><td class="m">T22–T24</td></tr>
+          <tr><td class="m">证明两个积分相等 / 积分不等式</td><td class="m">换元 $t=a+b-x$；构造 $\int(f+\lambda g)^2\ge0$</td><td class="m">T25–T26</td></tr>
+          <tr class="group-row"><td colspan="3">选做 · 几何应用（面积与旋转体体积）</td></tr>
+          <tr><td class="m">两条曲线围成区域、绕 $x$ 轴旋转</td><td class="m">$\int(y_{上}-y_{下})\mathrm{d}x$、$\pi\int(y_{上}^2-y_{下}^2)\mathrm{d}x$</td><td class="m">T27–T28</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="group-title">A 组 · 对称性与区间再现（T1–T4）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0"><strong>① 区间再现</strong>：令 $t=a+b-x$，得 $\displaystyle\int_a^b f(x)\,\mathrm{d}x=\int_a^b f(a+b-x)\,\mathrm{d}x$。把两式相加，常能把讨厌的 $x$ 因子消掉。</p>
+        <p style="margin:2px 0"><strong>② 三个高频推论</strong>：$I=\displaystyle\int_0^{\pi/2}\frac{\sin^n x}{\sin^n x+\cos^n x}\mathrm{d}x=\frac{\pi}{4}$；$\displaystyle\int_0^{\pi}x f(\sin x)\,\mathrm{d}x=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,\mathrm{d}x$；$f$ 偶时 $\displaystyle\int_{-a}^{a}\frac{f(x)}{1+e^{x}}\mathrm{d}x=\int_0^{a}f(x)\,\mathrm{d}x$（用 $\frac{1}{1+e^x}+\frac{1}{1+e^{-x}}=1$）。</p>
+        <p style="margin-bottom:0" class="muted">信号：区间对称、被积函数里出现 $x$ 与 $\sin x$ 相乘、或分母是 $\sin^n+\cos^n$、$1+e^x$。<strong>先别急着求原函数</strong>，这些题的原函数往往根本写不出来。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T1</span>$\displaystyle\int_{-2}^{2}\left(x^3\cos x+\sqrt{4-x^2}\right)\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">$x^3\cos x$ 是奇函数；$\sqrt{4-x^2}$ 别硬算原函数，它是半径为 $2$ 的上半圆。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">奇函数部分在对称区间上为 $0$；$\displaystyle\int_{-2}^{2}\sqrt{4-x^2}\,\mathrm{d}x$ 是上半圆面积 $=\frac12\pi\cdot2^2=2\pi$。故结果为 $2\pi$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T2</span>$\displaystyle\int_0^{\pi/2}\frac{\sin^3x}{\sin^3x+\cos^3x}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">作 $x\to\frac{\pi}{2}-x$，$\sin$ 与 $\cos$ 互换，把原式和新式相加。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">记原积分为 $I$，换元后 $I=\displaystyle\int_0^{\pi/2}\frac{\cos^3x}{\cos^3x+\sin^3x}\mathrm{d}x$。相加得 $2I=\displaystyle\int_0^{\pi/2}1\,\mathrm{d}x=\frac{\pi}{2}$，故 $I=\frac{\pi}{4}$。注意结果与 $n$ 无关，把 $3$ 换成任意 $n$ 都一样。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T3</span>$\displaystyle\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">区间再现 $x\to\pi-x$：$\sin(\pi-x)=\sin x$，$\cos(\pi-x)=-\cos x$（平方后不变）。相加可消掉分子里的 $x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$I=\displaystyle\int_0^{\pi}\frac{(\pi-x)\sin x}{1+\cos^2x}\mathrm{d}x$，两式相加 $2I=\pi\displaystyle\int_0^{\pi}\frac{\sin x}{1+\cos^2x}\mathrm{d}x$。令 $u=\cos x$ 得 $\pi\big[-\arctan(\cos x)\big]_0^{\pi}=\pi\left(\frac{\pi}{4}+\frac{\pi}{4}\right)=\frac{\pi^2}{2}$，故 $I=\frac{\pi^2}{4}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T4</span>$\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos^3x}{1+e^{x}}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">$\cos^3x$ 是偶函数；把负半轴用 $t=-x$ 翻到正半轴，与正半轴合并，利用 $\frac{1}{1+e^x}+\frac{1}{1+e^{-x}}=1$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\displaystyle\int_{-\pi/2}^{0}\frac{\cos^3x}{1+e^x}\mathrm{d}x=\int_0^{\pi/2}\frac{\cos^3t}{1+e^{-t}}\mathrm{d}t$，与 $\displaystyle\int_0^{\pi/2}\frac{\cos^3t}{1+e^{t}}\mathrm{d}t$ 相加得 $\displaystyle\int_0^{\pi/2}\cos^3t\,\mathrm{d}t=\frac{2}{3}$（点火公式 $I_3=\frac23I_1$）。</div></details>
+      </div>
+
+      <div class="group-title">B 组 · 换元、分段与绝对值（T5–T8）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0">① 换元<strong>必换限</strong>，换完不回代；② 遇到 $\lvert\cdot\rvert$、$\max$、$\min$、取整、分段函数，先找所有零点/分界点，按区间拆开，每段去掉符号再积；③ $\sqrt{u^2}=\lvert u\rvert$，不是 $u$。</p>
+        <p style="margin-bottom:0" class="muted">常见翻车：$\int_0^\pi\sqrt{1-\sin^2x}\,\mathrm{d}x$ 直接写成 $[\sin x]_0^\pi=0$ —— 错在把 $\lvert\cos x\rvert$ 当成了 $\cos x$。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T5</span>$\displaystyle\int_{-1}^{2}\left\lvert x^2-x\right\rvert\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">$x^2-x=x(x-1)$，零点 $0$、$1$；在 $[-1,0]$ 与 $[1,2]$ 上为正，在 $[0,1]$ 上为负。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">拆三段：$\displaystyle\int_{-1}^{0}(x^2-x)\mathrm{d}x=\frac56$；$\displaystyle\int_0^{1}(x-x^2)\mathrm{d}x=\frac16$；$\displaystyle\int_1^{2}(x^2-x)\mathrm{d}x=\left[\frac{x^3}{3}-\frac{x^2}{2}\right]_1^2=\frac56$。合计 $\frac56+\frac16+\frac56=\frac{11}{6}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T6</span>$\displaystyle\int_{0}^{3}\max\{2,x^2\}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">分界点由 $x^2=2$ 给出，即 $x=\sqrt2$；$[0,\sqrt2]$ 上 $2$ 大，$[\sqrt2,3]$ 上 $x^2$ 大。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\displaystyle\int_0^{\sqrt2}2\,\mathrm{d}x=2\sqrt2$；$\displaystyle\int_{\sqrt2}^{3}x^2\,\mathrm{d}x=9-\frac{2\sqrt2}{3}$。相加得 $9+\frac{4\sqrt2}{3}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T7</span>$\displaystyle\int_0^{\pi}\sqrt{1-\sin^2x}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">$\sqrt{1-\sin^2x}=\lvert\cos x\rvert$，而 $\cos x$ 在 $[\frac\pi2,\pi]$ 上为负。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$=\displaystyle\int_0^{\pi/2}\cos x\,\mathrm{d}x+\int_{\pi/2}^{\pi}(-\cos x)\,\mathrm{d}x=1+1=2$。这题的价值在于：<strong>被积函数带根号时先判符号</strong>，否则会得出 $0$ 这种荒谬答案。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T8</span>$\displaystyle\int_0^{1}\frac{\ln(1+x)}{1+x^2}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">令 $x=\tan t$（限 $0\to\frac\pi4$），再对 $t$ 用区间再现 $t\to\frac\pi4-t$，并用 $1+\tan\left(\frac\pi4-t\right)=\frac{2}{1+\tan t}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$I=\displaystyle\int_0^{\pi/4}\ln(1+\tan t)\,\mathrm{d}t=\int_0^{\pi/4}\ln\frac{2}{1+\tan t}\,\mathrm{d}t=\frac{\pi}{4}\ln 2-I$，故 $I=\frac{\pi}{8}\ln 2$。这题把「换元换限」和「区间再现」串在一起，是中等偏上的典型。</div></details>
+      </div>
+
+      <div class="group-title">C 组 · 分部积分与循环型（T9–T11）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0">$\displaystyle\int_a^b u\,\mathrm{d}v=\big[uv\big]_a^b-\int_a^b v\,\mathrm{d}u$。定积分版本里 $uv$ 那项<strong>立刻代限算成数</strong>，不要拖到最后。若两次分部后重新出现原积分 $I$（循环型），把它当未知数解方程。</p>
+        <p style="margin-bottom:0" class="muted">反对幂三指：按「反三角 → 对数 → 幂 → 三角 → 指数」的顺序选 $u$（越靠前越适合当 $u$）。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T9</span>$\displaystyle\int_0^{\pi/2}x^2\cos x\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">两次分部，每次都让 $u$ 取幂函数降次。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\int x^2\cos x\,\mathrm{d}x=x^2\sin x+2x\cos x-2\sin x$。代限 $0\to\frac\pi2$：$\left(\frac{\pi^2}{4}\cdot1+0-2\right)-0=\frac{\pi^2}{4}-2$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T10</span>$\displaystyle\int_0^{\pi}e^{x}\cos x\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">两次分部后右端会重新出现 $I$，移项解出即可；也可直接用 $\int e^x\cos x\,\mathrm{d}x=\frac{e^x(\cos x+\sin x)}{2}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$=\left[\frac{e^x(\cos x+\sin x)}{2}\right]_0^{\pi}=\frac{e^{\pi}(-1+0)}{2}-\frac{1\cdot(1+0)}{2}=-\frac{e^{\pi}+1}{2}$。结果为负是合理的：$e^x$ 在靠近 $\pi$ 处权重远大于前半段，而那里 $\cos x \lt 0$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T11</span>$\displaystyle\int_1^{e}x(\ln x)^2\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">取 $u=(\ln x)^2$，$\mathrm{d}v=x\mathrm{d}x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$=\left[\frac{x^2}{2}(\ln x)^2\right]_1^e-\displaystyle\int_1^e x\ln x\,\mathrm{d}x=\frac{e^2}{2}-\left[\frac{x^2}{2}\ln x-\frac{x^2}{4}\right]_1^e=\frac{e^2}{2}-\left(\frac{e^2}{4}+\frac14\right)=\frac{e^2-1}{4}$。</div></details>
+      </div>
+
+      <div class="group-title">D 组 · 点火公式与三角高次（T12–T14）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0">点火公式 $I_n=\displaystyle\int_0^{\pi/2}\sin^n x\,\mathrm{d}x=\int_0^{\pi/2}\cos^n x\,\mathrm{d}x$，$I_n=\frac{n-1}{n}I_{n-2}$，$I_0=\frac\pi2$、$I_1=1$。常用值 $I_2=\frac\pi4$、$I_3=\frac23$、$I_4=\frac{3\pi}{16}$。</p>
+        <p style="margin-bottom:0" class="muted">$\sin^n x$ 关于 $x=\frac\pi2$ 对称，故 $\int_0^{\pi}\sin^n x\,\mathrm{d}x=2I_n$；若被积函数里多一个 $x$ 因子，先用区间再现把 $x$ 变成常数，再套点火公式。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T12</span>$\displaystyle\int_0^{\pi}\sin^4x\,\mathrm{d}x$</div></div>
+        <details class="ans"><summary>答案</summary><div class="body">$=2I_4=2\cdot\frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2}=\frac{3\pi}{8}$。也可用降幂 $\sin^4x=\frac{3-4\cos2x+\cos4x}{8}$ 逐项积分验证。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T13</span>$\displaystyle\int_0^{\pi}x\sin^2x\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">区间再现 $x\to\pi-x$，$\sin^2(\pi-x)=\sin^2x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$I=\displaystyle\int_0^{\pi}(\pi-x)\sin^2x\,\mathrm{d}x$，相加得 $2I=\pi\displaystyle\int_0^{\pi}\sin^2x\,\mathrm{d}x=\pi\cdot\frac{\pi}{2}$，故 $I=\frac{\pi^2}{4}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T14</span>$\displaystyle\int_{-\pi/2}^{\pi/2}(x+\cos x)^2\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">展开成 $x^2+2x\cos x+\cos^2x$，中间那项是奇函数。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$2x\cos x$ 积分为 $0$；$\displaystyle\int_{-\pi/2}^{\pi/2}x^2\mathrm{d}x=2\cdot\frac{(\pi/2)^3}{3}=\frac{\pi^3}{12}$；$\displaystyle\int_{-\pi/2}^{\pi/2}\cos^2x\,\mathrm{d}x=2I_2=\frac{\pi}{2}$。合计 $\frac{\pi^3}{12}+\frac{\pi}{2}$。</div></details>
+      </div>
+
+      <div class="group-title">E 组 · 变上限积分、极限与积分方程（T15–T18）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0">$\displaystyle\frac{\mathrm{d}}{\mathrm{d}x}\int_{\alpha(x)}^{\beta(x)}f(t)\,\mathrm{d}t=f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x)$。<strong>被积函数里也含 $x$</strong> 时公式不适用，必须先换元或把 $x$ 提到积分号外。</p>
+        <p style="margin-bottom:0" class="muted">$\frac00$ 型极限用洛必达（分子求导即被积函数在上限处的值）；出现 $\int_0^1 f(t)\mathrm{d}t$ 这种<strong>常数</strong>时，令它为 $A$，对等式两边再积分一次解出 $A$。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T15</span>设 $f$ 连续，$\Phi(x)=\displaystyle\int_0^x (x-t)f(t)\,\mathrm{d}t$，求 $\Phi''(x)$。</div></div>
+        <details><summary>提示</summary><div class="body">把 $x$ 提出积分号：$\Phi(x)=x\displaystyle\int_0^x f(t)\,\mathrm{d}t-\int_0^x t f(t)\,\mathrm{d}t$，再求导。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\Phi'(x)=\displaystyle\int_0^x f(t)\mathrm{d}t+x f(x)-x f(x)=\int_0^x f(t)\mathrm{d}t$，故 $\Phi''(x)=f(x)$。注意系数 $x f(x)$ 恰好抵消，这是这题的设计点。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T16</span>求 $\displaystyle\frac{\mathrm{d}}{\mathrm{d}x}\int_{\sin x}^{x^2}\frac{\mathrm{d}t}{1+t^2}$。</div></div>
+        <details class="ans"><summary>答案</summary><div class="body">$=\frac{1}{1+(x^2)^2}\cdot 2x-\frac{1}{1+\sin^2x}\cdot\cos x=\frac{2x}{1+x^4}-\frac{\cos x}{1+\sin^2x}$。上下限都变时<strong>两项都要乘各自导数，且下限项取负号</strong>。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T17</span>$\displaystyle\lim_{x\to0}\frac{\int_0^x\left(e^{t^2}-1\right)\mathrm{d}t}{x^3}$</div></div>
+        <details><summary>提示</summary><div class="body">$\frac00$ 型，洛必达后用 $e^{x^2}-1\sim x^2$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$=\displaystyle\lim_{x\to0}\frac{e^{x^2}-1}{3x^2}=\lim_{x\to0}\frac{x^2}{3x^2}=\frac13$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T18</span>设 $f$ 连续且 $f(x)=x+2\displaystyle\int_0^1 f(t)\,\mathrm{d}t$，求 $f(x)$。</div></div>
+        <details><summary>提示</summary><div class="body">$\int_0^1 f(t)\mathrm{d}t$ 是一个<strong>数</strong>，记作 $A$；对等式两边在 $[0,1]$ 上积分。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">令 $A=\displaystyle\int_0^1f$，则 $f(x)=x+2A$。两边积分：$A=\frac12+2A$，得 $A=-\frac12$，故 $f(x)=x-1$。验算：$\int_0^1(x-1)\mathrm{d}x=-\frac12$ ✓。</div></details>
+      </div>
+
+      <div class="group-title">F 组 · 定积分定义求极限与估值（T19–T21）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0">$\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^{n}f\!\left(\frac{i}{n}\right)=\int_0^1 f(x)\,\mathrm{d}x$。关键是凑出 $\frac1n$ 和 $\frac{i}{n}$；区间不是 $[0,1]$ 时按一般黎曼和推广。</p>
+        <p style="margin-bottom:0" class="muted">估值用比较性质：$f\le g\Rightarrow\int f\le\int g$；在 $[0,1]$ 上 $0\le\int_0^1 x^n\mathrm{d}x=\frac{1}{n+1}$，配合夹逼可处理大量含 $x^n$ 的极限。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T19</span>$\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^{n}\sqrt{1+\frac{i}{n}}$</div></div>
+        <details class="ans"><summary>答案</summary><div class="body">这是 $f(x)=\sqrt{1+x}$ 在 $[0,1]$ 上的黎曼和，$=\displaystyle\int_0^1\sqrt{1+x}\,\mathrm{d}x=\left[\frac23(1+x)^{3/2}\right]_0^1=\frac23\left(2\sqrt2-1\right)$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T20</span>$\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\frac{n}{n^2+i^2}$</div></div>
+        <details><summary>提示</summary><div class="body">把每项改写成 $\frac1n\cdot\frac{1}{1+(i/n)^2}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$=\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^n\frac{1}{1+(i/n)^2}=\int_0^1\frac{\mathrm{d}x}{1+x^2}=\frac{\pi}{4}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T21</span>证明 $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\,\mathrm{d}x=0$。</div></div>
+        <details><summary>提示</summary><div class="body">在 $[0,1]$ 上有 $1+x\ge1$，故 $\frac{x^n}{1+x}\le x^n$；再用 $\int_0^1x^n\mathrm{d}x=\frac1{n+1}$ 夹逼。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$0\le\displaystyle\int_0^1\frac{x^n}{1+x}\mathrm{d}x\le\int_0^1x^n\mathrm{d}x=\frac{1}{n+1}\to0$，由夹逼准则得证。这题不要求算出积分值，正是「估值性质」的典型用法。</div></details>
+      </div>
+
+      <div class="group-title">G 组 · 反常积分（T22–T24）</div>
+      <div class="box warn">
+        <span class="tag">最容易翻车的一组</span>
+        <p style="margin-bottom:0">两条铁律：<strong>① 先写成极限，不直接套牛莱公式；② 瑕点落在区间内部时，必须在瑕点处拆成两段分别取极限，只要有一段发散，整体就发散</strong>。对比记牢：$\int_1^{+\infty}\frac{\mathrm{d}x}{x^p}$ 收敛 $\Leftrightarrow p \gt 1$；$\int_0^1\frac{\mathrm{d}x}{x^p}$ 收敛 $\Leftrightarrow p \lt 1$。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T22</span>$\displaystyle\int_0^{+\infty}x e^{-x^2}\,\mathrm{d}x$</div></div>
+        <details><summary>提示</summary><div class="body">$x\mathrm{d}x=-\frac12\mathrm{d}(-x^2)$，或凑 $\mathrm{d}(e^{-x^2})$；先写成 $\lim\limits_{t\to+\infty}\int_0^t$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$=\displaystyle\lim_{t\to+\infty}\left[-\frac12e^{-x^2}\right]_0^t=\lim_{t\to+\infty}\left(\frac12-\frac12e^{-t^2}\right)=\frac12$，收敛。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T23</span>$\displaystyle\int_{-1}^{1}\frac{\mathrm{d}x}{\sqrt[3]{x^2}}$</div></div>
+        <details><summary>提示</summary><div class="body">$x=0$ 是瑕点（被积函数无界），必须拆成 $\int_{-1}^0+\int_0^1$。原函数是 $3x^{1/3}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\displaystyle\lim_{\varepsilon\to0^+}\left[3x^{1/3}\right]_{-1}^{-\varepsilon}+\lim_{\delta\to0^+}\left[3x^{1/3}\right]_{\delta}^{1}=(0+3)+(3-0)=6$，<strong>收敛</strong>。对照第 10 节的 $\int_{-1}^{1}\frac{\mathrm{d}x}{x^2}$ 发散：同样是瑕点在内部，差别只在幂次 $p=\frac23 \lt 1$ 与 $p=2 \gt 1$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T24</span>判断 $\displaystyle\int_1^{+\infty}\frac{\ln x}{x^2}\,\mathrm{d}x$ 的敛散性，若收敛求其值；并判断 $\displaystyle\int_2^{+\infty}\frac{\mathrm{d}x}{x\ln x}$。</div></div>
+        <details><summary>提示</summary><div class="body">第一题分部积分取 $u=\ln x$；第二题原函数是 $\ln\ln x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">第一题 $=\left[-\frac{\ln x}{x}\right]_1^{+\infty}+\displaystyle\int_1^{+\infty}\frac{\mathrm{d}x}{x^2}=0+1=1$，<strong>收敛</strong>。第二题 $=\lim\limits_{t\to+\infty}\big[\ln\ln x\big]_2^t=+\infty$，<strong>发散</strong>——说明 $\frac{1}{x\ln x}$ 虽然比 $\frac1x$ 小，但仍不足以让无穷区间上的积分收敛。</div></details>
+      </div>
+
+      <div class="group-title">H 组 · 等式与不等式证明（T25–T26）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin:2px 0">证明两个定积分相等，九成靠<strong>换元</strong>（尤其 $t=a+b-x$）；证明积分不等式，常用「构造一个非负积分」：$\int_a^b\left(f+\lambda g\right)^2\mathrm{d}x\ge0$ 对一切实数 $\lambda$ 成立，把左端看成关于 $\lambda$ 的二次式，令判别式 $\le0$。</p>
+        <p style="margin-bottom:0" class="muted">这两题不考计算，考的是能不能把「积分」当成一个整体对象来操作，是中等偏上题里最拉分的一类。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T25</span>设 $m,n$ 为正整数，证明 $\displaystyle\int_0^1 x^m(1-x)^n\,\mathrm{d}x=\int_0^1 x^n(1-x)^m\,\mathrm{d}x$。</div></div>
+        <details><summary>提示</summary><div class="body">令 $t=1-x$，注意 $\mathrm{d}x=-\mathrm{d}t$，上下限 $0\to1$ 变成 $1\to0$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">左端 $=\displaystyle\int_1^0(1-t)^m t^n(-\mathrm{d}t)=\int_0^1 t^n(1-t)^m\mathrm{d}t$，即右端。这个积分就是 Beta 函数 $B(m+1,n+1)$，对称性由此得证。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T26</span>设 $f,g$ 在 $[0,1]$ 上连续，证明 $\left(\displaystyle\int_0^1 fg\,\mathrm{d}x\right)^2\le\left(\int_0^1 f^2\mathrm{d}x\right)\left(\int_0^1 g^2\mathrm{d}x\right)$。</div></div>
+        <details><summary>提示</summary><div class="body">对任意实数 $\lambda$ 考察 $\displaystyle\int_0^1\left(f+\lambda g\right)^2\mathrm{d}x\ge0$，展开成 $A\lambda^2+2B\lambda+C\ge0$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">记 $A=\int_0^1g^2$、$B=\int_0^1fg$、$C=\int_0^1f^2$。若 $A=0$ 则 $g\equiv0$，两端皆为 $0$。否则二次式 $A\lambda^2+2B\lambda+C$ 恒非负，判别式 $\Delta=4B^2-4AC\le0$，即 $B^2\le AC$，得证。这就是积分形式的柯西–施瓦茨不等式。</div></details>
+      </div>
+
+      <div class="group-title">I 组 · 几何应用（选做，T27–T28）</div>
+      <p class="sec-sub">若课程已讲到平面图形面积与旋转体体积，做这两题；否则可跳过，不影响前面八组。</p>
+      <div class="box plain">
+        <p style="margin-bottom:0">$S=\displaystyle\int_a^b\left(y_{上}-y_{下}\right)\mathrm{d}x$；绕 $x$ 轴旋转体体积 $V=\pi\displaystyle\int_a^b\left(y_{上}^2-y_{下}^2\right)\mathrm{d}x$。<strong>先求交点定上下限，再判断谁在上</strong>，两步都不能省。</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T27</span>求曲线 $y=x^2$ 与 $y=\sqrt{x}$ 所围成图形的面积。</div></div>
+        <details><summary>提示</summary><div class="body">由 $x^2=\sqrt x$ 得交点 $x=0,1$；在 $(0,1)$ 上 $\sqrt x \gt x^2$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$S=\displaystyle\int_0^1\left(\sqrt x-x^2\right)\mathrm{d}x=\frac23-\frac13=\frac13$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">T28</span>求上述图形绕 $x$ 轴旋转一周所得旋转体的体积。</div></div>
+        <details><summary>提示</summary><div class="body">用圆环法：外半径 $\sqrt x$，内半径 $x^2$，截面面积 $\pi\left(x-x^4\right)$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$V=\pi\displaystyle\int_0^1\left[(\sqrt x)^2-(x^2)^2\right]\mathrm{d}x=\pi\int_0^1\left(x-x^4\right)\mathrm{d}x=\pi\left(\frac12-\frac15\right)=\frac{3\pi}{10}$。</div></details>
+      </div>
+
+      <div class="box tip">
+        <span class="tag">这一节的落点</span>
+        <p style="margin-bottom:0">回头看九组题，真正「算」的部分（求原函数、点火公式、分部）都是第 2–6 节练过的；决定会不会做的，是<strong>动笔前那一步结构判断</strong>：拆不拆区间、换不换限、要不要区间再现、$x$ 该不该提出积分号、瑕点在不在内部。做完这批题，把每张方法卡里的「信号」抄到一张纸上，考试时按信号检索动作即可。</p>
       </div>
     </section>
 
@@ -1245,20 +1487,9 @@
   window.addEventListener('load', onScroll);
   onScroll();
 
-  // 目录高亮
-  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting){
-          var id = '#' + en.target.id;
-          links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === id); });
-        }
-      });
-    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
-    secs.forEach(function(s){ if(s) io.observe(s); });
-  }
+  // 目录高亮统一由上面的 markActive() 在滚动时处理
+  // （只用一套机制：IntersectionObserver 的异步回调会覆盖滚动结果，
+  //   在长章节页面上会把高亮错误地弹回第一项）
 
   // 全部展开 / 收起
   document.getElementById('openAll').addEventListener('click', function(){
