@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<title>大学物理考点精讲 · 振动 / 波动 / 光的干涉 / 光的衍射 | MorGlory 的电子笔记</title>
+<meta name="description" content="高等教育出版社《大学物理学（第二版）》下册第11-14章知识点精讲：振动、波动、光的干涉、光的衍射。通俗讲解 + 考点剖析 + 分层习题与详解答案。">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$','$'],['\\(','\\)']],
+      displayMath: [['$$','$$'],['\\[','\\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'none' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script>
+  /* 本地 MathJax 加载失败自动切换 CDN（与站点其它页面一致） */
+  window.__mjLoadBackup = function(){
+    if (window.__mjBackupTried) return;
+    window.__mjBackupTried = true;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+    s.onerror = function(){ window.__mjLoadFailed = true; };
+    document.head.appendChild(s);
+  };
+</script>
+<script defer src="vendor/tex-svg.js" onerror="window.__mjLoadBackup()"></script>
+<style>
+  :root{
+    --bg:#f5f7fc; --card:#fff; --ink:#1b2130; --ink2:#3d4658; --muted:#6b7686;
+    --brand:#2f6fed; --brand-soft:#eaf1fe; --line:#e3e8f2; --line2:#eef1f7;
+    --a1:#e2553f; --a2:#0e9f6e; --a3:#8b5cf6; --a4:#0e8fa8;
+    --warn-bg:#fff7ed; --warn-line:#fdba74; --warn-ink:#c2410c;
+    --ans-bg:#f4f8ff;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;
+    --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+    --shadow:0 1px 2px rgba(20,26,40,.04),0 8px 24px rgba(20,26,40,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+
+  /* 顶部返回博客 */
+  .backblog{background:#16306e;color:#cfe0ff;font-size:12.5px;padding:7px 18px;text-align:center}
+  .backblog a{color:#fff;font-weight:700}
+  .backblog a:hover{text-decoration:underline}
+
+  header.hero{
+    background:linear-gradient(135deg,#1e3a8a 0%,#2f6fed 55%,#6d9dff 100%);
+    color:#fff;padding:52px 20px 44px;text-align:center;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;
+    border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 90px rgba(255,255,255,.04)}
+  header.hero h1{margin:0;font-size:2.15rem;letter-spacing:2px;position:relative;z-index:2}
+  header.hero p.sub{opacity:.92;font-size:1.02rem;margin:10px 0 0;position:relative;z-index:2}
+  header.hero .tags{margin-top:16px;position:relative;z-index:2}
+  header.hero .tags span{display:inline-block;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:999px;margin:4px;font-size:.88rem}
+  header.hero .meta{margin-top:14px;font-size:.85rem;opacity:.8;position:relative;z-index:2}
+
+  nav.chap-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 14px;
+    display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  nav.chap-nav a{color:var(--ink2);font-weight:700;padding:7px 15px;border-radius:9px;
+    border:1px solid var(--line);background:#fff;transition:.18s;font-size:.9rem;white-space:nowrap}
+  nav.chap-nav a:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+  nav.chap-nav a.act{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  .toolbar{max-width:980px;margin:18px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .toolbar .sp{flex:1}
+  .toolbar button{border:1px solid var(--line);background:#fff;color:var(--ink2);
+    border-radius:8px;padding:6px 13px;font-size:.85rem;cursor:pointer;font-family:inherit}
+  .toolbar button:hover{border-color:var(--brand);color:var(--brand)}
+  .toolbar .cnt{font-size:.82rem;color:var(--muted)}
+
+  main{max-width:980px;margin:0 auto;padding:22px 18px 80px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 26px;margin:0 0 8px;box-shadow:var(--shadow)}
+  .toc h2{font-size:1.08rem;margin:0 0 12px}
+  .toc .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+  .toc ol{padding-left:20px;margin:0;color:var(--brand);font-size:.95rem}
+  .toc a:hover{text-decoration:underline}
+  .toc .note{font-size:.85rem;color:var(--muted);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+
+  section.chapter{margin-top:44px;scroll-margin-top:70px}
+  .chap-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .chap-badge{flex:none;width:54px;height:54px;border-radius:15px;display:flex;
+    align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.25rem}
+  .b1{background:linear-gradient(135deg,#e2553f,#f59e0b)}
+  .b2{background:linear-gradient(135deg,#0e9f6e,#22c55e)}
+  .b3{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+  .b4{background:linear-gradient(135deg,#0e8fa8,#38bdf8)}
+  .chap-head h2{margin:0;font-size:1.65rem;letter-spacing:.5px}
+  .chap-intro{color:var(--muted);margin:8px 0 16px;font-size:.96rem}
+
+  /* 知识地图 */
+  .map{background:linear-gradient(135deg,#f8faff,#eef3ff);border:1px solid #d9e4fb;
+    border-radius:14px;padding:16px 20px;margin:0 0 20px}
+  .map .mt{font-weight:800;color:var(--brand);font-size:.95rem;margin-bottom:8px}
+  .map .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.88rem;color:var(--ink2)}
+  .map .flow i{font-style:normal;background:#fff;border:1px solid #d9e4fb;border-radius:7px;padding:3px 9px}
+  .map .flow b{color:var(--a1);font-weight:800}
+  .map p{margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+
+  .kp{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 28px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:70px}
+  .kp h3{font-size:1.16rem;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.5}
+  .kp h3 .no{color:var(--brand);font-weight:800;white-space:nowrap}
+  .kp h4{font-size:.98rem;margin:18px 0 6px;color:var(--ink);
+    border-left:3px solid var(--brand);padding-left:10px}
+  .kp p{margin:8px 0}
+  .kp ul,.kp ol{padding-left:22px;margin:8px 0}
+  .kp li{margin:5px 0}
+
+  .easy{background:#f8fafc;border-left:4px solid var(--brand);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .easy b.lead{color:var(--brand)}
+  .deep{background:#fbfcff;border:1px solid var(--line2);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:.95rem}
+  .deep .dt{font-weight:800;color:var(--a3);font-size:.9rem;display:block;margin-bottom:6px}
+  .formula{background:var(--brand-soft);border:1px solid #d5e3fc;border-radius:10px;
+    padding:13px 18px;margin:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .formula .ft{font-weight:800;color:#1d4ed8;font-size:.88rem;display:block;margin-bottom:6px}
+  .tip{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:10px 16px;margin:12px 0;font-size:.95rem}
+  .tip::before{content:"⚠ 易错 / 辨析：";font-weight:800;color:var(--warn-ink)}
+  .exam{background:#f0fbf6;border:1px solid #bbead6;border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.94rem}
+  .exam::before{content:"🎯 考点与考法：";font-weight:800;color:var(--a2)}
+  .method{background:#faf6ff;border:1px solid #e4d5fb;border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.94rem}
+  .method::before{content:"🧭 解题套路：";font-weight:800;color:var(--a3)}
+
+  .quiz{border-top:1px dashed var(--line);margin-top:18px;padding-top:14px}
+  .quiz .q-title{font-weight:800;color:var(--a2);margin-bottom:8px;font-size:.98rem}
+  .qitem{background:#fcfdff;border:1px solid var(--line2);border-radius:11px;padding:13px 16px;margin:10px 0}
+  .qitem .qh{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .lv{font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .lv-b{background:#e8f5ee;color:#0e7a53}
+  .lv-m{background:#fff2e3;color:#c2410c}
+  .lv-h{background:#f1e9ff;color:#7c3aed}
+  .qitem .qn{font-weight:800;color:var(--ink2);font-size:.9rem}
+  .qitem p{margin:6px 0}
+  details.answer{margin:9px 0 2px}
+  details.answer summary{cursor:pointer;display:inline-block;background:var(--brand);color:#fff;
+    padding:5px 15px;border-radius:8px;font-size:.87rem;user-select:none;list-style:none;min-height:32px}
+  details.answer summary::-webkit-details-marker{display:none}
+  details.answer summary:hover{background:#2559c4}
+  details.answer[open] summary{background:#94a3b8}
+  .ans-body{background:var(--ans-bg);border:1px solid #d5e3fc;border-radius:10px;
+    padding:13px 17px;margin-top:9px;font-size:.94rem}
+  .ans-body p{margin:6px 0}
+  .ans-body .final{color:var(--a1);font-weight:800}
+  .ans-body .why{color:var(--muted);font-size:.9rem}
+
+  /* 章末自测 */
+  .selftest{background:linear-gradient(135deg,#fffaf3,#fff4e6);border:1px solid #f6d9ae;
+    border-radius:16px;padding:22px 26px;margin:8px 0 20px}
+  .selftest h3{margin:0 0 6px;font-size:1.12rem;color:#a3560a}
+  .selftest .st-note{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+
+  .sumtable{width:100%;border-collapse:collapse;font-size:.92rem;margin:6px 0}
+  .sumtable th,.sumtable td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .sumtable th{background:var(--brand-soft);color:#1d4ed8;font-weight:800;white-space:nowrap}
+  .sumtable tr:nth-child(even) td{background:#fafbff}
+
+  .backtop{position:fixed;right:20px;bottom:22px;width:44px;height:44px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;font-size:20px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(47,111,237,.35);display:none;z-index:60}
+  footer{max-width:980px;margin:0 auto;padding:6px 20px 40px;color:var(--muted);
+    font-size:.84rem;text-align:center;line-height:1.9}
+
+  /* 公式防溢出：超长公式在自身容器内横向滑动，不撑破页面 */
+  mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+  mjx-container[jax="SVG"][display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+  mjx-container svg{max-width:100%}
+  .formula,.deep,.ans-body,.qitem,.selftest,.easy,.tip,.exam,.method,.map{overflow-x:auto}
+  html,body{max-width:100%;overflow-x:clip}
+
+  @media(max-width:760px){
+    body{font-size:.96rem;line-height:1.82}
+    header.hero{padding:40px 16px 34px}
+    header.hero h1{font-size:1.5rem;letter-spacing:1px}
+    header.hero p.sub{font-size:.87rem}
+    header.hero .tags span{font-size:.78rem;padding:3px 10px}
+    nav.chap-nav{padding:8px 8px;gap:6px}
+    nav.chap-nav a{padding:7px 11px;font-size:.8rem;border-radius:8px;min-height:36px;
+      display:inline-flex;align-items:center}
+    main{padding:18px 12px 60px}
+    .toc{padding:15px 16px}
+    .toc .grid{grid-template-columns:1fr;gap:6px}
+    .chap-head{gap:10px}
+    .chap-badge{width:43px;height:43px;font-size:1rem;border-radius:12px}
+    .chap-head h2{font-size:1.28rem}
+    .chap-intro{font-size:.88rem}
+    .kp{padding:16px 14px;border-radius:14px;margin-bottom:15px}
+    .kp h3{font-size:1.04rem}
+    .easy,.deep,.tip,.exam,.method{font-size:.9rem;padding:10px 12px;margin:10px 0}
+    .formula{padding:10px 12px;font-size:.88rem}
+    .qitem{padding:11px 12px}
+    .ans-body{padding:11px 12px;font-size:.9rem}
+    details.answer summary{width:100%;text-align:center;padding:9px 14px;min-height:40px}
+    .selftest{padding:16px 14px}
+    .sumtable{font-size:.82rem;display:block;overflow-x:auto;white-space:nowrap}
+    .backtop{right:14px;bottom:16px;width:40px;height:40px}
+    mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+  }
+  @media print{
+    nav.chap-nav,.toolbar,.backtop,.backblog{display:none}
+    details.answer{display:block}
+    details.answer summary{display:none}
+    .ans-body{display:block!important}
+    details:not([open]) .ans-body{display:block!important}
+    .kp,.selftest{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="backblog">← 返回 <a href="index.html">MorGlory 的电子笔记</a> · 本站第 11–14 章课程笔记</div>
+
+<header class="hero" id="top">
+  <h1>大学物理考点精讲 · 下册</h1>
+  <p class="sub">高等教育出版社《大学物理学（第二版）》· 第 11 章 振动 ／ 第 12 章 波动 ／ 第 13 章 光的干涉 ／ 第 14 章 光的衍射</p>
+  <div class="tags"><span>通俗讲透原理</span><span>公式来龙去脉</span><span>考点逐条拆解</span><span>分层习题</span><span>全题详解</span></div>
+  <div class="meta">共 4 章 · 29 个考点 · 90+ 道习题与全题详解 · 手机端已适配</div>
+</header>
+
+<nav class="chap-nav" id="chapnav">
+  <a href="#ch11">第11章 振动</a>
+  <a href="#ch12">第12章 波动</a>
+  <a href="#ch13">第13章 光的干涉</a>
+  <a href="#ch14">第14章 光的衍射</a>
+  <a href="#summary">公式速查</a>
+</nav>
+
+<div class="toolbar">
+  <span class="cnt" id="qcount"></span>
+  <span class="sp"></span>
+  <button type="button" id="expandAll">展开全部答案</button>
+  <button type="button" id="collapseAll">收起全部答案</button>
+  <button type="button" id="printBtn">打印 / 存 PDF</button>
+</div>
+
+<main>
+
+<div class="toc">
+  <h2>📑 目录与学习顺序</h2>
+  <div class="grid">
+    <ol>
+      <li><a href="#ch11">第 11 章　振动</a>（7 考点 + 章末自测）</li>
+      <li><a href="#ch12">第 12 章　波动</a>（8 考点 + 章末自测）</li>
+    </ol>
+    <ol start="3">
+      <li><a href="#ch13">第 13 章　光的干涉</a>（8 考点 + 章末自测）</li>
+      <li><a href="#ch14">第 14 章　光的衍射</a>（6 考点 + 章末自测）</li>
+      <li><a href="#summary">全章公式速查表</a></li>
+    </ol>
+  </div>
+  <p class="note">建议顺序：先看每章开头的「知识地图」建立框架 → 逐考点看「一句话讲明白」建立直觉 → 读「深入讲清楚」理解公式来由 → 做习题（基础 → 提高 → 综合）→ 最后用章末自测检验。答案默认折叠，先自己算再看。</p>
+</div>
+
+<!-- ======================= 第 11 章 振动 ======================= -->
+<section class="chapter" id="ch11">
+  <div class="chap-head"><div class="chap-badge b1">11</div><h2>第十一章　振动</h2></div>
+  <p class="chap-intro">本章主线：什么运动算简谐振动 → 怎么用一个余弦函数完整描述它 → 旋转矢量这个"作弊工具" → 能量怎么换 → 两个振动叠一起会怎样 → 真实的振动为什么会停、为什么会被"带跑"。</p>
+
+  <div class="map">
+    <div class="mt">🗺 本章知识地图</div>
+    <div class="flow"><i>受力 F=−kx</i>→<i>微分方程</i>→<b>x=A cos(ωt+φ)</b>→<i>三特征量 A / ω / φ</i>→<i>旋转矢量</i>→<i>v、a、能量</i>→<i>振动合成</i>→<i>阻尼 / 受迫 / 共振</i></div>
+    <p>考试重心：① 由初始条件或波形/运动状态写振动方程；② 旋转矢量求初相与最短时间；③ 同频率合成。三者占本章分值约 80%。</p>
+  </div>
+
+  <!-- 11-1 -->
+  <div class="kp" id="kp11-1">
+    <h3><span class="no">考点 11-1</span> 简谐振动的判据：从受力到微分方程</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>把物体拉离平衡位置后松手，如果"拉回中心"的力总是正好跟位移成正比、方向永远指向中心（$F=-kx$），它就会来回做最规矩的往复运动——简谐振动。弹簧振子、小角度单摆都是它。</div>
+
+    <div class="deep"><span class="dt">为什么 $F=-kx$ 一定会得到余弦？——把来龙去脉讲清楚</span>
+      由牛顿第二定律 $m\dfrac{d^2x}{dt^2}=-kx$，整理得
+      $$\frac{d^2x}{dt^2}+\frac{k}{m}x=0.$$
+      这是一个二阶常系数线性微分方程。它在问："什么函数的二阶导数等于自己乘一个负常数？"答案正是正弦/余弦（因为 $\dfrac{d^2}{dt^2}\cos\omega t=-\omega^2\cos\omega t$）。于是令 $\omega^2=\dfrac{k}{m}$，解就是 $x=A\cos(\omega t+\varphi)$。<br>
+      所以 <b>「简谐振动」不是人为规定，而是线性回复力必然导致的运动形式</b>。$A$ 和 $\varphi$ 是积分常数，由"你什么时候松手、从哪儿松手"（初始条件）决定；$\omega$ 则由系统本身（$k,m$）决定，与你松手的方式无关。
+    </div>
+
+    <p><b>三条等价判据（任一成立即为简谐振动）：</b></p>
+    <ol>
+      <li><b>动力学判据：</b>合外力（或力矩）满足 $F=-kx$（$k$ 为正的常数，可以是等效的）。</li>
+      <li><b>微分方程判据：</b>$\dfrac{d^2x}{dt^2}+\omega^2x=0$，其中 $\omega^2&gt;0$ 为常数。</li>
+      <li><b>运动学判据：</b>位移可写成 $x=A\cos(\omega t+\varphi)$，或加速度满足 $a=-\omega^2 x$。</li>
+    </ol>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      振动方程 $x=A\cos(\omega t+\varphi)$；速度 $v=\dfrac{dx}{dt}=-A\omega\sin(\omega t+\varphi)$；加速度 $a=\dfrac{d^2x}{dt^2}=-A\omega^2\cos(\omega t+\varphi)=-\omega^2 x$<br>
+      <b>弹簧振子</b>：$\omega=\sqrt{\dfrac{k}{m}},\quad T=2\pi\sqrt{\dfrac{m}{k}}$　　<b>单摆（小角度）</b>：$\omega=\sqrt{\dfrac{g}{l}},\quad T=2\pi\sqrt{\dfrac{l}{g}}$<br>
+      三个量互相关联：$\omega=2\pi\nu=\dfrac{2\pi}{T}$；最大值：$v_{max}=A\omega$，$a_{max}=A\omega^2$
+    </div>
+
+    <div class="deep"><span class="dt">单摆为什么只能"小角度"？</span>
+      单摆的回复力矩是 $-mgl\sin\theta$，运动方程 $\dfrac{d^2\theta}{dt^2}+\dfrac{g}{l}\sin\theta=0$，这是<b>非线性</b>的，严格解不是简谐振动。只有当 $\theta$ 很小（一般 &lt;5°）时用 $\sin\theta\approx\theta$，才退化成 $\dfrac{d^2\theta}{dt^2}+\dfrac{g}{l}\theta=0$，得到 $T=2\pi\sqrt{l/g}$。角度大时周期会随振幅变大——这正好反证了"等时性"只在简谐近似下成立。
+    </div>
+
+    <div class="exam">给一个陌生系统（复摆、浮在水面的木块、液体在 U 形管中晃动、电荷在电场中），要求证明它做简谐振动并求周期。通用做法：让物体偏离平衡位置一个小位移 $x$，写出合力 $\sum F$，化简成 $-k_{等效}x$，则 $\omega=\sqrt{k_{等效}/m_{等效}}$。</div>
+    <div class="method">"找等效 k" 三步：① 定平衡位置；② 设偏离量 $x$，用受力分析写出合力（注意重力往往在平衡时被抵消掉，只剩与 $x$ 成正比的增量）；③ 与 $F=-kx$ 比对读出 $k$，代入 $T=2\pi\sqrt{m/k}$。</div>
+    <div class="tip">$\omega$（或 $T$）只由系统本身决定，<b>与振幅 $A$、初相 $\varphi$ 无关</b>，这叫等时性。竖直挂弹簧时重力只把平衡位置往下挪 $mg/k$，不改变 $k$ 和 $m$，所以周期不变。判断题最爱在这里设陷阱；另外 $T$ 与 $\sqrt{m}$ 成正比、与 $\sqrt{k}$ 成反比，别记反。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-1（2 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>质量 $m=0.20\ \mathrm{kg}$ 的物体系于劲度系数 $k=50\ \mathrm{N/m}$ 的轻弹簧下端竖直悬挂，取 $g=10\ \mathrm{m/s^2}$。求：(1) 角频率、周期、频率；(2) 静止平衡时弹簧伸长量；(3) 说明竖直悬挂是否改变周期。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\omega=\sqrt{k/m}=\sqrt{50/0.20}=\sqrt{250}=5\sqrt{10}\approx15.8\ \mathrm{rad/s}$；$T=2\pi/\omega\approx0.397\ \mathrm{s}$；$\nu=1/T\approx2.52\ \mathrm{Hz}$。</p>
+          <p>(2) 平衡条件 $mg=kx_0\Rightarrow x_0=0.20\times10/50=0.040\ \mathrm{m}=4.0\ \mathrm{cm}$。</p>
+          <p>(3) 不变。取新平衡位置为原点、向下为正，合力 $F=mg-k(x_0+x)=-kx$，与水平弹簧完全同形，重力被"吸收"进平衡位置里了。</p>
+          <p class="final">答案：$\omega\approx15.8\ \mathrm{rad/s}$，$T\approx0.40\ \mathrm{s}$，$\nu\approx2.5\ \mathrm{Hz}$；伸长 4.0 cm；周期不变。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一密度为 $\rho$、截面积为 $S$ 的圆柱体竖直漂浮在密度为 $\rho_0\ (\rho_0&gt;\rho)$ 的液体中。忽略液体阻力与黏滞，证明：把圆柱体向下按压一小段后释放，它做简谐振动，并求振动周期（设圆柱体高度为 $h$）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>设平衡时浸入深度为 $b$，由浮力等于重力：$\rho_0 g S b=\rho g S h\Rightarrow b=(\rho/\rho_0)h$。</p>
+          <p>取平衡位置为原点、向下为正，令圆柱体向下偏离 $x$：浮力变为 $\rho_0 gS(b+x)$，重力不变，故合力
+          $$F=\rho gSh-\rho_0 gS(b+x)=-\rho_0 g S\,x.$$
+          即 $F=-kx$，$k=\rho_0 gS$，振动系统质量 $m=\rho S h$。</p>
+          <p>$\omega=\sqrt{\dfrac{k}{m}}=\sqrt{\dfrac{\rho_0 g}{\rho h}}$，故 $T=2\pi\sqrt{\dfrac{\rho h}{\rho_0 g}}=2\pi\sqrt{\dfrac{b}{g}}$。</p>
+          <p class="why">有意思的结论：周期只与平衡浸入深度 $b$ 有关，形式与单摆 $T=2\pi\sqrt{l/g}$ 完全一样。这就是"找等效回复力"的标准套路。</p>
+          <p class="final">答案：是简谐振动，$T=2\pi\sqrt{\rho h/(\rho_0 g)}=2\pi\sqrt{b/g}$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11-2 -->
+  <div class="kp" id="kp11-2">
+    <h3><span class="no">考点 11-2</span> 三个特征量 A、ω、φ 与由初始条件定解</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>$x=A\cos(\omega t+\varphi)$ 里，$A$ 回答"摆多远"，$\omega$ 回答"摆多快"，$\varphi$ 回答"$t=0$ 时它正处在行程的哪一位置、朝哪边走"。知道 $t=0$ 的位置 $x_0$ 和速度 $v_0$，这两个待定常数就全定了。</div>
+
+    <div class="deep"><span class="dt">为什么需要两个初始条件？</span>
+      运动方程是<b>二阶</b>微分方程，通解里带两个积分常数 $A,\varphi$，所以必须给两个独立初始条件才能唯一确定运动。给 $x_0$ 和 $v_0$ 是最常见的一组；有时题目只给位置但附带"向 $+x$ 方向运动"，那其实是在告诉你 $v_0$ 的符号。</div>
+
+    <div class="formula"><span class="ft">由 $x_0,\ v_0$ 反解 $A,\ \varphi$</span>
+      在 $t=0$：$x_0=A\cos\varphi$，$v_0=-A\omega\sin\varphi$。两式平方相加消去 $\varphi$：
+      $$A=\sqrt{x_0^{2}+\frac{v_0^{2}}{\omega^{2}}},\qquad \tan\varphi=-\frac{v_0}{\omega x_0}.$$
+      <b>$\varphi$ 的象限必须由 $\cos\varphi=x_0/A$ 与 $\sin\varphi=-v_0/(A\omega)$ 的符号共同决定</b>，不能只靠 $\tan$。
+    </div>
+
+    <div class="deep"><span class="dt">四种典型初态（务必背熟，选择题秒选）</span>
+      <ul>
+        <li>$x_0=+A,\ v_0=0$（正最大位移处释放）⇒ $\varphi=0$</li>
+        <li>$x_0=-A,\ v_0=0$（负最大位移处释放）⇒ $\varphi=\pi$</li>
+        <li>$x_0=0,\ v_0&lt;0$（过平衡位置向 $-x$ 走）⇒ $\varphi=\pi/2$</li>
+        <li>$x_0=0,\ v_0&gt;0$（过平衡位置向 $+x$ 走）⇒ $\varphi=-\pi/2$（或 $3\pi/2$）</li>
+      </ul>
+      记忆法：把 $\varphi$ 想成旋转矢量在 $t=0$ 与 $+x$ 轴的夹角，逆时针为正。
+    </div>
+
+    <div class="exam">高频大题：「$t=0$ 时质点位于 $x_0=\dots$ 处并以速度 $v_0=\dots$ 向某方向运动，求振动方程」。标准三步：先由系统参数求 $\omega$ → 由上式求 $A$ → 判象限定 $\varphi$ → 写 $x=A\cos(\omega t+\varphi)$。</div>
+    <div class="tip">$\tan\varphi$ 在 $[0,2\pi)$ 内总有两个解（相差 $\pi$），只取一个就错一半。务必回代验证 $x_0$ 和 $v_0$ 的符号。另外注意公式里分母是 $\omega x_0$ 而不是 $x_0$，漏掉 $\omega$ 是最常见的计算失误。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-2（3 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>质点做简谐振动，$\omega=2\ \mathrm{rad/s}$。$t=0$ 时 $x_0=1\ \mathrm{cm}$，$v_0=-2\sqrt{3}\ \mathrm{cm/s}$。求振动方程。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$A=\sqrt{1^2+(2\sqrt3/2)^2}=\sqrt{1+3}=2\ \mathrm{cm}$。</p>
+          <p>$\cos\varphi=x_0/A=1/2\Rightarrow\varphi=\pm\pi/3$；又 $v_0=-A\omega\sin\varphi&lt;0\Rightarrow\sin\varphi&gt;0$，故 $\varphi=+\pi/3$。</p>
+          <p class="final">答案：$x=2\cos(2t+\pi/3)\ \mathrm{cm}$。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一弹簧振子（$m=0.10\ \mathrm{kg}$，$k=10\ \mathrm{N/m}$）在 $t=0$ 时被拉到 $x_0=+5.0\ \mathrm{cm}$ 处，并以 $v_0=1.0\ \mathrm{m/s}$ 向 $+x$ 方向（远离平衡位置）运动。求振动方程，并求它第一次到达正最大位移的时刻。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\omega=\sqrt{10/0.10}=10\ \mathrm{rad/s}$。</p>
+          <p>$A=\sqrt{0.05^2+(1.0/10)^2}=\sqrt{0.0025+0.01}=\sqrt{0.0125}=0.1118\ \mathrm{m}\approx11.2\ \mathrm{cm}$。</p>
+          <p>$\cos\varphi=0.05/0.1118=0.447&gt;0$；$v_0&gt;0\Rightarrow\sin\varphi=-v_0/(A\omega)&lt;0$，故 $\varphi$ 在第四象限：$\varphi=-\arccos(0.447)\approx-1.107\ \mathrm{rad}\approx-63.4^\circ$。</p>
+          <p>第一次到正最大位移即相位从 $\varphi$ 变到 $0$（或 $2\pi$），矢量需逆时针转过 $\Delta\phi=2\pi-1.107=5.176\ \mathrm{rad}$？<b>注意</b>：$\varphi=-1.107$ 等价 $5.176$，但矢量从 $-63.4^\circ$ 逆时针转到 $0^\circ$ 只需 $63.4^\circ$。所以 $\Delta\phi=1.107\ \mathrm{rad}$，$t=\Delta\phi/\omega\approx0.111\ \mathrm{s}$。</p>
+          <p class="final">答案：$x=0.112\cos(10t-1.11)\ \mathrm{m}$；首次到正端点约 $0.11\ \mathrm{s}$。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>某质点做简谐振动，振幅 $A=4\ \mathrm{cm}$，周期 $T=2\ \mathrm{s}$。$t=0$ 时质点位于 $x_0=2\ \mathrm{cm}$ 处且向 $-x$ 方向运动。求：(1) 振动方程；(2) 质点从该状态第一次到达 $x=-2\ \mathrm{cm}$ 且向 $+x$ 运动所需的最短时间。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\omega=2\pi/T=\pi\ \mathrm{rad/s}$。$\cos\varphi=2/4=1/2\Rightarrow\varphi=\pm\pi/3$；$v_0&lt;0\Rightarrow\sin\varphi&gt;0\Rightarrow\varphi=\pi/3$。故 $x=4\cos(\pi t+\pi/3)\ \mathrm{cm}$。</p>
+          <p>(2) 用旋转矢量：初态相位 $\phi_1=\pi/3$（第一象限，投影 $+A/2$，正在减小）。目标状态 $x=-A/2$ 且 $v&gt;0$ ⇒ $\cos\phi=-1/2,\ \sin\phi&lt;0$ ⇒ $\phi_2=4\pi/3$（第三象限）。矢量逆时针从 $\pi/3$ 转到 $4\pi/3$，$\Delta\phi=\pi$，故 $\Delta t=\pi/\omega=1.0\ \mathrm{s}=T/2$。</p>
+          <p class="why">注意题目要求"向 $+x$ 运动"，这排除了 $\phi=2\pi/3$（那时 $v&lt;0$）。若只要求到达 $x=-2$ cm 不问方向，答案会变成 $\Delta\phi=\pi/3$，$\Delta t=1/3$ s——一字之差结果完全不同。</p>
+          <p class="final">答案：$x=4\cos(\pi t+\pi/3)\ \mathrm{cm}$；最短时间 $1.0\ \mathrm{s}$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11-3 -->
+  <div class="kp" id="kp11-3">
+    <h3><span class="no">考点 11-3</span> 旋转矢量法：把三角函数变成几何</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>画一根长度等于 $A$ 的箭头，让它绕原点以角速度 $\omega$ 逆时针匀速转；这根箭头在 $x$ 轴上的投影，就正好是简谐振动 $x=A\cos(\omega t+\varphi)$。于是"解三角方程"变成"看箭头转到哪儿"，求时间差尤其快。</div>
+
+    <div class="deep"><span class="dt">一一对应关系（用好了几乎不用算）</span>
+      <ul>
+        <li>矢量<b>长度</b> = 振幅 $A$；<b>角速度</b> = $\omega$；<b>逆时针</b>为正方向。</li>
+        <li>$t$ 时刻矢量与 $+x$ 轴夹角 = 相位 $\phi=\omega t+\varphi$；$t=0$ 时的夹角 = 初相 $\varphi$。</li>
+        <li>矢量端点在 <b>$x$ 轴投影</b> = 位移 $x$；端点在 $y$ 轴投影（带负号）对应速度：$v=-A\omega\sin\phi$，即<b>矢量在上半平面时 $v&lt;0$</b>（物体向 $-x$ 走），下半平面时 $v&gt;0$。</li>
+      </ul>
+      时间差公式：矢量转过角度 $\Delta\phi$ 用时 $\Delta t=\dfrac{\Delta\phi}{\omega}=\dfrac{\Delta\phi}{2\pi}T$。这是本章最实用的一条。
+    </div>
+
+    <div class="formula"><span class="ft">常用结论（可直接记）</span>
+      从平衡位置到 $x=A/2$：$\Delta\phi=\pi/6$，$\Delta t=T/12$；从 $x=A/2$ 到端点 $A$：$\Delta\phi=\pi/3$，$\Delta t=T/6$；<br>
+      从平衡位置到端点 $A$：$\Delta\phi=\pi/2$，$\Delta t=T/4$；一个完整周期 $\Delta\phi=2\pi$，$\Delta t=T$。
+    </div>
+
+    <div class="exam">两类题：① 给一张"位置 + 速度方向"的示意图，直接定初相；② 求从状态 A 到状态 B 的最短时间（含"第一次""再次"等字眼）。用旋转矢量画个圆，标出两个矢量位置，量出夹角即可。</div>
+    <div class="method">四步：① 由 $x$ 定 $\cos\phi$，得到两个候选角；② 由 $v$ 的符号定 $\sin\phi$ 符号，确定唯一象限；③ 画圆标出起止矢量；④ 沿逆时针取<b>最小正角</b>（求"最短时间"时）或按题意累加 $2\pi$，再除以 $\omega$。</div>
+    <div class="tip">同一个位置对应上下两个矢量（速度方向相反），千万别只画一个。另外旋转矢量只适用于<b>同频率</b>的比较；不同频率时用不了这个几何图像。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-3（3 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>一质点做简谐振动，周期为 $T$。求：(1) 从平衡位置运动到正最大位移一半处的最短时间；(2) 从正最大位移处运动到 $x=A/2$ 处的最短时间。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) 平衡位置相位 $\pi/2$（或 $-\pi/2$），$x=A/2$ 相位 $\pi/3$，最短转过 $\Delta\phi=\pi/2-\pi/3=\pi/6$，$\Delta t=\dfrac{\pi/6}{2\pi}T=\dfrac{T}{12}$。</p>
+          <p>(2) 端点相位 $0$，$A/2$ 处相位 $\pi/3$，$\Delta\phi=\pi/3$，$\Delta t=T/6$。</p>
+          <p class="why">可见「同样的两段位移」用时不同：靠近端点速度慢，所以更费时。这正体现了简谐振动速度不均匀。</p>
+          <p class="final">答案：(1) $T/12$；(2) $T/6$。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>某简谐振动周期 $T=2\ \mathrm{s}$。$t=0$ 时质点位于 $x=-A/2$ 且向 $-x$ 方向运动。用旋转矢量求：(1) 初相；(2) 质点第一次通过平衡位置的时刻；(3) 第一次到达 $x=+A/2$ 且向 $+x$ 运动的时刻。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\cos\varphi=-1/2\Rightarrow\varphi=2\pi/3$ 或 $4\pi/3$；$v_0&lt;0\Rightarrow\sin\varphi&gt;0$，故 $\varphi=2\pi/3$（第二象限）。</p>
+          <p>(2) 平衡位置（向 $-x$）对应相位 $\pi/2$，但矢量逆时针转，从 $2\pi/3$ 出发要转到 $3\pi/2$（过平衡向 $+x$）还是 $\pi/2$？从 $2\pi/3$ 逆时针最先遇到的平衡位置是 $\phi=3\pi/2$？不对：$2\pi/3\ (120^\circ)$ 逆时针增大，先到 $\pi\ (180^\circ)$（负端点），再到 $3\pi/2\ (270^\circ)$ 才过平衡。故 $\Delta\phi=3\pi/2-2\pi/3=5\pi/6$，$\Delta t=\dfrac{5\pi/6}{\pi}=5/6\ \mathrm{s}$（$\omega=\pi$）。</p>
+          <p>(3) $x=+A/2$ 且 $v&gt;0$ ⇒ $\cos\phi=1/2,\ \sin\phi&lt;0$ ⇒ $\phi=5\pi/3\ (300^\circ)$。$\Delta\phi=5\pi/3-2\pi/3=\pi$，$\Delta t=\pi/\pi=1.0\ \mathrm{s}$。</p>
+          <p class="final">答案：$\varphi=2\pi/3$；首次过平衡 $5/6$ s；首次到 $+A/2$ 且向 $+x$ 为 $1.0$ s。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>两个质点做同方向、同频率（周期 $T$）的简谐振动，振幅均为 $A$。质点甲在 $t=0$ 时位于 $x=+A/2$ 且向 $-x$ 运动；质点乙在 $t=0$ 时位于平衡位置且向 $+x$ 运动。求：(1) 两者的相位差；(2) 甲第一次追上乙（位置与速度都相同）所需的时间。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) 甲：$\cos\phi=1/2,\ \sin\phi&gt;0\Rightarrow\phi_甲=\pi/3$。乙：$x=0,\ v&gt;0\Rightarrow\phi_乙=-\pi/2\ (\equiv 3\pi/2)$。相位差 $\Delta\phi=\phi_甲-\phi_乙=\pi/3-(-\pi/2)=5\pi/6$（甲超前乙 $5\pi/6$）。</p>
+          <p>(2) 两矢量以<b>相同角速度</b>旋转，相位差恒定不变，因此甲的相位永远比乙超前 $5\pi/6$，二者的位置与速度<b>不可能在任何时刻完全相同</b>（除非相位差为 $2\pi$ 的整数倍）。所以"追上"永不发生。</p>
+          <p class="why">这是旋转矢量法最有价值的判断：同频率振动的相位差是常数，谁也不会追上谁。题目若改成"位置相同"（不要求速度相同），则两矢量投影相等时会相遇，例如相位互补的情形，那时 $\Delta t$ 才有解。</p>
+          <p class="final">答案：相位差 $5\pi/6$（甲超前）；永不相遇。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11-4 -->
+  <div class="kp" id="kp11-4">
+    <h3><span class="no">考点 11-4</span> 简谐振动的速度、加速度与能量</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>过平衡位置时跑得最快、弹簧却一点没形变（动能最大、势能为零）；到两端时瞬间停住、弹簧拉/压得最狠（势能最大、动能为零）。动能和势能来回倒手，总量纹丝不动，且只由振幅决定。</div>
+
+    <div class="deep"><span class="dt">能量公式怎么来的</span>
+      取平衡位置为势能零点，$E_p=\frac12kx^2=\frac12kA^2\cos^2(\omega t+\varphi)$；$E_k=\frac12mv^2=\frac12m A^2\omega^2\sin^2(\omega t+\varphi)$。因为 $m\omega^2=k$，所以 $E_k=\frac12kA^2\sin^2(\omega t+\varphi)$。<br>
+      相加：$E=\frac12kA^2\left[\sin^2(\cdot)+\cos^2(\cdot)\right]=\frac12kA^2$ —— 与时间无关，<b>机械能守恒</b>。这也解释了为什么振幅不变（无阻尼时）以及为什么 $E\propto A^2$。<br>
+      一个周期内动能、势能的平均值相等：$\overline{E_k}=\overline{E_p}=\dfrac14kA^2$（因为 $\sin^2$、$\cos^2$ 的周期平均都是 $1/2$）——注意 $E_k,E_p$ 的变化周期是 $T/2$，是位移周期的两倍。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      $E_k=\dfrac12mv^2=\dfrac12kA^2\sin^2(\omega t+\varphi)$，$E_p=\dfrac12kx^2=\dfrac12kA^2\cos^2(\omega t+\varphi)$<br>
+      <b>$E=E_k+E_p=\dfrac12kA^2=\dfrac12m\omega^2A^2$（守恒，与 $t$ 无关）</b><br>
+      由能量求速度：$|v|=\omega\sqrt{A^2-x^2}$；$\overline{E_k}=\overline{E_p}=\dfrac14kA^2$
+    </div>
+
+    <div class="exam">① 求某位置处 $E_k:E_p$；② 求 $E_k=E_p$ 的位置（经典答案 $x=\pm A/\sqrt2$）；③ 已知总能量或最大速度反求振幅；④ 弹簧振子突然改变质量/劲度系数后新振幅与能量（用能量守恒 + 该瞬间 $x,v$ 连续）。</div>
+    <div class="tip">$E\propto A^2$：振幅翻倍，能量变 4 倍。另外 $E_k$ 与 $E_p$ 是<b>此消彼长</b>（一个最大时另一个为零），这与第 12 章<b>波动中质元的动能与势能同步变化</b>恰好相反，是跨章节最经典的对比陷阱。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-4（3 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>弹簧振子振幅为 $A$。求：(1) $x=A/2$ 处 $E_k:E_p$；(2) 动能等于势能时的位置。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $E_p/E=(x/A)^2=1/4$，故 $E_k/E=3/4$，$E_k:E_p=3:1$。</p>
+          <p>(2) $E_k=E_p=\frac12E\Rightarrow E_p=\frac14kA^2\Rightarrow\frac12kx^2=\frac14kA^2\Rightarrow x=\pm\dfrac{A}{\sqrt2}=\pm0.707A$。</p>
+          <p class="final">答案：$3:1$；$x=\pm A/\sqrt2$。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一水平弹簧振子 $k=200\ \mathrm{N/m}$、$m=0.50\ \mathrm{kg}$，振幅 $A=0.10\ \mathrm{m}$。求：(1) 总能量；(2) 最大速度与最大加速度；(3) 位移为 $6.0\ \mathrm{cm}$ 时的速度与加速度大小。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\omega=\sqrt{200/0.50}=20\ \mathrm{rad/s}$。</p>
+          <p>(1) $E=\frac12kA^2=\frac12\times200\times0.01=1.0\ \mathrm{J}$。</p>
+          <p>(2) $v_{max}=A\omega=0.10\times20=2.0\ \mathrm{m/s}$；$a_{max}=A\omega^2=0.10\times400=40\ \mathrm{m/s^2}$。</p>
+          <p>(3) $|v|=\omega\sqrt{A^2-x^2}=20\sqrt{0.01-0.0036}=20\times0.08=1.6\ \mathrm{m/s}$；$|a|=\omega^2x=400\times0.06=24\ \mathrm{m/s^2}$。</p>
+          <p class="final">答案：$E=1.0$ J；$v_{max}=2.0$ m/s，$a_{max}=40$ m/s²；$x=6$ cm 时 $|v|=1.6$ m/s，$|a|=24$ m/s²。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>水平弹簧振子（$k$、$m$、$A$ 已知）振动到平衡位置的瞬间，一小块质量为 $m$ 的油泥轻轻竖直落到振子上并与之粘在一起（水平方向无冲量）。求碰撞后新系统的振幅与总能量。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>过平衡位置时 $x=0$、$v=v_{max}=A\omega=A\sqrt{k/m}$，且弹簧无形变 $E_p=0$。</p>
+          <p>油泥竖直落下，水平方向无外力冲量 ⇒ 水平动量守恒：$m v_{max}=(m+m)v'\Rightarrow v'=\dfrac{v_{max}}{2}$。</p>
+          <p>碰撞后质量 $2m$，$\omega'=\sqrt{k/(2m)}=\omega/\sqrt2$。此时仍处平衡位置（$x=0$），故新振幅全部由速度给出：$A'=v'/\omega'=\dfrac{A\omega/2}{\omega/\sqrt2}=\dfrac{A}{\sqrt2}$。</p>
+          <p>新能量 $E'=\frac12(2m)v'^2=m\cdot\dfrac{A^2\omega^2}{4}=\dfrac{kA^2}{4}=\dfrac{E}{2}$。能量少了一半——被完全非弹性碰撞耗散掉了。</p>
+          <p class="why">这类"突变题"的通用钥匙：突变瞬间 $x$ 与 $v$ 连续（位置不能跳、速度按动量守恒跳），然后以新的 $\omega'$ 重新套 $A'=\sqrt{x^2+v'^2/\omega'^2}$。</p>
+          <p class="final">答案：$A'=A/\sqrt2$，$E'=E/2$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11-5 -->
+  <div class="kp" id="kp11-5">
+    <h3><span class="no">考点 11-5</span> 同方向、同频率简谐振动的合成</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>两个同频率的振动叠在一起，结果还是一个同频率的简谐振动，只是振幅和初相变了。"步调一致"（相位差 $0,2\pi\dots$）时两个振幅直接相加，最猛；"完全反着来"（相位差 $\pi$）时互相抵消，最弱。</div>
+
+    <div class="deep"><span class="dt">合振幅公式其实就是余弦定理</span>
+      用旋转矢量最直观：两个矢量 $\vec A_1,\vec A_2$ 以同样角速度转，夹角 $\Delta\varphi=\varphi_2-\varphi_1$ 恒定，所以它们的合矢量也以同角速度转，长度固定。由矢量合成（余弦定理）：
+      $$A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi.$$
+      这就是全部。也可直接展开 $x_1+x_2=A_1\cos(\omega t+\varphi_1)+A_2\cos(\omega t+\varphi_2)=[A_1\cos\varphi_1+A_2\cos\varphi_2]\cos\omega t-[A_1\sin\varphi_1+A_2\sin\varphi_2]\sin\omega t$，再合成一个余弦，得到同样的 $A$ 与 $\tan\varphi$。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      $x=x_1+x_2=A\cos(\omega t+\varphi)$，$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)}$<br>
+      $\tan\varphi=\dfrac{A_1\sin\varphi_1+A_2\sin\varphi_2}{A_1\cos\varphi_1+A_2\cos\varphi_2}$（象限由分子分母符号定）<br>
+      <b>加强</b> $\Delta\varphi=\pm2k\pi\Rightarrow A=A_1+A_2$；<b>减弱</b> $\Delta\varphi=\pm(2k+1)\pi\Rightarrow A=|A_1-A_2|$（$k=0,1,2,\dots$）
+    </div>
+
+    <div class="deep"><span class="dt">推广：N 个同频率振动的合成</span>
+      N 个等振幅 $A_0$、相邻相位差同为 $\delta$ 的振动叠加，合振幅 $A=A_0\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}$。当 $\delta=0$ 时 $A=NA_0$（全同相最强）；当 $N\delta=2k\pi$ 且 $\delta\ne0$ 时 $A=0$（矢量首尾相接成闭合多边形）。这个结论在第 14 章<b>光栅衍射</b>里会以「多缝干涉因子」的形式再次出现，值得提前留个印象。</div>
+
+    <div class="exam">① 给两个振动方程求合振动方程；② 已知 $A_1,A_2$ 和合振幅 $A$，反求相位差；③ "三个振动，要使合振幅为零，第三个的初相是多少"（用矢量多边形闭合）；④ 干涉加强/减弱条件的选择题。</div>
+    <div class="tip">$\cos\Delta\varphi$ 是偶函数，$\Delta\varphi$ 取正负不影响 $A$，但会影响"谁超前谁"。另外当 $A_1=A_2$ 且 $\Delta\varphi=\pi$ 时合振幅为 <b>0</b>（完全相消），这是波的干涉里"静止点"的振动版来源。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-5（3 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$x_1=4\cos(10t+\pi/3)\ \mathrm{cm}$，$x_2=3\cos(10t-\pi/6)\ \mathrm{cm}$。求合振动的振幅与初相。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\Delta\varphi=-\pi/6-\pi/3=-\pi/2$，$\cos\Delta\varphi=0$，故 $A=\sqrt{16+9}=5\ \mathrm{cm}$（两矢量恰好垂直）。</p>
+          <p>$\tan\varphi=\dfrac{4\sin(\pi/3)+3\sin(-\pi/6)}{4\cos(\pi/3)+3\cos(-\pi/6)}=\dfrac{2\sqrt3-1.5}{2+1.5\sqrt3}\approx0.431\Rightarrow\varphi\approx0.407\ \mathrm{rad}\approx23.3^\circ$（分子分母均正，第一象限）。</p>
+          <p class="final">答案：$A=5\ \mathrm{cm}$，$x=5\cos(10t+0.41)\ \mathrm{cm}$。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>两个同方向同频率简谐振动，振幅分别为 $A_1=3\ \mathrm{cm}$、$A_2=4\ \mathrm{cm}$，合振幅为 $A=5\ \mathrm{cm}$。求两振动的相位差。若合振幅为 $1\ \mathrm{cm}$，相位差又是多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>由 $A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi$ 得 $\cos\Delta\varphi=\dfrac{A^2-A_1^2-A_2^2}{2A_1A_2}$。</p>
+          <p>$A=5$：$\cos\Delta\varphi=\dfrac{25-9-16}{24}=0\Rightarrow\Delta\varphi=\pm\pi/2$。</p>
+          <p>$A=1$：$\cos\Delta\varphi=\dfrac{1-25}{24}=-1\Rightarrow\Delta\varphi=\pi$（反相），此时 $A=|A_2-A_1|=1\ \mathrm{cm}$，一致。</p>
+          <p class="final">答案：$A=5$ cm 时 $\Delta\varphi=\pm\pi/2$；$A=1$ cm 时 $\Delta\varphi=\pi$。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>三个同方向、同频率、等振幅 $A_0$ 的简谐振动：$x_1=A_0\cos\omega t$，$x_2=A_0\cos(\omega t+2\pi/3)$，$x_3=A_0\cos(\omega t+4\pi/3)$。求合振动。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>三个旋转矢量长度相等、彼此夹角 $120^\circ$，首尾相接构成闭合等边三角形 ⇒ 合矢量为零。</p>
+          <p>代数验证：$\cos\omega t+\cos(\omega t+2\pi/3)+\cos(\omega t+4\pi/3)=0$（三个互成 $120^\circ$ 的对称投影之和恒为零）。</p>
+          <p>或用公式 $A=A_0\dfrac{\sin(3\delta/2)}{\sin(\delta/2)}$，$\delta=2\pi/3$ 时分子 $\sin\pi=0$，分母 $\sin(\pi/3)\ne0$，故 $A=0$。</p>
+          <p class="final">答案：合振动恒为 $0$（完全相消）。这就是三相交流电之和为零、也是光栅缺级背后矢量抵消的同一个数学。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11-6 -->
+  <div class="kp" id="kp11-6">
+    <h3><span class="no">考点 11-6</span> 相互垂直的简谐振动合成与李萨如图形</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>一个质点同时沿 $x$ 和 $y$ 两个方向各做一个简谐振动，它走的轨迹不再是直线，而是椭圆、圆或更复杂的花样（李萨如图形）。两个方向频率相同时轨迹是椭圆；成简单整数比时是稳定的闭合曲线——示波器上常用它来测未知频率。</div>
+
+    <div class="formula"><span class="ft">核心关系</span>
+      $x=A_1\cos(\omega t+\varphi_1)$，$y=A_2\cos(\omega t+\varphi_2)$（同频率）<br>
+      消去 $t$ 得轨迹方程：$\dfrac{x^2}{A_1^2}+\dfrac{y^2}{A_2^2}-\dfrac{2xy}{A_1A_2}\cos\delta=\sin^2\delta$，其中 $\delta=\varphi_2-\varphi_1$<br>
+      $\delta=0$ 或 $\pi$ ⇒ 退化为直线；$\delta=\pm\pi/2$ 且 $A_1=A_2$ ⇒ 圆；一般 $\delta$ ⇒ 椭圆<br>
+      <b>频率比</b> $\omega_x:\omega_y=m:n$（互质整数）⇒ 闭合稳定李萨如图，切点数/交点数可反推频率比
+    </div>
+
+    <div class="exam">概念与判断题为主：给 $\delta$ 判断轨迹形状与旋转方向；给李萨如图形求频率比（$f_y/f_x=$ 水平切点数 / 垂直切点数，或直接数"与水平线、竖直线的最多交点"）。</div>
+    <div class="tip">$\delta=\pm\pi/2$ 时若 $A_1\ne A_2$，轨迹是<b>正椭圆</b>（轴与坐标轴平行），不是圆。别把"相位差 $\pi/2$"和"圆"直接划等号，圆还要求振幅相等。这和第 13 章「圆偏振光」的两个条件完全对应。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-6（2 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>质点同时参与 $x=A\cos\omega t$ 与 $y=A\cos(\omega t+\pi/2)$。描述其轨迹并判断旋转方向。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$y=A\cos(\omega t+\pi/2)=-A\sin\omega t$，故 $x^2+y^2=A^2$ —— 半径 $A$ 的圆。</p>
+          <p>$t=0$：$(A,0)$；稍后 $t$ 增大，$x$ 减小、$y$ 变负 ⇒ 质点从右侧向下走，即<b>顺时针</b>旋转（沿 $+z$ 方向看）。</p>
+          <p class="final">答案：半径 $A$ 的圆，顺时针。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>$x=A_1\cos\omega t$，$y=A_2\cos(\omega t-\pi/2)$。轨迹是什么？与题 1 的旋转方向相同吗？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$y=A_2\cos(\omega t-\pi/2)=A_2\sin\omega t$，故 $\dfrac{x^2}{A_1^2}+\dfrac{y^2}{A_2^2}=1$ —— 轴与坐标轴平行的正椭圆（$A_1=A_2$ 时为圆）。</p>
+          <p>$t=0$：$(A_1,0)$；稍后 $y&gt;0$、$x$ 减小 ⇒ 向上走，<b>逆时针</b>，与题 1 相反。可见 $\delta$ 的符号决定旋转方向。</p>
+          <p class="final">答案：正椭圆（或圆），逆时针旋转。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11-7 -->
+  <div class="kp" id="kp11-7">
+    <h3><span class="no">考点 11-7</span> 阻尼振动、受迫振动与共振</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>真实世界总有摩擦，振幅会越来越小直到停下（阻尼）；想让它一直振，就得按某个节奏持续推它（受迫）。当推的节奏刚好接近它"自己喜欢"的固有频率时，振幅会涨到最大——这就是共振，秋千就是这么越荡越高的。</div>
+
+    <div class="deep"><span class="dt">三种阻尼状态</span>
+      阻力 $f=-\gamma v$，方程 $m\ddot x+\gamma\dot x+kx=0$。定义 $\beta=\dfrac{\gamma}{2m}$，$\omega_0=\sqrt{k/m}$：<br>
+      ① <b>欠阻尼</b>（$\beta&lt;\omega_0$）：$x=A_0e^{-\beta t}\cos(\omega t+\varphi_0)$，$\omega=\sqrt{\omega_0^2-\beta^2}$。振幅按指数衰减，仍"振荡"但周期略变长。<br>
+      ② <b>临界阻尼</b>（$\beta=\omega_0$）：不振荡，以最短时间回到平衡位置（电表指针、门闭器就调在这个状态）。<br>
+      ③ <b>过阻尼</b>（$\beta&gt;\omega_0$）：不振荡，缓慢爬回平衡。<br>
+      描述衰减快慢常用<b>品质因数</b> $Q=\dfrac{\omega_0}{2\beta}$，$Q$ 越大阻尼越小、振动维持越久、共振峰越尖锐。
+    </div>
+
+    <div class="deep"><span class="dt">受迫振动为何"跟着外力走"</span>
+      加策动力 $F=F_0\cos\omega t$ 后，方程的通解 = 衰减的暂态解 + 稳态解。暂态项因阻尼很快消失，剩下的<b>稳态解频率严格等于策动力频率 $\omega$</b>，与固有频率 $\omega_0$ 无关。稳态振幅
+      $$A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}}.$$
+      分母最小时 $A$ 最大 ⇒ 共振频率 $\omega_r=\sqrt{\omega_0^2-2\beta^2}$（弱阻尼时 $\omega_r\approx\omega_0$），峰高 $\propto Q$。
+    </div>
+
+    <div class="exam">几乎全是概念判断：① 稳定受迫振动的频率由谁决定（答：策动力）；② 共振条件（$\omega\approx\omega_0$）；③ 阻尼增大时共振峰如何变化（变矮变宽、共振频率略降）；④ 共振的利弊举例（乐器共鸣箱、收音机调谐、核磁共振 vs 桥梁/机翼共振破坏、机床避振）。</div>
+    <div class="tip">最容易错的一句话：「受迫振动的频率等于固有频率」——<b>错</b>。稳态频率等于策动力频率；固有频率只决定"在哪个策动力频率下振幅最大"。另外共振时振幅有限（有阻尼），并非无限大。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 11-7（2 题）</div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>判断并说明理由：(1) 受迫振动达到稳态后频率等于系统固有频率；(2) 阻尼越大，共振峰越尖锐；(3) 发生共振时策动力频率接近固有频率。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) <b>错</b>。稳态频率等于策动力频率。(2) <b>错</b>。阻尼越大 $Q$ 越小，共振峰越<b>低越宽</b>。(3) <b>对</b>。</p>
+          <p class="final">答案：错、错、对。</p>
+        </div></details>
+      </div>
+
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一欠阻尼振子振幅按 $A(t)=A_0e^{-\beta t}$ 衰减，测得经过 10 个周期后振幅降为初始值的一半，周期 $T=0.20\ \mathrm{s}$。求阻尼系数 $\beta$ 与品质因数 $Q$（取 $\omega\approx\omega_0=2\pi/T$）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$t=10T=2.0\ \mathrm{s}$，$A/A_0=1/2=e^{-2\beta}\Rightarrow2\beta=\ln2\Rightarrow\beta=\dfrac{\ln2}{2}\approx0.347\ \mathrm{s^{-1}}$。</p>
+          <p>$\omega_0=2\pi/0.20=31.4\ \mathrm{rad/s}$，$Q=\dfrac{\omega_0}{2\beta}=\dfrac{31.4}{0.693}\approx45.3$。</p>
+          <p class="final">答案：$\beta\approx0.35\ \mathrm{s^{-1}}$，$Q\approx45$（属于弱阻尼，共振峰相当尖锐）。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章末自测 11 -->
+  <div class="selftest">
+    <h3>✅ 第 11 章 章末自测（4 题）</h3>
+    <p class="st-note">不看答案先做，覆盖本章全部主线。</p>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 1</span></div>
+      <p>一质点沿 $x$ 轴做简谐振动，振幅 $A=0.12\ \mathrm{m}$，周期 $T=2\ \mathrm{s}$。$t=0$ 时 $x_0=0.06\ \mathrm{m}$ 且向 $+x$ 方向运动。求：(1) 振动方程；(2) $t=1.0\ \mathrm{s}$ 时的位置、速度和加速度。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$\omega=\pi$。$\cos\varphi=0.06/0.12=1/2$，$\varphi=\pm\pi/3$；$v_0&gt;0\Rightarrow\sin\varphi&lt;0\Rightarrow\varphi=-\pi/3$。</p>
+        <p>(1) $x=0.12\cos(\pi t-\pi/3)\ \mathrm{m}$。</p>
+        <p>(2) $t=1$：相位 $\pi-\pi/3=2\pi/3$。$x=0.12\cos(2\pi/3)=-0.060\ \mathrm{m}$；$v=-0.12\pi\sin(2\pi/3)=-0.12\pi\times0.866=-0.326\ \mathrm{m/s}$；$a=-\omega^2x=-9.87\times(-0.06)=+0.592\ \mathrm{m/s^2}$。</p>
+        <p class="final">答案：$x=0.12\cos(\pi t-\pi/3)$ m；$t=1$ s 时 $x=-6.0$ cm，$v=-0.33$ m/s，$a=+0.59$ m/s²。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 2</span></div>
+      <p>弹簧振子 $m=0.40\ \mathrm{kg}$，在 $t=0$ 时 $x_0=0.10\ \mathrm{m}$、$v_0=-0.80\ \mathrm{m/s}$，已知总能量 $E=0.20\ \mathrm{J}$。求 $k$、$\omega$、$A$、振动方程。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$E=\frac12kx_0^2+\frac12mv_0^2=\frac12k(0.01)+\frac12(0.40)(0.64)=0.005k+0.128=0.20\Rightarrow k=14.4\ \mathrm{N/m}$。</p>
+        <p>$\omega=\sqrt{14.4/0.40}=6.0\ \mathrm{rad/s}$。由 $E=\frac12kA^2\Rightarrow A=\sqrt{2E/k}=\sqrt{0.40/14.4}=0.167\ \mathrm{m}$（也可由 $A=\sqrt{x_0^2+v_0^2/\omega^2}=\sqrt{0.01+0.0178}=0.167$ 验证）。</p>
+        <p>$\cos\varphi=0.10/0.167=0.60$，$\sin\varphi=-v_0/(A\omega)=0.80/(0.167\times6)=0.80$ ⇒ $\varphi=\arccos0.6\approx0.927\ \mathrm{rad}\approx53.1^\circ$。</p>
+        <p class="final">答案：$k=14.4$ N/m，$\omega=6.0$ rad/s，$A=0.167$ m，$x=0.167\cos(6t+0.93)$ m。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 3</span></div>
+      <p>两个同方向同频率振动 $x_1=A\cos\omega t$、$x_2=A\cos(\omega t+\delta)$。若合振幅等于 $A$，求 $\delta$；并写出此时合振动的初相。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$A_{合}^2=2A^2(1+\cos\delta)=A^2\Rightarrow\cos\delta=-1/2\Rightarrow\delta=\pm2\pi/3$。</p>
+        <p>取 $\delta=2\pi/3$：$\tan\varphi=\dfrac{A\sin0+A\sin(2\pi/3)}{A\cos0+A\cos(2\pi/3)}=\dfrac{\sqrt3/2}{1/2}=\sqrt3$，分子分母均正 ⇒ $\varphi=\pi/3$。即合振动 $x=A\cos(\omega t+\pi/3)$，正好是两矢量的角平分线方向（等长矢量合成必沿角平分线）。</p>
+        <p class="final">答案：$\delta=\pm2\pi/3$；$\delta=+2\pi/3$ 时 $\varphi=\pi/3$（$\delta=-2\pi/3$ 时 $\varphi=-\pi/3$）。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 4</span></div>
+      <p>一单摆在北京（$g=9.80$）走时准确，周期 $T=2.00\ \mathrm{s}$，求摆长。若把它移到 $g'=9.78$ 的地方，一天（86400 s）会慢多少秒？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$l=gT^2/(4\pi^2)=9.80\times4/(39.48)\approx0.993\ \mathrm{m}$。</p>
+        <p>$T\propto1/\sqrt g$，故 $T'/T=\sqrt{g/g'}=\sqrt{9.80/9.78}\approx1.001022$，即周期变长约 $0.1022\%$。</p>
+        <p>钟的"示数"与摆动次数成正比：$t_{示}=86400\times(T/T')=86400/1.001022\approx86311.8\ \mathrm{s}$，故一天慢 $\Delta t\approx88.2\ \mathrm{s}$（约 1 分 28 秒）。</p>
+        <p class="final">答案：$l\approx0.993$ m；每天慢约 $88$ s。</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 第 12 章 波动 ======================= -->
+<section class="chapter" id="ch12">
+  <div class="chap-head"><div class="chap-badge b2">12</div><h2>第十二章　波动</h2></div>
+  <p class="chap-intro">本章主线：振动如何"传"出去成为波 → 用一套方程描述整条波（本章绝对核心）→ 波携带的能量 → 波遇到障碍/另一列波会怎样（惠更斯、干涉、驻波）→ 波源或观察者动起来（多普勒）。</p>
+
+  <div class="map">
+    <div class="mt">🗺 本章知识地图</div>
+    <div class="flow"><i>波源 + 弹性介质</i>→<i>波面 / 波线</i>→<b>u = λ/T = λν</b>→<b>y = A cos[ω(t∓x/u)+φ]</b>→<i>波的能量 I ∝ A²ω²</i>→<i>惠更斯</i>→<i>干涉 / 驻波</i>→<i>多普勒</i></div>
+    <p>考试重心：① 波动方程的三种互推（振动方程 ⇄ 波动方程 ⇄ 波形图）；② 波的干涉加强与减弱；③ 驻波的波腹波节与半波损失。波动方程几乎每卷必考。</p>
+  </div>
+
+  <!-- 12-1 -->
+  <div class="kp" id="kp12-1">
+    <h3><span class="no">考点 12-1</span> 机械波的产生、传播与几何描述</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>波 = 振动 + 能传振动的介质。波源把附近质点带动起来，靠弹性力一层层传下去；每个质点只在自己平衡位置附近来回动，<b>并不跟着波跑</b>。体育场里的"人浪"就是最好的例子：人只是站起坐下，浪却绕场一周。</div>
+
+    <div class="deep"><span class="dt">为什么会"晚一拍"？</span>
+      介质中相邻质点靠弹性联系。质点 1 动了，通过弹性力拉质点 2，但质点 2 有惯性，响应要滞后一点；质点 2 再拉质点 3……于是振动状态以有限速度 $u$ 依次传开。<b>波速有限</b>正是波动方程里出现 $(t-x/u)$ 的物理根源。<br>
+      波速由介质的<b>弹性模量与惯性（密度）</b>决定：弦上横波 $u=\sqrt{F_T/\mu}$（$F_T$ 张力、$\mu$ 线密度），流体中声速 $u=\sqrt{K/\rho}$（$K$ 体积模量），固体中纵波 $u=\sqrt{Y/\rho}$。这些常以小题形式出现。
+    </div>
+
+    <p><b>两个必要条件：</b>① 有<b>波源</b>（做振动的物体）；② 有<b>弹性介质</b>。机械波<b>不能在真空中传播</b>（电磁波可以，因为它不需要介质）。</p>
+    <p><b>横波与纵波：</b>横波质点振动方向 ⟂ 传播方向（绳波、水面波近似、电磁波），靠<b>切变弹性</b>，只能在固体中传播；纵波质点振动方向 ∥ 传播方向（声波、弹簧纵波），表现为疏密相间，靠<b>体变弹性</b>，固液气都能传。</p>
+    <p><b>几何描述：</b>波面（等相位面，最前面的叫波前）、波线（垂直于波面，指示传播方向）、平面波 / 球面波。球面波振幅随距离按 $A\propto1/r$ 衰减（能量摊薄到越来越大的球面上），平面波振幅不变。</p>
+
+    <div class="exam">概念题：波从空气进水中哪个量变（$\nu$ 不变、$u$ 和 $\lambda$ 变）；横波能否在液体内部传播（不能，液体无切变弹性，但表面波可以）；波传播时质点是否随波迁移（不）。</div>
+    <div class="tip">三个量的"归属"要记死：<b>频率 $\nu$ 由波源定，波速 $u$ 由介质定，波长 $\lambda=u/\nu$ 由两者共同定</b>。跨介质时不变的是频率（周期），因为界面两侧质点必须同步振动。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-1（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>频率 $440\ \mathrm{Hz}$ 的声波在空气中声速 $340\ \mathrm{m/s}$，传入水中声速 $1450\ \mathrm{m/s}$。求在空气和水中的波长，并说明频率、周期是否改变。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>频率由波源决定，跨介质不变：$\nu=440\ \mathrm{Hz}$，$T=1/440=2.27\ \mathrm{ms}$ 也不变。</p>
+          <p>$\lambda_{空}=340/440=0.773\ \mathrm{m}$；$\lambda_{水}=1450/440=3.30\ \mathrm{m}$。</p>
+          <p class="final">答案：$0.77$ m 与 $3.30$ m；频率和周期都不变。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一根弦线密度 $\mu=0.010\ \mathrm{kg/m}$，要使横波波速达到 $u=100\ \mathrm{m/s}$，需加多大张力？若张力加倍，波速变为多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$u=\sqrt{F_T/\mu}\Rightarrow F_T=\mu u^2=0.010\times100^2=100\ \mathrm{N}$。</p>
+          <p>$u\propto\sqrt{F_T}$，张力加倍 ⇒ $u'=100\sqrt2\approx141\ \mathrm{m/s}$。</p>
+          <p class="final">答案：$100$ N；$141$ m/s。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-2 -->
+  <div class="kp" id="kp12-2">
+    <h3><span class="no">考点 12-2</span> 波长、频率、波速关系与"两张图"的辨析</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>波长 $\lambda$ 是「同一时刻、相邻两个振动状态完全相同的质点间的距离」（比如相邻两个波峰）。因为波在一个周期 $T$ 内正好前进一个波长，所以 $u=\lambda/T=\lambda\nu$。这一句话就是本章所有计算的起点。</div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      $u=\dfrac{\lambda}{T}=\lambda\nu=\dfrac{\omega}{k}$，其中波数 $k=\dfrac{2\pi}{\lambda}$，$\omega=2\pi\nu=\dfrac{2\pi}{T}$
+    </div>
+
+    <div class="deep"><span class="dt">波形图 vs 振动图（最高频的读图陷阱）</span>
+      <ul>
+        <li><b>波形图</b>（$y$–$x$ 图）：横轴是<b>位置</b>，是某一时刻给整条波拍的"快照"。从图上能直接读出振幅 $A$ 和<b>波长 $\lambda$</b>；相邻波峰间距 = $\lambda$。</li>
+        <li><b>振动图</b>（$y$–$t$ 图）：横轴是<b>时间</b>，是盯着<b>某一个质点</b>看它随时间怎么动。从图上读出的是振幅 $A$ 和<b>周期 $T$</b>。</li>
+      </ul>
+      两张图长得很像，但横轴物理意义完全不同。解题第一步永远是<b>看清横轴是 $x$ 还是 $t$</b>。<br>
+      另一个关键：波形图上某点的<b>坡度符号</b>能判断该质点此刻的速度方向。对沿 $+x$ 传播的波，$v=-u\dfrac{\partial y}{\partial x}$，即<b>波形图上坡处质点向下动、下坡处质点向上动</b>（把波形想成整体向右平移即可理解）。沿 $-x$ 传播则相反。
+    </div>
+
+    <div class="exam">给一张波形图 + 传播方向，问某质点的速度方向、加速度方向，或问经过 $\Delta t$ 后波形移到哪里。也常给波形图与某点振动图，反求波速 $u=\lambda/T$。</div>
+    <div class="tip">别把"波峰移动的速度"（= 波速 $u$，是相速度）和"质点振动的速度"（$v=\partial y/\partial t$，最大 $A\omega$）混为一谈，两者完全不同，甚至单位一样但物理意义毫不相干。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-2（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>某简谐波沿 $+x$ 传播，波形图上相邻两波峰间距 $0.40\ \mathrm{m}$，某质点的振动图显示周期 $0.020\ \mathrm{s}$。求波速、频率和波数。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\lambda=0.40$ m，$T=0.020$ s ⇒ $\nu=50\ \mathrm{Hz}$，$\omega=100\pi\ \mathrm{rad/s}$。</p>
+          <p>$u=\lambda/T=0.40/0.020=20\ \mathrm{m/s}$；$k=2\pi/\lambda=5\pi\ \mathrm{rad/m}$。</p>
+          <p class="final">答案：$u=20$ m/s，$\nu=50$ Hz，$k=5\pi$ rad/m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一列沿 $+x$ 传播的简谐波，某时刻波形为 $y=A\cos(kx)$（在 $x=0$ 处是波峰）。此时 $x=\lambda/4$ 处质点的速度方向如何？加速度方向如何？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$x=\lambda/4$ ⇒ $kx=\pi/2$，$y=0$（过平衡位置）。波形斜率 $\partial y/\partial x=-Ak\sin(kx)=-Ak&lt;0$（下坡）。</p>
+          <p>沿 $+x$ 传播时 $v=-u\,\partial y/\partial x=+uAk&gt;0$ ⇒ 质点<b>向上</b>运动。</p>
+          <p>加速度 $a=-\omega^2 y=0$（此刻在平衡位置）。</p>
+          <p class="why">用"波形整体右移"验证：过一小会儿，左边的波峰移过来，$x=\lambda/4$ 处位移变正 ⇒ 确实向上。</p>
+          <p class="final">答案：速度向上（$+y$）；加速度为零。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-3 -->
+  <div class="kp" id="kp12-3">
+    <h3><span class="no">考点 12-3</span> 平面简谐波的波动方程（本章第一大题）</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>已知原点那个质点怎么振（$y_0=A\cos(\omega t+\varphi)$），那离原点 $x$ 远的质点只是<b>晚</b>了波传过去的时间 $x/u$ 才做同样的动作。把振动方程里的 $t$ 换成 $(t-x/u)$，就得到描述整条波上所有点、所有时刻的方程。</div>
+
+    <div class="deep"><span class="dt">为什么是 $t - x/u$？——三种等价理解</span>
+      ① <b>延迟说</b>：$x$ 点在 $t$ 时刻的状态 = 原点在更早时刻 $t-x/u$ 的状态，故 $y(x,t)=y_0(t-x/u)$。<br>
+      ② <b>平移说</b>：波形整体以速度 $u$ 向右搬，$y(x,t)=f(x-ut)$；对余弦波 $f(\xi)=A\cos(k\xi+\dots)$ 展开即得上式。<br>
+      ③ <b>相位说</b>：相距 $x$ 的两点相位差 $\Delta\phi=kx=\dfrac{2\pi x}{\lambda}$，沿传播方向相位<b>落后</b>，故减号。<br>
+      把 $y(x,t)=A\cos(\omega t-kx+\varphi)$ 代入 $\dfrac{\partial^2y}{\partial x^2}=\dfrac{1}{u^2}\dfrac{\partial^2y}{\partial t^2}$ 可验证它满足<b>波动微分方程</b>（因为 $\omega/k=u$）。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式（务必会三种写法互化）</span>
+      <b>沿 $+x$ 传播</b>：$y=A\cos\left[\omega\left(t-\dfrac{x}{u}\right)+\varphi\right]=A\cos(\omega t-kx+\varphi)=A\cos\left[2\pi\left(\dfrac{t}{T}-\dfrac{x}{\lambda}\right)+\varphi\right]$<br>
+      <b>沿 $-x$ 传播</b>：把上面所有式中的 $kx$ 改成 $+kx$（即 $t+x/u$）<br>
+      其中 $k=2\pi/\lambda=\omega/u$。已知某点 $x_0$ 的振动方程 $y_{x_0}=A\cos(\omega t+\varphi_{x_0})$ 时：
+      $$y(x,t)=A\cos\left[\omega t+\varphi_{x_0}-\frac{2\pi(x-x_0)}{\lambda}\right]\quad(+x\ \text{传播})$$
+    </div>
+
+    <div class="deep"><span class="dt">三大题型与固定套路</span>
+      <b>题型 A｜由振动方程写波动方程：</b>先由 $T$ 与 $u$ 求 $\lambda=uT$（或 $k=\omega/u$），再套延迟公式。<br>
+      <b>题型 B｜由波形图写波动方程：</b>① 读 $A,\lambda$；② 由传播方向和某点（通常取 $x=0$）此刻的位移 + 速度方向，用旋转矢量定该点初相 $\varphi_0$；③ 写出 $y=A\cos(\omega t\mp kx+\varphi_0)$。<br>
+      <b>题型 C｜由波动方程求其它：</b>代入某个 $x$ ⇒ 该点<b>振动方程</b>；代入某个 $t$ ⇒ 该时刻<b>波形方程</b>；求两点相位差 $\Delta\phi=2\pi\Delta x/\lambda$。
+    </div>
+
+    <div class="exam">几乎年年考。常见包装：给 $t=0$ 波形图 + 传播方向 + 某点振动图；给两点振动方程反求波长与波速；问"两点相位差多少""同时到达波峰吗"。</div>
+    <div class="method">看到"沿 $+x$ 传播"就在相位里写 $-kx$，看到 $-x$ 写 $+kx$。记不住就记物理：波往右跑，右边的点<b>落后</b>，相位要减。</div>
+    <div class="tip">$\varphi$ 是<b>原点（或参考点）的初相</b>，不是波的"初相"；换参考点 $x_0$ 时初相要变成 $\varphi_{x_0}=\varphi_0-kx_0$。另一个高频错误：把 $x/u$ 与 $x/\lambda$ 混淆——$t-x/u$ 里是波速，$2\pi x/\lambda$ 里是波长。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-3（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>平面简谐波沿 $+x$ 传播，$u=20\ \mathrm{m/s}$，原点振动方程 $y_0=0.05\cos(100\pi t)\ \mathrm{m}$。求：(1) 波动方程；(2) $x=5\ \mathrm{m}$ 处质点的振动方程；(3) 该点相对原点的相位差。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\omega=100\pi$，$T=2\pi/\omega=0.020$ s，$\lambda=uT=0.40$ m，$k=2\pi/\lambda=5\pi$ rad/m。</p>
+          <p>(1) $y=0.05\cos(100\pi t-5\pi x)\ \mathrm{m}$（等价 $0.05\cos[100\pi(t-x/20)]$）。</p>
+          <p>(2) 代 $x=5$：$y_5=0.05\cos(100\pi t-25\pi)=0.05\cos(100\pi t-\pi)\ \mathrm{m}$（因 $25\pi\equiv\pi$）。</p>
+          <p>(3) $\Delta\phi=-k\Delta x=-5\pi\times5=-25\pi$，即落后 $25\pi$（等效落后 $\pi$，与原点的振动<b>反相</b>）。</p>
+          <p class="final">答案：$y=0.05\cos(100\pi t-5\pi x)$ m；$y_5=0.05\cos(100\pi t-\pi)$ m；落后 $25\pi$（等效 $\pi$）。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一列简谐波沿 $-x$ 方向传播，$t=0$ 时波形恰为 $y=A\cos(kx)$（$x=0$ 处为波峰），周期 $T$、波长 $\lambda$ 已知。写出波动方程，并说明 $x=0$ 处质点在 $t=0$ 后的运动方向。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>沿 $-x$ 传播 ⇒ 相位里 $+kx$：$y=A\cos(\omega t+kx+\varphi_0)$。由 $t=0$ 时 $y=A\cos(kx)$ 得 $\varphi_0=0$，故
+          $$y=A\cos(\omega t+kx),\quad \omega=2\pi/T,\ k=2\pi/\lambda.$$</p>
+          <p>$x=0$ 处：$y_0=A\cos\omega t$，$t=0$ 后 $y$ 从 $A$ 减小 ⇒ 质点向下运动。（也可用"波形整体左移"验证。）</p>
+          <p class="final">答案：$y=A\cos(\omega t+kx)$；$x=0$ 处质点向下运动。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>沿 $+x$ 传播的平面简谐波，波长 $\lambda=0.60\ \mathrm{m}$，周期 $T=0.010\ \mathrm{s}$。已知 $x=0$ 处的振动方程为 $y_0=0.02\cos(200\pi t+\pi/3)\ \mathrm{m}$。求：(1) 波动方程；(2) $x=0.30\ \mathrm{m}$ 与 $x=0$ 两点的相位差，并判断它们是否同时达到波峰；(3) $t=0.005\ \mathrm{s}$ 时的波形方程。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\omega=2\pi/T=200\pi$（与给定一致），$k=2\pi/0.60=10\pi/3$ rad/m，$u=\lambda/T=60\ \mathrm{m/s}$。</p>
+          <p>(1) $y=0.02\cos(200\pi t-\frac{10\pi}{3}x+\frac{\pi}{3})\ \mathrm{m}$。</p>
+          <p>(2) $\Delta\phi=-k\times0.30=-\frac{10\pi}{3}\times0.30=-\pi$，两点<b>反相</b>：任意时刻位移、速度都相反，因此<b>不会同时达到波峰</b>（一个在波峰时另一个恰在波谷）。相距 $\lambda/2$ 的两点恒反相，这是常用结论。</p>
+          <p>(3) 代 $t=0.005$：$200\pi\times0.005=\pi$，故 $y=0.02\cos(\pi-\frac{10\pi}{3}x+\frac{\pi}{3})=0.02\cos(\frac{4\pi}{3}-\frac{10\pi}{3}x)\ \mathrm{m}$。</p>
+          <p class="final">答案：见上；(2) 反相，不同时到波峰。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-4 -->
+  <div class="kp" id="kp12-4">
+    <h3><span class="no">考点 12-4</span> 波的能量、能流与波的强度</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>波在走，能量也跟着走。介质里每个小质元同时具有动能和势能，而且两者<b>同时变大、同时变小</b>（这跟单个振子的此消彼长完全相反！）。"每秒穿过单位面积的能量"叫波的强度，正比于振幅平方、频率平方。</div>
+
+    <div class="deep"><span class="dt">为什么波动中动能与势能同步？</span>
+      单个弹簧振子的势能属于"系统储存"，与位移平方成正比，速度大时位移小，所以 $E_k$ 与 $E_p$ 反相。<br>
+      但波动中质元的"势能"来自<b>介质的弹性形变</b>（应变 $\partial y/\partial x$），而 $\partial y/\partial x\propto-\frac{1}{u}\partial y/\partial t$，即形变正比于质元速度！所以形变最大处速度也最大，$E_k$ 与 $E_p$ 同相、同大小：
+      $$w=\rho A^2\omega^2\sin^2(\omega t-kx+\varphi),\quad \overline w=\tfrac12\rho A^2\omega^2.$$
+      物理图像：波峰/波谷处位移最大但形变为零、速度为零 ⇒ 能量为零；<b>平衡位置处形变最大、速度最大 ⇒ 能量最大</b>。能量就这样"一团一团"地随波向前搬运，这正是波传递能量的机制。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      能量密度 $w=\rho A^2\omega^2\sin^2(\omega t-kx+\varphi)$，平均能量密度 $\overline w=\dfrac12\rho A^2\omega^2$<br>
+      <b>平均能流密度（波的强度）</b> $I=\overline w\,u=\dfrac12\rho u\omega^2A^2$　单位 $\mathrm{W/m^2}$<br>
+      平均能流 $\overline P=IS$（$S$ 为垂直于传播方向的面积）；球面波 $I\propto1/r^2$，$A\propto1/r$<br>
+      声强级 $L=10\lg\dfrac{I}{I_0}\ \mathrm{dB}$，$I_0=10^{-12}\ \mathrm{W/m^2}$
+    </div>
+
+    <div class="exam">① 判断波中质元动能与势能关系（同步、相等）；② $I\propto A^2\omega^2$ 的比例计算；③ 球面波距离加倍时 $I$、$A$ 如何变；④ 声强级的分贝换算（每 10 倍 = +10 dB，每 2 倍 ≈ +3 dB）。</div>
+    <div class="tip">与第 11 章对照记：<b>振动系统</b>（孤立振子）$E_k+E_p=$ 常量，二者反相；<b>波动质元</b>（开放系统，能量不断流进流出）总机械能不守恒，$E_k=E_p$ 且同步变化。这是选择题最爱考的对比。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-4（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>简谐波中某质元此时恰通过平衡位置。其动能、势能各处于什么状态？若振幅加倍而频率、介质不变，波的强度变为几倍？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>过平衡位置时速度最大、形变最大 ⇒ 动能与势能<b>同时达到最大且相等</b>。</p>
+          <p>$I\propto A^2$，$A$ 加倍 ⇒ $I$ 变 $4$ 倍。</p>
+          <p class="final">答案：动能、势能同时最大（相等）；强度变 $4$ 倍。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一点波源在各向同性均匀介质中发射球面简谐波，距源 $r_1=2.0\ \mathrm{m}$ 处强度 $I_1=8.0\ \mathrm{W/m^2}$。不计吸收，求 $r_2=8.0\ \mathrm{m}$ 处的强度与振幅比 $A_2/A_1$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>球面波功率守恒 $P=4\pi r^2 I=$ 常量 ⇒ $I\propto1/r^2$。$I_2=I_1(r_1/r_2)^2=8.0\times(2/8)^2=0.50\ \mathrm{W/m^2}$。</p>
+          <p>又 $I\propto A^2$ ⇒ $A\propto\sqrt I\propto1/r$，$A_2/A_1=r_1/r_2=0.25$。</p>
+          <p class="final">答案：$I_2=0.50\ \mathrm{W/m^2}$；$A_2/A_1=1/4$。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 3</span></div>
+        <p>某声源声强级为 $60\ \mathrm{dB}$。若同样的 10 个声源在同一处同时发声（不相干，强度直接相加），总声强级是多少 dB？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>60 dB 对应 $I/I_0=10^{6}$。10 个声源 ⇒ $I$ 变 10 倍 ⇒ $I/I_0=10^{7}$ ⇒ $L=10\lg10^7=70\ \mathrm{dB}$。</p>
+          <p class="why">记住：强度 ×10 ⇒ +10 dB；×2 ⇒ +3 dB；×100 ⇒ +20 dB。分贝是对数标度，不能直接把声强级相加。</p>
+          <p class="final">答案：$70$ dB。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-5 -->
+  <div class="kp" id="kp12-5">
+    <h3><span class="no">考点 12-5</span> 惠更斯原理与波的衍射、反射、折射</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>惠更斯说：波前上的每一点都可以当成一个新的小波源，向外发子波；下一时刻的波前，就是这些子波包络面。用这一句话，波的直线传播、反射、折射、还有"绕到障碍物后面"的衍射，全都能画出来解释。</div>
+
+    <div class="deep"><span class="dt">衍射为什么"尺寸"是关键</span>
+      波遇到障碍物或狭缝时会偏离直线传播，绕进几何阴影区，这叫衍射。<b>是否明显取决于障碍物尺寸 $d$ 与波长 $\lambda$ 的比较</b>：$d\lesssim\lambda$ 时衍射显著（子波能大幅度散开）；$d\gg\lambda$ 时衍射很弱，看起来像直线传播。<br>
+      这就解释了生活现象：声波波长约几厘米到几米，与门窗尺寸相当，所以"隔墙能听见"（声波衍射强）；可见光波长约 $0.5\ \mu\mathrm m$，远小于日常物体，所以光看起来沿直线走、影子清晰——直到第 14 章我们用很窄的单缝才把光的衍射"逼"出来。
+    </div>
+
+    <div class="formula"><span class="ft">由惠更斯原理推出折射定律</span>
+      波从介质 1 进介质 2，在同一时间内子波在两介质中传播距离分别为 $u_1t$、$u_2t$，几何上给出
+      $$\frac{\sin i}{\sin r}=\frac{u_1}{u_2}=\frac{n_1}{n_2}\quad(\text{对光：}n=c/u)$$
+      注意：机械波波速在密介质中通常更大，而光在光密介质中更慢，因此"折射向法线偏折"的方向对两者要分别判断。
+    </div>
+
+    <div class="exam">概念题为主：惠更斯原理的内容；衍射明显条件；用子波作图解释反射/折射；声波与光波衍射难易的对比。第 14 章的惠更斯–菲涅耳原理是它的升级版（加了"子波相干叠加"）。</div>
+    <div class="tip">惠更斯原理只能给出波前的<b>位置</b>，不能给出各方向强度分布；要定量算衍射光强必须靠第 14 章的惠更斯–菲涅耳原理（引入倾斜因子 + 相位相干叠加）。别把两者的能力混了。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-5（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>为什么"只闻其声、不见其人"？分别从声波与可见光波长、障碍物尺寸的角度解释。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>可闻声波波长约 $1.7\ \mathrm{cm}\sim17\ \mathrm m$（$\nu=20$–$20000$ Hz、$u=340$ m/s），与门、墙角、人体等日常障碍物尺寸同量级，衍射显著，能绕到障碍后方。<br>
+          可见光波长约 $0.4$–$0.76\ \mu\mathrm m$，比障碍物小 5–6 个数量级，衍射极弱，几乎直线传播，所以被挡住就看不见。</p>
+          <p class="final">答案：声波波长与障碍物尺寸相当 ⇒ 明显衍射；光波波长远小于障碍物 ⇒ 衍射可忽略。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一列平面波以入射角 $i=30^\circ$ 从介质 1（波速 $u_1=340\ \mathrm{m/s}$）进入介质 2（$u_2=1450\ \mathrm{m/s}$），求折射角 $r$，并说明波线向哪侧偏折。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\dfrac{\sin i}{\sin r}=\dfrac{u_1}{u_2}\Rightarrow\sin r=\dfrac{u_2}{u_1}\sin i=\dfrac{1450}{340}\times0.5=2.13&gt;1$。</p>
+          <p>$\sin r&gt;1$ 说明<b>不存在折射波</b>——发生了<b>全反射</b>（波从慢介质进快介质、入射角超过临界角时）。临界角 $i_c=\arcsin(u_1/u_2)=\arcsin(0.2345)\approx13.6^\circ$，而 $30^\circ&gt;13.6^\circ$，确实全反射。</p>
+          <p class="why">这是很容易被忽略的一问：套公式算出 $\sin r&gt;1$ 时不要硬求反三角函数，要立刻意识到发生了全反射。</p>
+          <p class="final">答案：$\sin r=2.13&gt;1$，发生全反射（临界角约 $13.6^\circ$）。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-6 -->
+  <div class="kp" id="kp12-6">
+    <h3><span class="no">考点 12-6</span> 波的叠加原理与波的干涉</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>几列波在同一介质相遇时各走各的、互不干扰（叠加原理），重叠处的位移只是简单相加。若两列波"步调关系稳定"，某些点会永远加强、某些点永远减弱，形成一幅不随时间变的强弱分布——这就是干涉，是波动区别于粒子流的最硬证据。</div>
+
+    <div class="deep"><span class="dt">相干条件为什么是这三条？</span>
+      ① <b>频率相同</b>：频率不同 ⇒ 相位差随时间变，加强/减弱位置不断移动，无法形成稳定图样（会出现"拍"）。<br>
+      ② <b>振动方向相同</b>：垂直的振动不能互相加强抵消，只能合成椭圆运动。<br>
+      ③ <b>相位差恒定</b>：两波源初相必须锁定，否则图样随机漂移。<br>
+      设两波源初相相同，点 $P$ 到两源距离为 $r_1,r_2$，则 $P$ 处两振动的相位差
+      $$\Delta\phi=\frac{2\pi}{\lambda}(r_2-r_1)=\frac{2\pi}{\lambda}\delta,$$
+      其中 $\delta=r_2-r_1$ 叫<b>波程差</b>。把 $\Delta\phi$ 代入第 11 章的合振幅公式即得干涉条件。所以<b>波的干涉就是振动合成在空间上的展开</b>——两章在这里合流了。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式（两源同相时）</span>
+      $\delta=r_2-r_1$，合振幅 $A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\left(\dfrac{2\pi\delta}{\lambda}\right)}$<br>
+      <b>加强</b>：$\delta=\pm k\lambda\ (\Delta\phi=\pm2k\pi)\Rightarrow A=A_1+A_2$<br>
+      <b>减弱</b>：$\delta=\pm(2k+1)\dfrac{\lambda}{2}\ (\Delta\phi=\pm(2k+1)\pi)\Rightarrow A=|A_1-A_2|$<br>
+      一般（两源初相差 $\Delta\varphi_0\ne0$）：$\Delta\phi=\Delta\varphi_0-\dfrac{2\pi\delta}{\lambda}$，加强改为 $\Delta\phi=\pm2k\pi$
+    </div>
+
+    <div class="deep"><span class="dt">干涉的实质：能量重新分配</span>
+      加强处振幅 $A_1+A_2$，强度 $\propto(A_1+A_2)^2$；减弱处 $\propto(A_1-A_2)^2$。两者平均 $\propto A_1^2+A_2^2$，正好等于两波单独强度之和。<b>干涉不产生也不消灭能量，只是把能量从减弱区"搬"到加强区</b>。若 $A_1=A_2$，减弱点振幅严格为零，这些点永远静止。</div>
+
+    <div class="exam">① 求连线上/空间中加强点、减弱点的位置与个数（先写 $\delta$ 的表达式再令其等于 $k\lambda$ 或 $(2k+1)\lambda/2$，注意取值范围）；② 两源反相时条件互换；③ 给两波源振动方程求某点合振幅；④ 判断"是否是相干波"。</div>
+    <div class="method">四步：① 由 $\lambda=u/\nu$ 求波长；② 用坐标写出 $\delta=r_2-r_1$ 关于位置的表达式；③ 按加强/减弱条件解出位置；④ 结合题目给定的空间范围（如 $0&lt;x&lt;d$）数出个数，别漏掉端点。</div>
+    <div class="tip">两波源<b>反相</b>（初相差 $\pi$）时，加强与减弱条件<b>整体对调</b>：$\delta=k\lambda$ 变减弱、$\delta=(2k+1)\lambda/2$ 变加强。题目若没明说"同相"，务必先看振动方程的初相。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-6（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>两相干波源 $S_1,S_2$ 同相，相距 $10\ \mathrm m$，发出的波波长 $\lambda=4\ \mathrm m$，振幅相同。求连线上 $S_1$ 与 $S_2$ 之间因干涉而静止的点的位置与个数。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>设 $P$ 距 $S_1$ 为 $x$（$0&lt;x&lt;10$），$\delta=r_1-r_2=x-(10-x)=2x-10$。</p>
+          <p>静止（$A_1=A_2$ 时完全相消）条件 $\delta=\pm(2k+1)\lambda/2=\pm2(2k+1)\ \mathrm m$，即 $2x-10=\pm(4k+2)\Rightarrow x=5\pm(2k+1)$。</p>
+          <p>在 $(0,10)$ 内：$x=2,4,6,8\ \mathrm m$，共 <b>4 个</b>。</p>
+          <p class="final">答案：4 个静止点，距 $S_1$ 为 2、4、6、8 m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>条件同题 1，但两波源改为<b>反相</b>（初相差 $\pi$）。求连线上静止点的位置与个数。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>反相时条件对调：静止（减弱）对应 $\delta=\pm k\lambda=\pm4k\ \mathrm m$。</p>
+          <p>$2x-10=\pm4k\Rightarrow x=5\pm2k$。在 $0&lt;x&lt;10$ 内：$k=0$ 给 $x=5$；$k=1$ 给 $x=3,7$；$k=2$ 给 $x=1,9$；$k=3$ 给 $x=-1,11$（超范围）。共 $x=1,3,5,7,9$，<b>5 个</b>。</p>
+          <p class="why">注意中点 $x=5$（$\delta=0$）现在也成了静止点——因为两源反相，等距处两振动反相相消。这是"反相"最典型的标志。</p>
+          <p class="final">答案：5 个静止点，距 $S_1$ 为 1、3、5、7、9 m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>两相干波源同相，$\lambda=2\ \mathrm m$，振幅分别 $A_1=0.03\ \mathrm m$、$A_2=0.02\ \mathrm m$。某点 $P$ 到两源的波程差 $\delta=3\ \mathrm m$。判断该点是加强还是减弱，并求 $P$ 处合振幅与强度相对于"两波强度之和"的倍数关系。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\delta/\lambda=3/2=1.5$ ⇒ $\delta=3\times\dfrac{\lambda}{2}$ 是半波长的奇数倍 ⇒ <b>减弱</b>，$A=|A_1-A_2|=0.01\ \mathrm m$。</p>
+          <p>取强度 $\propto A^2$（同一介质）：$I_P\propto0.01^2=1\times10^{-4}$；两波单独强度之和 $\propto0.03^2+0.02^2=1.3\times10^{-3}$。</p>
+          <p>故 $I_P/(I_1+I_2)=1/13\approx0.077$，即只有非干涉时的约 7.7%。"搬走"的能量去了相邻加强点，那里 $A=0.05$，$I\propto2.5\times10^{-3}$，恰为 $1.3\times10^{-3}$ 的约 1.92 倍——全空间平均仍守恒。</p>
+          <p class="final">答案：减弱点，$A=0.01$ m；该点强度约为两波强度和的 $1/13$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-7 -->
+  <div class="kp" id="kp12-7">
+    <h3><span class="no">考点 12-7</span> 驻波、波腹波节与半波损失</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>两列完全一样、但<b>迎面对开</b>的波叠加后，波形不再往前跑，只是原地"鼓动"——这就是驻波。有些点永远不动（波节），有些点抖得最凶（波腹），相邻波节相距半个波长。吉他弦、管风琴的空气柱都是驻波。</div>
+
+    <div class="deep"><span class="dt">驻波方程怎么来</span>
+      入射 $y_1=A\cos(\omega t-kx)$，反射 $y_2=A\cos(\omega t+kx)$，叠加用和差化积：
+      $$y=y_1+y_2=2A\cos(kx)\cos(\omega t).$$
+      关键：位置因子 $2A\cos kx$ 与时间因子 $\cos\omega t$ <b>分离</b>了。每个 $x$ 都在做同频率简谐振动，但振幅随位置按 $|\cos kx|$ 变化——这正是"驻"字的含义（波形不传播）。<br>
+      与行波对比：行波 $A\cos(\omega t-kx)$ 中 $x$ 与 $t$ 耦合在一起，相位沿 $x$ 逐点落后；驻波中相邻两波节之间所有点<b>同相</b>（同时上、同时下），跨过一个波节则<b>反相</b>。这也是"驻波不传播能量"的原因：能量只在波腹与波节之间来回吞吐，平均能流为零。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      驻波 $y=2A\cos\left(\dfrac{2\pi x}{\lambda}\right)\cos\omega t$；振幅包络 $A(x)=2A\left|\cos\dfrac{2\pi x}{\lambda}\right|$<br>
+      <b>波腹</b>（振幅 $2A$）：$\dfrac{2\pi x}{\lambda}=k\pi\Rightarrow x=k\dfrac{\lambda}{2}$；<b>波节</b>（振幅 0）：$x=(2k+1)\dfrac{\lambda}{4}$<br>
+      相邻波节间距 = 相邻波腹间距 = $\dfrac{\lambda}{2}$；波节与相邻波腹间距 = $\dfrac{\lambda}{4}$<br>
+      <b>两端固定弦</b>的驻波条件：$L=n\dfrac{\lambda}{2}\Rightarrow\nu_n=n\dfrac{u}{2L}\ (n=1,2,3,\dots)$，$\nu_1$ 为基频，其余为泛音
+    </div>
+
+    <div class="deep"><span class="dt">半波损失：判断界面是波节还是波腹</span>
+      波从<b>波疏介质</b>（$u$ 大 / 波阻抗小）射向<b>波密介质</b>（$u$ 小 / 波阻抗大），在界面反射时反射波相位突变 $\pi$，等效于多（少）走了半个波长 —— 叫<b>半波损失</b>。此时入射波与反射波在界面处反相相消 ⇒ 界面是<b>波节</b>（固定端）。<br>
+      反之从密→疏（自由端）反射无相位突变 ⇒ 界面是<b>波腹</b>。弦的固定端对应波节，自由端对应波腹；一端固定一端自由的管（闭管）只允奇数倍谐波 $\nu_n=(2n-1)\dfrac{u}{4L}$。<br>
+      这个概念在第 13 章<b>薄膜干涉</b>里会以"光疏→光密反射附加 $\lambda/2$ 光程差"原封不动地再用一次，务必在这里就弄懂。
+    </div>
+
+    <div class="exam">① 由驻波方程求波腹/波节位置、相邻间距、某段上的个数；② 弦长 $L$ 与波长关系求基频/第 n 泛音；③ 判断半波损失与固定端/自由端；④ 给两列行波方程判断能否形成驻波（须振幅、频率相同，传播方向相反）。</div>
+    <div class="tip">驻波不是"两列波停住了"，而是两列行波的叠加结果；它<b>不传播能量</b>，但各质元仍有能量（只是在波腹与波节间周期性交换）。另外"波节两侧反相、两波节之间同相"是判断题常客。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-7（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>两端固定的弦长 $L=1.20\ \mathrm m$，其上形成驻波，波长 $\lambda=0.80\ \mathrm m$。求：(1) 波腹数；(2) 相邻波节间距；(3) 若波速 $u=240\ \mathrm{m/s}$，这是第几谐波、频率多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $L=n\lambda/2\Rightarrow n=2L/\lambda=2\times1.20/0.80=3$ ⇒ 3 个波腹（4 个波节，含两端）。</p>
+          <p>(2) $\lambda/2=0.40\ \mathrm m$。</p>
+          <p>(3) $n=3$ 即第三谐波，$\nu_3=u/\lambda=240/0.80=300\ \mathrm{Hz}$（基频 $\nu_1=u/2L=100\ \mathrm{Hz}$，$\nu_3=3\nu_1=300\ \mathrm{Hz}$，一致）。</p>
+          <p class="final">答案：3 个波腹；0.40 m；第三谐波，300 Hz。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>驻波方程 $y=0.04\cos(5\pi x)\cos(100\pi t)\ \mathrm m$。求：(1) 两列行波的振幅、波长、频率、波速；(2) 波节与波腹的位置（$x\ge0$）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) 与 $2A\cos kx\cos\omega t$ 比对：$2A=0.04\Rightarrow A=0.02\ \mathrm m$；$k=5\pi\Rightarrow\lambda=2\pi/k=0.40\ \mathrm m$；$\omega=100\pi\Rightarrow\nu=50\ \mathrm{Hz}$；$u=\omega/k=100\pi/5\pi=20\ \mathrm{m/s}$。</p>
+          <p>(2) 波腹：$5\pi x=k\pi\Rightarrow x=k/5=0.2k\ \mathrm m$（$0,0.2,0.4,\dots$）；波节：$\cos5\pi x=0\Rightarrow5\pi x=(2k+1)\pi/2\Rightarrow x=(2k+1)/10=0.1,0.3,0.5,\dots\ \mathrm m$。</p>
+          <p class="final">答案：行波 $A=0.02$ m、$\lambda=0.40$ m、$\nu=50$ Hz、$u=20$ m/s；波腹 $x=0.2k$ m，波节 $x=0.1(2k+1)$ m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>一端封闭、一端开口的空气柱长 $L=0.85\ \mathrm m$，声速 $340\ \mathrm{m/s}$。求基频与前三 possible 共振频率，并说明闭端、开端分别是波节还是波腹。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>闭端空气不能纵向振动 ⇒ <b>位移波节</b>；开端空气自由振动 ⇒ <b>位移波腹</b>。故 $L=(2n-1)\dfrac{\lambda}{4}$，只含奇数倍谐波。</p>
+          <p>$\lambda_n=\dfrac{4L}{2n-1}$，$\nu_n=(2n-1)\dfrac{u}{4L}=(2n-1)\dfrac{340}{3.40}=(2n-1)\times100\ \mathrm{Hz}$。</p>
+          <p>$\nu_1=100\ \mathrm{Hz}$，$\nu_2=300\ \mathrm{Hz}$，$\nu_3=500\ \mathrm{Hz}$。</p>
+          <p class="final">答案：基频 100 Hz；共振频率 100、300、500 Hz（只出现奇次谐波）。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-8 -->
+  <div class="kp" id="kp12-8">
+    <h3><span class="no">考点 12-8</span> 多普勒效应</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>救护车开过来时警笛变尖（频率升高）、开走时变闷（频率降低）——不是声源变了，而是波源与观察者相对运动时，单位时间内"撞进耳朵"的波峰个数变了。<b>相互靠近 ⇒ 频率升高；相互远离 ⇒ 频率降低。</b></div>
+
+    <div class="deep"><span class="dt">公式为什么长这样</span>
+      设波源频率 $\nu$、介质中波速 $u$。波源静止时波长 $\lambda_0=u/\nu$。<br>
+      <b>观察者动</b>（速度 $v_O$）：波峰相对观察者的速度变成 $u\pm v_O$，波长没变，故 $\nu'=\dfrac{u\pm v_O}{\lambda_0}=\dfrac{u\pm v_O}{u}\nu$。<br>
+      <b>波源动</b>（速度 $v_S$）：波源在相邻两个波峰之间前进了 $v_ST$，把波长"压扁"成 $\lambda'=uT\mp v_ST=(u\mp v_S)/\nu$，故 $\nu'=\dfrac{u}{\lambda'}=\dfrac{u}{u\mp v_S}\nu$。<br>
+      合起来就是通用式。注意两者机制不同（一个改相对波速、一个改波长），所以公式里分子分母不对称，不能简单写成"相对速度除以 $u$"。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      $$\nu'=\frac{u\pm v_O}{u\mp v_S}\,\nu$$
+      分子：观察者<b>朝向</b>波源运动取 $+$（远离取 $-$）；分母：波源<b>朝向</b>观察者运动取 $-$（远离取 $+$）。<br>
+      特例 1（源静止、观察者接近）：$\nu'=\dfrac{u+v_O}{u}\nu$　特例 2（观察者静止、源接近）：$\nu'=\dfrac{u}{u-v_S}\nu$<br>
+      若 $v_S&gt;u$（超声速），公式失效，出现<b>冲击波 / 马赫锥</b>，$\sin\theta=u/v_S$。
+    </div>
+
+    <div class="exam">纯套公式的计算题：火车鸣笛、蝙蝠/声呐测速、雷达与天体红移（电磁波形式略有不同但定性一致）、"反射式多普勒"（先当观察者接收、再当波源发射，两次应用公式，频移约 $2v/u$）。</div>
+    <div class="method">先画图判断"谁在动、朝谁动"，再定分子符号与分母符号，最后代数值。最容易错的是把 $v_S$ 放进分子或把两个符号同时弄反；记一句口诀：<b>靠近 = 分子变大或分母变小，总之 $\nu'$ 变大</b>。</div>
+    <div class="tip">公式中的 $u$ 是<b>波在介质中的速度</b>，$v_O,v_S$ 都是相对<b>介质</b>的速度，不是两者之间的相对速度。有风时要先做速度变换。另外光的多普勒效应需用相对论公式，不能套此式（定性结论仍成立）。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 12-8（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>火车以 $30\ \mathrm{m/s}$ 驶近静止观察者，汽笛 $\nu=500\ \mathrm{Hz}$，$u=340\ \mathrm{m/s}$。求驶近与驶离时听到的频率。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>驶近（源接近）：$\nu'=\dfrac{u}{u-v_S}\nu=\dfrac{340}{310}\times500=548.4\ \mathrm{Hz}$。</p>
+          <p>驶离（源远离）：$\nu''=\dfrac{u}{u+v_S}\nu=\dfrac{340}{370}\times500=459.5\ \mathrm{Hz}$。</p>
+          <p class="final">答案：约 $548$ Hz（变尖）与 $459$ Hz（变闷）。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>静止汽笛 $\nu=1000\ \mathrm{Hz}$，观察者分别以 $20\ \mathrm{m/s}$ <b>接近</b>和<b>远离</b>。求两种情况下听到的频率，并与"源运动、观察者静止"（$v_S=20$ m/s）的结果比较。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>观察者接近：$\nu'=\dfrac{340+20}{340}\times1000=1058.8\ \mathrm{Hz}$；远离：$\dfrac{340-20}{340}\times1000=941.2\ \mathrm{Hz}$。</p>
+          <p>源接近（观察者静止）：$\nu'=\dfrac{340}{320}\times1000=1062.5\ \mathrm{Hz}$；远离：$\dfrac{340}{360}\times1000=944.4\ \mathrm{Hz}$。</p>
+          <p class="why">同为 20 m/s，源运动造成的频移<b>略大</b>（1062.5 vs 1058.8）。低速时二者几乎相同，都近似 $\Delta\nu/\nu\approx v/u$；差别在高速时才明显。这正说明两种机制不同。</p>
+          <p class="final">答案：观察者动 1058.8 / 941.2 Hz；源动 1062.5 / 944.4 Hz。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>一声呐向以速度 $v$ 迎面驶来的目标发射频率 $\nu$ 的超声波（声速 $u$），求接收到的反射波频率 $\nu_r$，并给出 $v\ll u$ 时的近似频移。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>第一步：目标作为<b>运动的观察者</b>接收，$\nu_1=\dfrac{u+v}{u}\nu$。</p>
+          <p>第二步：目标把收到的频率作为<b>运动的波源</b>反射回来，声呐静止接收：$\nu_r=\dfrac{u}{u-v}\nu_1=\dfrac{u+v}{u-v}\nu$。</p>
+          <p>$v\ll u$ 时 $\dfrac{1+v/u}{1-v/u}\approx1+\dfrac{2v}{u}$，故 $\Delta\nu=\nu_r-\nu\approx\dfrac{2v}{u}\nu$。</p>
+          <p class="why">"两次多普勒"是测速（超声多普勒血流仪、雷达测速）的标准模型，因一去一回频移加倍，测量灵敏度提高一倍。</p>
+          <p class="final">答案：$\nu_r=\dfrac{u+v}{u-v}\nu\approx\nu\left(1+\dfrac{2v}{u}\right)$，$\Delta\nu\approx2v\nu/u$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章末自测 12 -->
+  <div class="selftest">
+    <h3>✅ 第 12 章 章末自测（4 题）</h3>
+    <p class="st-note">重点检验波动方程、干涉与驻波。</p>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 1</span></div>
+      <p>一平面简谐波沿 $+x$ 传播，$t=0$ 时波形如图描述：$x=0$ 处 $y=+A/\sqrt2$ 且该处质点向 $+y$ 运动，$x=1.0\ \mathrm m$ 处是相邻波峰，波速 $u=20\ \mathrm{m/s}$。求波动方程。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>设 $y=A\cos(\omega t-kx+\varphi_0)$。</p>
+        <p><b>① 定 $\varphi_0$：</b>$t=0,x=0$ 时 $y=A\cos\varphi_0=A/\sqrt2\Rightarrow\varphi_0=\pm\pi/4$。又质点速度 $v=\dfrac{\partial y}{\partial t}=-A\omega\sin\varphi_0&gt;0\Rightarrow\sin\varphi_0&lt;0$，故 $\varphi_0=-\pi/4$。</p>
+        <p><b>② 定 $k$：</b>$t=0$ 的波形为 $y=A\cos(\varphi_0-kx)$，波峰满足 $\varphi_0-kx=2\pi m$。$x=1.0\ \mathrm m$ 是原点右侧最近的波峰，取 $m=-1$：$-\pi/4-k=-2\pi\Rightarrow k=\dfrac{7\pi}{4}\ \mathrm{rad/m}$，$\lambda=\dfrac{2\pi}{k}=\dfrac{8}{7}\ \mathrm m$。（取 $m=0$ 会解出负 $k$，不符合沿 $+x$ 传播，故舍去。）</p>
+        <p><b>③ 定 $\omega$：</b>$\omega=uk=20\times\dfrac{7\pi}{4}=35\pi\ \mathrm{rad/s}$，$T=2\pi/\omega=2/35\ \mathrm s$。</p>
+        <p class="final">答案：$y=A\cos\left(35\pi t-\dfrac{7\pi}{4}x-\dfrac{\pi}{4}\right)$，其中 $\lambda=8/7$ m、$T=2/35$ s。</p>
+        <p class="why">验算：$t=0,x=0$ 给 $A\cos(-\pi/4)=A/\sqrt2$ ✓；$v=-35\pi A\sin(-\pi/4)&gt;0$ ✓；$t=0,x=1$ 给 $\cos(-7\pi/4-\pi/4)=\cos(-2\pi)=1$，确为波峰 ✓。这类题最稳妥是"旋转矢量定初相 + 波峰条件定 $k$"两步走。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 2</span></div>
+      <p>两相干波源同相、相距 $d=6\ \mathrm m$，$\lambda=2\ \mathrm m$。在两源连线的<b>延长线</b>上（$S_2$ 外侧，$x&gt;d$），哪些位置是加强点？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>在延长线上，任一点到两源的波程差恒为 $\delta=d=6\ \mathrm m=3\lambda$（固定！）。</p>
+        <p>$\delta=k\lambda$（$k=3$）⇒ 恒为<b>加强</b>。所以延长线上<b>所有点都是加强点</b>（合振幅处处为 $A_1+A_2$）。</p>
+        <p class="why">这是常考的"区域判断"：连线上 $\delta$ 随位置变，延长线上 $\delta$ 恒等于 $d$。若 $d$ 恰为半波长奇数倍，则延长线上处处静止。</p>
+        <p class="final">答案：延长线上全部为加强点（$\delta=3\lambda$）。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 3</span></div>
+      <p>入射波 $y_1=A\cos(\omega t-kx)$ 在 $x=0$ 处被<b>固定端</b>反射（有半波损失），反射波振幅不变。写出反射波方程、合成驻波方程，并判断 $x=0$ 是波节还是波腹。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>反射波沿 $-x$ 传播：$y_2=A\cos(\omega t+kx+\varphi_r)$。固定端要求 $y_1(0,t)+y_2(0,t)=0$ 对任意 $t$ 成立 ⇒ $A\cos\omega t+A\cos(\omega t+\varphi_r)=0\Rightarrow\varphi_r=\pi$（半波损失）。</p>
+        <p>$y_2=A\cos(\omega t+kx+\pi)=-A\cos(\omega t+kx)$。</p>
+        <p>合成：$y=A\cos(\omega t-kx)-A\cos(\omega t+kx)=2A\sin(kx)\sin(\omega t)$。</p>
+        <p>$x=0$ 处 $y=0$ 恒成立 ⇒ <b>波节</b>；波腹在 $kx=(2m+1)\pi/2$ 处。</p>
+        <p class="final">答案：$y_2=A\cos(\omega t+kx+\pi)$；$y=2A\sin kx\sin\omega t$；$x=0$ 是波节。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 4</span></div>
+      <p>一波源以 $v_S=10\ \mathrm{m/s}$ 向观察者运动，同时观察者以 $v_O=5\ \mathrm{m/s}$ 向波源运动，声速 $340\ \mathrm{m/s}$，$\nu=1000\ \mathrm{Hz}$。求观察者接收频率；若两者改为相互远离，频率又是多少？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>相互靠近：分子取 $+$（观察者接近），分母取 $-$（源接近）：$\nu'=\dfrac{340+5}{340-10}\times1000=\dfrac{345}{330}\times1000=1045.5\ \mathrm{Hz}$。</p>
+        <p>相互远离：分子取 $-$，分母取 $+$：$\nu''=\dfrac{340-5}{340+10}\times1000=\dfrac{335}{350}\times1000=957.1\ \mathrm{Hz}$。</p>
+        <p class="final">答案：靠近 $1045.5$ Hz；远离 $957.1$ Hz。</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 第 13 章 光的干涉 ======================= -->
+<section class="chapter" id="ch13">
+  <div class="chap-head"><div class="chap-badge b3">13</div><h2>第十三章　光的干涉</h2></div>
+  <p class="chap-intro">本章主线：为什么普通光不干涉 → 怎么造出相干光 → 一切干涉问题的通用语言「光程差」 → 五个经典装置（双缝、薄膜、劈尖、牛顿环、迈克尔逊）→ 条纹清不清晰（相干性）。本章所有公式都是同一个模子：$\Delta=k\lambda$ 明、$\Delta=(2k+1)\lambda/2$ 暗。</p>
+
+  <div class="map">
+    <div class="mt">🗺 本章知识地图</div>
+    <div class="flow"><i>原子发光的波列</i>→<i>相干条件</i>→<i>分波面 / 分振幅</i>→<b>光程 L = nr</b>→<b>光程差 Δ ⇒ 明暗</b>→<i>双缝（分波面）</i>→<i>薄膜 / 劈尖 / 牛顿环 / 迈氏（分振幅）</i>→<i>可见度与相干长度</i></div>
+    <p>考试重心：① 光程差的计算（尤其是<b>半波损失要不要加 $\lambda/2$</b>）；② 双缝条纹间距与动态变化；③ 等厚干涉测微小量；④ 迈克尔逊数条纹测长/测折射率。</p>
+  </div>
+
+  <!-- 13-1 -->
+  <div class="kp" id="kp13-1">
+    <h3><span class="no">考点 13-1</span> 光的相干性与获得相干光的方法</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>灯泡里亿万个原子各自"啪"地发一小段光（波列），各段之间相位、方向、起始时刻全是随机的，所以两盏灯（甚至同一盏灯的两个不同部分）照在一起只会亮度相加，看不到干涉。想看到干涉，必须<b>把同一份光拆成两束</b>，让它们各走一段路再相遇。</div>
+
+    <div class="deep"><span class="dt">为什么必须是"同一个波列拆开"？</span>
+      普通光源的发光是<b>自发辐射</b>：每个原子一次发光持续约 $10^{-8}$ s，形成长度 $L_c=c\tau\approx$ 几米量级（实际因谱线宽度，通常毫米～厘米量级）的有限波列；不同原子、同一原子不同次发光的初相完全无关。<br>
+      干涉要求相位差 $\Delta\phi$ <b>在观测时间内恒定</b>。若两束光来自独立波列，$\Delta\phi$ 以 $10^{-8}$ s 的量级随机跳变，人眼/探测器只能看到时间平均 ⇒ 条纹被抹平，只剩均匀亮度。<br>
+      所以唯一可行的办法是「<b>自我克隆</b>」：用同一波列分出两束，它们携带完全相同的随机初相，相遇时初相在 $\Delta\phi$ 中相减抵消，只留下由几何路程决定的稳定部分。
+    </div>
+
+    <p><b>相干条件（三条，填空常客）：</b>频率相同、振动方向相同（或有平行分量）、相位差恒定。此外实用上还要求两束光<b>光程差不超过波列长度</b>（否则两个波列在时间上错开、根本不相遇）。</p>
+    <p><b>两类基本方法：</b></p>
+    <ul>
+      <li><b>分波面法</b>：从同一波面上取两小块作为两个"次级相干源"——杨氏双缝、菲涅耳双镜/双棱镜、<b>劳埃德镜</b>。</li>
+      <li><b>分振幅法</b>：让一束光在界面上部分反射、部分透射，把振幅"分成"两束——薄膜干涉、劈尖、牛顿环、迈克尔逊干涉仪。</li>
+    </ul>
+
+    <div class="exam">概念题：为什么两盏钠灯不能干涉；为什么薄膜干涉要用扩展光源（分振幅，每束光独立形成自己的条纹再非相干叠加，反而更亮）；激光为什么不那么挑（相干长度长得多）。</div>
+    <div class="tip">"相干"说的是<b>两束光之间的关系</b>，不是单束光的性质。也别把「频率相同」当成充分条件——两台独立激光器频率标称相同，相位仍各自漂移，一般也不相干。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-1（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>简答：把两支相同的钠光灯并排放置照亮同一屏幕，能否观察到干涉条纹？为什么？要看到条纹应如何改造？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>不能。两灯由不同原子独立自发辐射，各波列初相随机且以 $\sim10^{-8}$ s 跳变，相位差不稳定，屏幕上只有非相干的光强相加。</p>
+          <p>改造：让<b>同一盏灯</b>的光先通过一条狭缝 $S_0$（造出单一波面），再照射双缝 $S_1,S_2$，两缝成为相干次级源——这就是杨氏装置里那道"单缝"的真正作用。</p>
+          <p class="final">答案：不能；须用分波面（或分振幅）从同一光源分出两束。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>某光源谱线宽度 $\Delta\lambda=0.6\ \mathrm{nm}$，中心波长 $\lambda=600\ \mathrm{nm}$。估算其相干长度 $L_c\approx\lambda^2/\Delta\lambda$。若迈克尔逊干涉仪两臂光程差逐渐拉大，问大约到多少时会看不到条纹？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$L_c\approx\dfrac{\lambda^2}{\Delta\lambda}=\dfrac{(600\times10^{-9})^2}{0.6\times10^{-9}}=6.0\times10^{-4}\ \mathrm m=0.60\ \mathrm{mm}$。</p>
+          <p>迈克尔逊中光程差 $\Delta=2d$（$d$ 为两臂长度差），当 $\Delta\gtrsim L_c$ 即 $d\gtrsim0.30\ \mathrm{mm}$ 时两束光不再是同一波列，条纹消失。</p>
+          <p class="why">这正是"相干长度"的物理意义：能发生干涉的最大光程差。谱线越宽（$\Delta\lambda$ 越大）$L_c$ 越短；白光 $\Delta\lambda$ 很大，所以只有零光程差附近几条彩色条纹。</p>
+          <p class="final">答案：$L_c\approx0.60$ mm；臂长差约 $0.30$ mm 以上条纹消失。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-2 -->
+  <div class="kp" id="kp13-2">
+    <h3><span class="no">考点 13-2</span> 光程、光程差、相位差与半波损失</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>光在玻璃里走 1 cm，相位的变化相当于在真空里走 $n$ cm。把"几何路程 × 折射率"定义为<b>光程</b>，于是所有介质里的干涉问题都能统一用真空波长 $\lambda$ 来算：比的是光程差，不是几何路程差。</div>
+
+    <div class="deep"><span class="dt">光程为什么是 $nr$</span>
+      光在折射率 $n$ 的介质中波长变为 $\lambda_n=\lambda/n$（$\lambda$ 为真空波长，频率不变）。走过几何路程 $r$ 引起的相位变化为
+      $$\phi=\frac{2\pi}{\lambda_n}r=\frac{2\pi n r}{\lambda}=\frac{2\pi}{\lambda}L,\qquad L\equiv nr.$$
+      所以 $L=nr$ 就是"折合成真空的等效路程"。两束光的光程差 $\Delta=L_2-L_1$ 直接给出相位差
+      $$\delta=\frac{2\pi}{\lambda}\Delta.$$
+      这个替换非常划算：从此不用再管介质里的波长，一律用真空波长 $\lambda$。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式（本章的通用语言）</span>
+      光程 $L=nr$；多段介质 $L=\sum n_ir_i$；光程差 $\Delta=L_2-L_1$；相位差 $\delta=\dfrac{2\pi}{\lambda}\Delta$<br>
+      <b>明纹（加强）：</b>$\Delta=\pm k\lambda$（$\delta=\pm2k\pi$）；<b>暗纹（减弱）：</b>$\Delta=\pm(2k+1)\dfrac{\lambda}{2}$（$\delta=\pm(2k+1)\pi$），$k=0,1,2,\dots$<br>
+      <b>薄透镜的等光程性：</b>傍轴条件下，从物点到像点的各条光线光程相等（透镜不附加额外光程差），这是所有用透镜观察干涉条纹装置的前提。
+    </div>
+
+    <div class="deep"><span class="dt">半波损失：最容易丢的 $\lambda/2$</span>
+      光从<b>光疏</b>（$n$ 小）射向<b>光密</b>（$n$ 大）界面反射时，反射光相位突变 $\pi$，相当于光程多了（或少了）$\lambda/2$；从光密射向光疏反射则无此突变；<b>折射/透射光永远没有</b>半波损失。<br>
+      判断口诀：把三层折射率排成 $n_1\,|\,n_2\,|\,n_3$，看两束相干光各自经历了哪些<b>反射</b>：
+      <ul>
+        <li>两次反射<b>都</b>有或<b>都</b>没有半波损失 ⇒ 附加 $\lambda/2$ 相互抵消，$\Delta$ 中不加；</li>
+        <li>只有一次有 ⇒ $\Delta$ 中必须加 $\lambda/2$。</li>
+      </ul>
+      典型：空气中的肥皂膜（$1|1.33|1$）——上表面反射有、下表面反射无 ⇒ 加 $\lambda/2$；玻璃上的增透膜（$1|1.38|1.5$）——两次都有 ⇒ 不加。<b>这两个例子务必分清</b>。
+    </div>
+
+    <div class="exam">① 直接算光程（插入玻璃片、介质替换）；② 判断半波损失要不要加 $\lambda/2$（几乎每道薄膜题的第一步）；③ 由光程差求相位差或判断明暗。</div>
+    <div class="tip">半波损失只在<b>反射</b>时发生，且只在疏→密；加的是 $\lambda/2$ 的<b>光程差</b>（真空波长），不是几何路程、也不是介质内波长的一半。另外别忘"明纹条件里 $k$ 从 0 开始"，中央明纹对应 $\Delta=0$。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-2（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>波长 $600\ \mathrm{nm}$（真空）的光在 $n=1.50$ 的玻璃中走过 $4.0\ \mathrm{mm}$。求光程、介质中波长、以及这段路程引起的相位变化（以 $2\pi$ 为单位）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$L=nr=1.50\times4.0=6.0\ \mathrm{mm}$；$\lambda_n=\lambda/n=400\ \mathrm{nm}$。</p>
+          <p>相位 $\dfrac{2\pi L}{\lambda}=\dfrac{2\pi\times6.0\times10^{-3}}{600\times10^{-9}}=2\pi\times10^{4}$，即 $10^4$ 个完整周期。</p>
+          <p class="final">答案：$L=6.0$ mm，$\lambda_n=400$ nm，相位变化 $2\times10^4\pi$。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>杨氏双缝的一缝后插入厚 $e=0.010\ \mathrm{mm}$、$n=1.50$ 的透明薄片，$\lambda=500\ \mathrm{nm}$。求：(1) 该光路附加的光程；(2) 中央明纹移动了多少个条纹间距；(3) 条纹向哪一侧移动？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) 附加光程 $\Delta L=(n-1)e=0.50\times1.0\times10^{-5}=5.0\times10^{-6}\ \mathrm m=5000\ \mathrm{nm}$。</p>
+          <p>(2) $N=\Delta L/\lambda=5000/500=10$，即中央明纹移动 <b>10 个条纹间距</b>。</p>
+          <p>(3) 插片的那束光光程变大 ⇒ 零光程差点必须向<b>插片那一侧</b>移动（在该侧几何路程更短以补偿），故整组条纹向插片侧平移。</p>
+          <p class="why">这也是用干涉法测薄片折射率/厚度的原理：数出移动条纹数 $N$，则 $(n-1)e=N\lambda$。</p>
+          <p class="final">答案：附加 $5.0\ \mu$m；移 10 条；向插片侧移动。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>分别判断下列两种薄膜在垂直入射时，反射光的光程差 $\Delta$ 是否含 $\lambda/2$：(a) 空气中 $n=1.33$ 的肥皂膜；(b) $n_3=1.50$ 玻璃上镀 $n_2=1.38$ 的膜；(c) 空气劈尖（玻璃—空气—玻璃）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(a) $1|1.33|1$：上表面（疏→密）有半波损失，下表面（密→疏）无 ⇒ <b>加 $\lambda/2$</b>：$\Delta=2n_2e+\lambda/2$。</p>
+          <p>(b) $1|1.38|1.50$：上、下表面都是疏→密，两次都有 ⇒ 互相抵消，<b>不加</b>：$\Delta=2n_2e$。</p>
+          <p>(c) 空气劈尖 $1.5|1.0|1.5$：上表面（玻璃→空气，密→疏）无；下表面（空气→玻璃，疏→密）有 ⇒ 恰有一次 ⇒ <b>加 $\lambda/2$</b>：$\Delta=2e+\lambda/2$。这解释了为什么劈尖棱边（$e=0$）是<b>暗纹</b>。</p>
+          <p class="final">答案：(a) 加；(b) 不加；(c) 加。判据只看"反射且疏→密"的次数奇偶。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-3 -->
+  <div class="kp" id="kp13-3">
+    <h3><span class="no">考点 13-3</span> 杨氏双缝干涉（分波面干涉的核心）</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>一束光先过单缝变"干净"，再过两条相距 $d$ 的缝变成两个相干源。屏上某点到两缝的路程差 $\delta\approx d\,x/D$：等于整数个波长就亮，等于半波长奇数倍就暗，于是出现一排等间距的明暗条纹，间距 $\Delta x=D\lambda/d$。</div>
+
+    <div class="deep"><span class="dt">公式怎么推（三行就够）</span>
+      设缝到屏距离 $D\gg d$，屏上点 $P$ 距中心 $x$。两缝到 $P$ 的路程差
+      $$\delta=r_2-r_1\approx d\sin\theta\approx d\tan\theta=d\frac{x}{D}.$$
+      （近似来自 $D\gg d\gg x$ 时的傍轴条件。）明暗条件代入即得公式。<br>
+      <b>光强分布</b>（两缝等强 $I_0$）：$I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta_{\phi}=4I_0\cos^2\left(\dfrac{\pi\delta}{\lambda}\right)$。所以强度从 $0$ 到 $4I_0$ 平滑起伏，理想暗纹处光强严格为零；条纹不是"亮线"而是余弦平方的连续分布。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      光程差（空气中）$\delta=d\dfrac{x}{D}$<br>
+      <b>明纹</b> $x_k=\pm k\dfrac{D\lambda}{d}\ (k=0,1,2,\dots)$；<b>暗纹</b> $x_k=\pm(2k+1)\dfrac{D\lambda}{2d}$<br>
+      <b>条纹间距</b> $\Delta x=\dfrac{D\lambda}{d}$；角间距 $\Delta\theta=\dfrac{\lambda}{d}$；光强 $I=4I_0\cos^2\left(\dfrac{\pi d x}{D\lambda}\right)$
+    </div>
+
+    <div class="deep"><span class="dt">五种高频"动态变化"（背下来直接秒选）</span>
+      <ul>
+        <li><b>$\lambda$ 变大</b>（红光替换蓝光）⇒ $\Delta x$ 变大，条纹变疏。</li>
+        <li><b>装置浸入水中</b>（$n&gt;1$，$\lambda'=\lambda/n$）⇒ $\Delta x$ 变小为 $1/n$，条纹变密。</li>
+        <li><b>$d$ 变小 / $D$ 变大</b> ⇒ $\Delta x$ 变大，条纹变疏。</li>
+        <li><b>一缝后插薄片</b> ⇒ 整组条纹平移 $N=(n-1)e/\lambda$ 条，间距不变，向插片侧移。</li>
+        <li><b>换白光</b> ⇒ 中央 $\delta=0$ 仍是白色，两侧因 $\Delta x\propto\lambda$ 展开成<b>内紫外红</b>的彩色光谱，级次稍高就重叠成白茫茫。</li>
+      </ul>
+    </div>
+
+    <div class="deep"><span class="dt">劳埃德镜：半波损失的活教材</span>
+      光源 $S$ 与它在平面镜中的虚像 $S'$ 构成双缝式的两相干源，但镜面反射有半波损失（光从空气射向玻璃/金属，疏→密）。<b>结果：几何路程差为零的接触处不是亮纹而是暗纹</b>，明暗条件与双缝整体对调；而且屏上只有镜面以上的一半区域能接收到反射光，所以只看到半套条纹。这是证明半波损失存在的经典实验。</div>
+
+    <div class="exam">① 算 $\Delta x$、某级条纹位置；② 上述五种动态变化的定性判断；③ 求第 $k$ 级明纹与第 $k$ 级暗纹的间距（答 $\Delta x/2$）；④ 双缝干涉与单缝衍射结合（第 14 章）；⑤ 白光条纹的色序判断。</div>
+    <div class="tip">$\Delta x=D\lambda/d$ 中 $d$ 在<b>分母</b>：缝越靠近，条纹越宽。这最易记反。另外公式里的 $\lambda$ 是<b>光所在介质中的波长</b>；若题目说"真空波长 $\lambda_0$、介质 $n$"，要用 $\lambda_0/n$。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-3（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$d=0.20\ \mathrm{mm}$，$D=1.0\ \mathrm m$，$\lambda=600\ \mathrm{nm}$。求：(1) 相邻明纹间距；(2) 第 3 级明纹位置；(3) 第 3 级明纹与第 3 级暗纹之间的距离；(4) 装置浸入 $n=4/3$ 的水中后的条纹间距。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\Delta x=\dfrac{D\lambda}{d}=\dfrac{1.0\times600\times10^{-9}}{0.20\times10^{-3}}=3.0\times10^{-3}\ \mathrm m=3.0\ \mathrm{mm}$。</p>
+          <p>(2) $x_3=3\Delta x=9.0\ \mathrm{mm}$。</p>
+          <p>(3) 第 3 级暗纹 $x=\dfrac{7D\lambda}{2d}=10.5\ \mathrm{mm}$，与 $x_3=9.0$ mm 相差 $1.5\ \mathrm{mm}=\Delta x/2$（一般地明暗相邻恒差半个条纹间距）。</p>
+          <p>(4) $\lambda'=\lambda/n=450$ nm，$\Delta x'=3.0/1.333=2.25\ \mathrm{mm}$。</p>
+          <p class="final">答案：3.0 mm；9.0 mm；1.5 mm；入水后 2.25 mm。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>用白光（$400$–$760\ \mathrm{nm}$）做双缝，$d=0.20\ \mathrm{mm}$，$D=1.0\ \mathrm m$。求：(1) 第 2 级光谱的宽度；(2) 第 2 级与第 3 级光谱是否开始重叠？说明从第几级开始重叠。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$x_k=\dfrac{kD\lambda}{d}$，每级光谱从 $k\lambda_{紫}$ 展到 $k\lambda_{红}$。</p>
+          <p>(1) 第 2 级：$x_{2,紫}=2\times1.0\times400\ \mathrm{nm}/0.20\ \mathrm{mm}=4.0\ \mathrm{mm}$；$x_{2,红}=2\times760/0.20\times10^{-3}\Rightarrow7.6\ \mathrm{mm}$。宽度 $7.6-4.0=3.6\ \mathrm{mm}$。</p>
+          <p>(2) 第 2 级红端 $7.6$ mm；第 3 级紫端 $x_{3,紫}=3\times400/0.20\times10^{-3}\ (\mathrm{nm/mm})=6.0\ \mathrm{mm}$。因 $6.0&lt;7.6$，<b>第 2 级红端已与第 3 级紫端重叠</b>，从第 2 级起就重叠（严格说第 2 级与第 3 级之间）。判据 $k\lambda_{红}\ge(k+1)\lambda_{紫}\Rightarrow k\ge\dfrac{\lambda_{紫}}{\lambda_{红}-\lambda_{紫}}=\dfrac{400}{360}\approx1.1$，故 $k=2$ 起重叠。</p>
+          <p class="final">答案：第 2 级光谱宽 3.6 mm；从第 2 级与第 3 级之间开始重叠。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>双缝间距 $d=0.50\ \mathrm{mm}$、$D=2.0\ \mathrm m$、$\lambda=500\ \mathrm{nm}$。在其中一缝后插入薄片后，测得中央明纹移动了 $5.0\ \mathrm{mm}$，且条纹向插片侧偏移。求薄片的 $(n-1)e$；若 $e=0.020\ \mathrm{mm}$，求 $n$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\Delta x=D\lambda/d=2.0\times500\ \mathrm{nm}/0.50\ \mathrm{mm}=2.0\ \mathrm{mm}$。</p>
+          <p>移动条纹数 $N=5.0/2.0=2.5$ ⇒ $(n-1)e=N\lambda=2.5\times500\ \mathrm{nm}=1.25\ \mu\mathrm m$。</p>
+          <p>$e=2.0\times10^{-5}\ \mathrm m$ ⇒ $n-1=\dfrac{1.25\times10^{-6}}{2.0\times10^{-5}}=0.0625\Rightarrow n=1.0625$。</p>
+          <p class="why">注意条纹移动数不一定是整数——只要测位移与条纹间距之比即可，这使得测量可以很精细。</p>
+          <p class="final">答案：$(n-1)e=1.25\ \mu$m；$n\approx1.063$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-4 -->
+  <div class="kp" id="kp13-4">
+    <h3><span class="no">考点 13-4</span> 薄膜干涉（等倾）与增透膜、增反膜</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>肥皂泡、油膜的彩色，来自光在薄膜上、下两个表面反射后的两束光相遇干涉。两束光的光程差主要是"在膜里多走的一来一回"，再检查有没有半波损失。膜厚均匀时，相同倾角的光对应相同光程差 ⇒ 条纹是等倾（同心圆）；垂直看时整片膜呈现均匀颜色。</div>
+
+    <div class="deep"><span class="dt">一般公式（斜入射）</span>
+      设膜厚 $e$、折射率 $n_2$，光以入射角 $i$ 入射，膜内折射角为 $r$（$\sin i=n_2\sin r$）。两束反射光的光程差
+      $$\Delta=2n_2e\cos r\ \left(+\frac{\lambda}{2}\right).$$
+      <b>垂直入射</b>（$r=0$）时退化为 $\Delta=2n_2e\ (+\lambda/2)$。注意是 $\cos r$ 而不是 $1/\cos r$——这是几何上"斜着走更长"与"出射点横向错位"两项相抵后的结果。<br>
+      明纹 $2n_2e\cos r+\lambda/2=k\lambda$；暗纹 $=\!(2k+1)\lambda/2$（当只有一个半波损失时）。<br>
+      <b>反射与透射互补</b>：能量守恒，反射加强的波长在透射中必然减弱。所以透射光的干涉条件与反射光<b>明暗互换</b>（且透射光没有额外的半波损失问题）。
+    </div>
+
+    <div class="formula"><span class="ft">增透膜 / 增反膜（镀膜设计）</span>
+      基底玻璃 $n_3$，膜 $n_2$（要求 $n_1&lt;n_2&lt;n_3$，两次反射都有半波损失 ⇒ $\Delta=2n_2e$）<br>
+      <b>增透</b>（反射相消，透射增强）：$2n_2e=(2k+1)\dfrac{\lambda}{2}$，最薄 $\;e_{min}=\dfrac{\lambda}{4n_2}$<br>
+      <b>增反</b>（反射加强）：$2n_2e=k\lambda$，最薄 $\;e_{min}=\dfrac{\lambda}{2n_2}$（或选 $n_2&gt;n_3$ 的高折射率膜，使仅一次半波损失，$\lambda/4$ 厚度即可增反）
+    </div>
+
+    <div class="exam">① 给 $e,n,\lambda$ 判断反射是加强还是减弱、求可见光中哪种颜色被增强/削弱；② 求增透膜最小厚度；③ 判断反射光与透射光的互补关系；④ 斜入射时 $\cos r$ 的使用与条纹移动（$e$ 变大时等倾圆环从中心"冒出"还是"缩进"）。</div>
+    <div class="tip">第一件事永远是<b>数半波损失的次数</b>：$1|n|1$ 型薄膜（肥皂泡、油膜浮于水面且 $n_{油}&gt;n_{水}$ 时要具体分析）常加 $\lambda/2$；$1|1.38|1.5$ 型增透膜不加。搞反了整道题的明暗全错。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-4（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>玻璃（$n_3=1.50$）上镀 $n_2=1.38$ 的 MgF₂ 增透膜，正入射 $\lambda=550\ \mathrm{nm}$。求最小膜厚，并说明为什么光程差里不加 $\lambda/2$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$n_1=1&lt;n_2=1.38&lt;n_3=1.50$，上、下两界面反射都是疏→密，均有半波损失，附加 $\lambda/2$ 各一次相互抵消 ⇒ $\Delta=2n_2e$。</p>
+          <p>反射相消：$2n_2e=(2k+1)\lambda/2$，取 $k=0$：$e_{min}=\dfrac{\lambda}{4n_2}=\dfrac{550}{4\times1.38}=99.6\ \mathrm{nm}$。</p>
+          <p class="final">答案：$e_{min}\approx1.0\times10^{-7}\ \mathrm m\approx100$ nm；两次半波损失相消，故不加 $\lambda/2$。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>空气中肥皂膜 $n=1.33$、厚 $e=0.32\ \mu\mathrm m$，白光垂直照射。求反射光中干涉加强和减弱的可见光波长（可见 $400$–$760$ nm）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$1|1.33|1$ 只有一个半波损失 ⇒ $\Delta=2ne+\lambda/2$。$2ne=2\times1.33\times320\ \mathrm{nm}=851.2\ \mathrm{nm}$。</p>
+          <p><b>加强</b>：$851.2+\lambda/2=k\lambda\Rightarrow\lambda=\dfrac{2\times851.2}{2k-1}=\dfrac{1702.4}{2k-1}\ \mathrm{nm}$。$k=2$：$\lambda=567.5$ nm（黄绿，可见）；$k=1$：$1702$ nm（红外，不可见）；$k=3$：$340$ nm（紫外，不可见）。</p>
+          <p><b>减弱</b>：$851.2+\lambda/2=(2k+1)\lambda/2\Rightarrow\lambda=\dfrac{851.2}{k}\ \mathrm{nm}$。$k=1$：$851$ nm（红外）；$k=2$：$425.6$ nm（蓝紫，可见）；$k=3$：$284$ nm（紫外）。</p>
+          <p class="final">答案：反射加强约 $568$ nm（黄绿），减弱约 $426$ nm（蓝紫）——所以膜看起来偏黄绿。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>一块 $n=1.50$ 的玻璃片上镀 $n_2=2.0$ 的高折射率膜，$\lambda=600\ \mathrm{nm}$ 正入射。欲使反射光<b>最强</b>（增反膜），求最小膜厚，并与同样波长的 $\lambda/4$ 增透膜对比说明差异来源。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>此时 $n_1=1&lt;n_2=2.0&gt;n_3=1.50$：上界面疏→密有半波损失，下界面密→疏无 ⇒ <b>恰一次</b>，$\Delta=2n_2e+\lambda/2$。</p>
+          <p>反射加强：$2n_2e+\lambda/2=k\lambda\Rightarrow2n_2e=(2k-1)\lambda/2$，取 $k=1$：$e=\dfrac{\lambda}{4n_2}=\dfrac{600}{8}=75\ \mathrm{nm}$。</p>
+          <p>对比：同样是 $\lambda/(4n_2)$ 的厚度，在 $1|1.38|1.5$ 结构中给出<b>相消</b>（增透），在这里却给出<b>加强</b>（增反）——差别完全来自"半波损失次数奇偶"改变了一次相位反转。</p>
+          <p class="final">答案：$e_{min}=75$ nm；差异由两界面半波损失次数奇偶不同造成。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-5 -->
+  <div class="kp" id="kp13-5">
+    <h3><span class="no">考点 13-5</span> 劈尖干涉（等厚干涉 · 测量微小长度）</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>两块平板玻璃一端贴紧、另一端夹一根头发丝，中间形成楔形空气膜。膜的厚度沿斜面均匀增加，光垂直照上去，每一条干涉条纹就对应"膜厚相同"的一条线——所以是平行于棱边、等间距的直条纹。数条纹就能量出头发丝的直径，这是"用光的波长当尺子"。</div>
+
+    <div class="deep"><span class="dt">条纹间距公式的来由</span>
+      空气膜 $n=1$，只有一个半波损失 ⇒ $\Delta=2e+\lambda/2$。<br>
+      暗纹：$2e+\lambda/2=(2k+1)\lambda/2\Rightarrow2e=k\lambda\Rightarrow e_k=k\dfrac{\lambda}{2}$。即<b>相邻暗纹对应的膜厚差 $\Delta e=\lambda/2$</b> —— 这是所有等厚干涉题的锚点。<br>
+      设劈尖角 $\theta$ 很小，$e=x\tan\theta\approx x\theta$，故 $\Delta e=\theta\,l=\lambda/2$，得 $l=\dfrac{\lambda}{2\theta}$（介质折射率 $n$ 时为 $l=\dfrac{\lambda}{2n\theta}$，$\Delta e=\dfrac{\lambda}{2n}$）。<br>
+      <b>棱边 $e=0$ 处</b>：$\Delta=\lambda/2$ ⇒ <b>暗纹</b>。这也是半波损失存在的最直观证据。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式（空气劈尖）</span>
+      暗纹 $2e+\dfrac{\lambda}{2}=(2k+1)\dfrac{\lambda}{2}\Rightarrow e_k=k\dfrac{\lambda}{2}$；明纹 $2e+\dfrac{\lambda}{2}=k\lambda$<br>
+      相邻条纹膜厚差 $\Delta e=\dfrac{\lambda}{2}$（介质中为 $\dfrac{\lambda}{2n}$）；<b>条纹间距 $l=\dfrac{\lambda}{2\theta}$</b>（介质中 $\dfrac{\lambda}{2n\theta}$）<br>
+      <b>测细丝直径：</b>$d=L\tan\theta\approx L\theta=\dfrac{L\lambda}{2l}$，$L$ 为棱边到细丝的距离<br>
+      <b>充液后：</b>$\lambda\to\lambda/n$，条纹变密 $n$ 倍
+    </div>
+
+    <div class="deep"><span class="dt">检测表面平整度：条纹为什么弯？</span>
+      若被测平面有凹陷，该处空气膜<b>变厚</b>。同一条条纹代表等厚，所以要找到相同厚度就必须往<b>棱边方向（膜更薄的方向）移动</b> ⇒ 条纹向棱边弯曲；反之凸起则向远离棱边弯曲。口诀：<b>"凹向棱边，凸背离棱边"</b>（也可统一记为"条纹弯向厚度减小的一侧"）。凹陷深度 $\Delta h=\dfrac{b}{l}\cdot\dfrac{\lambda}{2}$，$b$ 为弯曲量。<br>
+      另：劈尖角变大 ⇒ 条纹变密；上玻璃平行上移（膜整体变厚）⇒ 条纹向棱边平移但间距不变。
+    </div>
+
+    <div class="exam">① 数条纹求 $\theta$ / 细丝直径 / 微小厚度；② 判断表面凹凸与条纹弯曲方向；③ 充液、改变 $\theta$、平移玻璃等动态变化；④ 与牛顿环对比（同为等厚干涉，只是等厚线是直线还是圆）。</div>
+    <div class="tip">公式里是 $\lambda/2$ 不是 $\lambda$——因为光在膜里走了<b>来回两次</b>。另外 $\theta$ 必须用<b>弧度</b>。数条纹时注意"棱边是第 0 级暗纹"，别把条数与级数差 1 搞混。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-5（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$\lambda=589.3\ \mathrm{nm}$ 垂直照射空气劈尖，相邻暗纹间距 $l=1.0\ \mathrm{mm}$，棱边到夹丝处 $L=5.0\ \mathrm{cm}$。求劈尖角与细丝直径。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\theta=\dfrac{\lambda}{2l}=\dfrac{589.3\times10^{-9}}{2\times10^{-3}}=2.95\times10^{-4}\ \mathrm{rad}$。</p>
+          <p>$d=L\theta=0.050\times2.95\times10^{-4}=1.47\times10^{-5}\ \mathrm m=14.7\ \mu\mathrm m$。</p>
+          <p class="final">答案：$\theta\approx2.95\times10^{-4}$ rad；$d\approx14.7\ \mu$m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>题 1 的劈尖若在暗纹间充入 $n=1.33$ 的水，条纹间距变为多少？若在长度 $L$ 内共数得 40 条暗纹，求细丝直径（用充液后的数据）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$l'=\dfrac{\lambda}{2n\theta}=\dfrac{l}{n}=\dfrac{1.0}{1.33}=0.752\ \mathrm{mm}$。</p>
+          <p>充液后相邻暗纹膜厚差 $\Delta e=\dfrac{\lambda}{2n}=\dfrac{589.3}{2\times1.33}=221.5\ \mathrm{nm}$。棱边为第 0 条暗纹，40 条暗纹对应从第 0 到第 39 级，共 39 个间隔：$d=39\times221.5\ \mathrm{nm}=8.64\ \mu\mathrm m$。</p>
+          <p class="why">也可直接用 $d=L\theta$ 与 $l'=\lambda/(2n\theta)$ 联立：$N=L/l'=50/0.752\approx66.5$ 个间隔——与"数得 40 条"不一致，说明这里两问是独立假设（数得 40 条时劈尖角已不同于题 1）。按题目给的条数直接算即可。</p>
+          <p class="final">答案：$l'\approx0.75$ mm；按 40 条暗纹算 $d\approx8.6\ \mu$m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>用劈尖检测平面，$\lambda=600\ \mathrm{nm}$，条纹间距 $l=2.0\ \mathrm{mm}$。观察到某处条纹向棱边方向弯曲了 $b=0.40\ \mathrm{mm}$。判断该处是凹还是凸，并求起伏高度。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>条纹向棱边（膜变薄方向）弯 ⇒ 该处局部需要"往更薄处走"才能找到相同厚度 ⇒ 说明该处膜比周围<b>更厚</b> ⇒ 被测面是<b>凹陷</b>。</p>
+          <p>弯曲量占条纹间距的比例 $b/l=0.40/2.0=0.20$，对应厚度变化 $\Delta h=\dfrac{b}{l}\cdot\dfrac{\lambda}{2}=0.20\times300\ \mathrm{nm}=60\ \mathrm{nm}$。</p>
+          <p class="final">答案：凹陷，深约 $60$ nm。精度达纳米量级，这正是等厚干涉用于光学平面检测的原因。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-6 -->
+  <div class="kp" id="kp13-6">
+    <h3><span class="no">考点 13-6</span> 牛顿环</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>把平凸透镜凸面朝下放在平玻璃板上，中间夹的空气膜从接触点向外越来越厚，等厚线是一个个圆 ⇒ 干涉条纹是同心圆环。因为厚度随半径按平方增长（越往外涨得越快），圆环<b>内疏外密</b>；中心 $e=0$ 但因半波损失是<b>暗斑</b>。</div>
+
+    <div class="deep"><span class="dt">半径公式怎么推</span>
+      设透镜曲率半径 $R$，距中心 $r$ 处空气膜厚度由几何（$R\gg e$）：
+      $$r^2=R^2-(R-e)^2=2Re-e^2\approx2Re\Rightarrow e=\frac{r^2}{2R}.$$
+      代入暗纹条件 $2e=k\lambda$（一个半波损失，$\lambda$ 为空气/真空波长）：
+      $$\frac{r^2}{R}=k\lambda\Rightarrow r_k=\sqrt{kR\lambda}\quad(k=0,1,2,\dots).$$
+      明纹由 $2e+\lambda/2=k\lambda\Rightarrow r_k=\sqrt{(2k-1)R\lambda/2}\ (k=1,2,\dots)$。<br>
+      <b>为什么内疏外密</b>：$r_k\propto\sqrt k$，相邻半径差 $\Delta r\propto\sqrt{k+1}-\sqrt k$ 随 $k$ 增大而减小。<br>
+      <b>实用公式</b>：$r_{k+m}^2-r_k^2=mR\lambda$，用两个环的半径差求 $R$ 或 $\lambda$，可消去接触点不干净带来的附加厚度误差。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式（空气膜，$n=1$）</span>
+      <b>暗环</b> $r_k=\sqrt{kR\lambda}\ (k=0,1,2,\dots)$；<b>明环</b> $r_k=\sqrt{\left(k-\tfrac12\right)R\lambda}\ (k=1,2,\dots)$<br>
+      $R=\dfrac{r_{k+m}^2-r_k^2}{m\lambda}=\dfrac{D_{k+m}^2-D_k^2}{4m\lambda}$（$D=2r$ 为直径）；膜内充 $n$ 时 $r_k=\sqrt{\dfrac{kR\lambda}{n}}$<br>
+      中心为暗斑（$k=0$）；透镜上移 $h$ 时圆环向中心收缩并逐条消失
+    </div>
+
+    <div class="exam">① 求第 $k$ 级暗/明环半径；② 由两环直径反求 $R$ 或 $\lambda$；③ 动态变化：充水（$r\propto1/\sqrt n$，环变小变密）、透镜上移、换长波长（环变大）；④ 与劈尖的比较（直线 vs 圆、都是 $\Delta e=\lambda/2$）。</div>
+    <div class="tip">题目常给<b>直径</b>而不是半径 —— 用 $R=\dfrac{D_{k+m}^2-D_k^2}{4m\lambda}$，别漏那个 4。另外 $k=0$ 对应中心暗斑，所以"第 5 个暗环"通常是 $k=5$（数的时候看清题目把中心算不算第 0 级）。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-6（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$\lambda=589\ \mathrm{nm}$，$R=2.0\ \mathrm m$。求第 5 级暗环半径与第 5 级明环半径，并求中心暗斑到第 5 级暗环的"环数密度"变化趋势。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$r_{5暗}=\sqrt{5\times2.0\times589\times10^{-9}}=\sqrt{5.89\times10^{-6}}=2.43\ \mathrm{mm}$。</p>
+          <p>$r_{5明}=\sqrt{(5-0.5)\times2.0\times589\times10^{-9}}=\sqrt{5.301\times10^{-6}}=2.30\ \mathrm{mm}$。</p>
+          <p>$r_k\propto\sqrt k$，故 $\Delta r_k=r_{k+1}-r_k$ 随 $k$ 减小 ⇒ <b>内疏外密</b>。</p>
+          <p class="final">答案：$r_{5暗}\approx2.43$ mm，$r_{5明}\approx2.30$ mm；条纹内疏外密。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>测得第 5 与第 15 级暗环直径分别为 $4.00\ \mathrm{mm}$ 与 $8.00\ \mathrm{mm}$，$\lambda=589\ \mathrm{nm}$。求透镜曲率半径 $R$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$R=\dfrac{D_{15}^2-D_5^2}{4(15-5)\lambda}=\dfrac{(8.00^2-4.00^2)\times10^{-6}}{4\times10\times589\times10^{-9}}=\dfrac{48\times10^{-6}}{2.356\times10^{-5}}=2.04\ \mathrm m$。</p>
+          <p class="why">用直径平方差而不是单环半径，可以避开接触点存在微小间隙/灰尘带来的系统误差，这是实验题的标准做法。</p>
+          <p class="final">答案：$R\approx2.04$ m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>牛顿环装置中，若在透镜与平板间充满 $n=1.33$ 的水，$\lambda=589\ \mathrm{nm}$、$R=2.0\ \mathrm m$，第 5 级暗环半径变为多少？若把透镜竖直上移 $h=1.0\ \mu\mathrm m$，中心处条纹如何变化？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>充水后 $r_k=\sqrt{kR\lambda/n}$，$r_5=\sqrt{5\times2.0\times589\times10^{-9}/1.33}=\sqrt{4.43\times10^{-6}}=2.10\ \mathrm{mm}$（由 2.43 mm 缩小到约 $1/\sqrt{1.33}=0.867$ 倍，圆环变密）。</p>
+          <p>透镜上移 $h$ 使各处膜厚都增加 $h$，中心处 $e=h=1.0\ \mu\mathrm m$。$\dfrac{2e}{\lambda}=\dfrac{2000}{589}\approx3.4$，中心不再是暗斑也不恰好是明纹，且随着 $h$ 继续增大，圆环会不断向中心收缩、逐条在中心消失（每上移 $\lambda/2$ 消失一条）。</p>
+          <p class="final">答案：$r_5\approx2.10$ mm；上移后中心明暗随 $h$ 交替变化，条纹向中心收缩消失。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-7 -->
+  <div class="kp" id="kp13-7">
+    <h3><span class="no">考点 13-7</span> 迈克尔逊干涉仪</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>一块半透半反镜把一束光劈成互相垂直的两路，各被一面反射镜送回来再汇合干涉。移动其中一面镜子 $d$，那一路的光来回多走 $2d$，光程差就变 $2d$——每变一个波长，视场中心就"走过"一条条纹。数条纹就能以波长为尺子量长度、测折射率。</div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      动镜移动 $d$ ⇒ 光程差改变 $\Delta=2d$ ⇒ 移过条纹数 $N=\dfrac{2d}{\lambda}$，即 $\;d=\dfrac{N\lambda}{2}$<br>
+      一臂中插入厚 $e$、折射率 $n$ 的薄片（光往返穿过两次）⇒ 附加光程差 $2(n-1)e$，条纹移动 $N=\dfrac{2(n-1)e}{\lambda}$<br>
+      两臂光程差 $\Delta=2d\cos i$（等倾时为同心圆环；$d=0$ 时视场均匀；$M_1,M_2'$ 不严格平行时为等厚直条纹）
+    </div>
+
+    <div class="deep"><span class="dt">条纹"冒出"还是"缩进"</span>
+      等倾圆环条件 $2d\cos i=k\lambda$。当 $d$ <b>增大</b>时，对同一级 $k$，$\cos i$ 必须减小 ⇒ $i$ 增大 ⇒ 圆环<b>向外扩张</b>，同时中心因 $k$ 增大而不断"吐出"新环（条纹从中心冒出并向外涌）；$d$ 减小时圆环向中心收缩并逐条消失。<br>
+      历史上迈克尔逊–莫雷实验正是靠这台仪器（预期以太风导致条纹移动却得到零结果）为狭义相对论铺了路；今天 LIGO 用公里级臂长的迈克尔逊干涉仪探测引力波。
+    </div>
+
+    <div class="exam">① 给 $N$ 求 $d$ 或给 $d$ 求 $N$；② 插薄片求 $n$ 或 $e$；③ 判断 $d$ 增减时圆环的吞吐方向；④ 等倾（圆）与等厚（直）条纹的形成条件。</div>
+    <div class="tip">永远是 <b>$2d$</b>（往返一次），不是 $d$；插薄片也是 $2(n-1)e$（光两次穿过薄片）。这两个"2"是本节最高频的失分点。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-7（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$\lambda=632.8\ \mathrm{nm}$，移动反射镜时视场中心移过 500 条明纹。求移动距离。若要测量 $1.0\ \mathrm{mm}$ 的长度，需数多少条？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$d=N\lambda/2=500\times632.8\ \mathrm{nm}/2=1.582\times10^{-4}\ \mathrm m=0.158\ \mathrm{mm}$。</p>
+          <p>$N=2d/\lambda=2\times1.0\times10^{-3}/632.8\times10^{-9}=3160$ 条。</p>
+          <p class="final">答案：$0.158$ mm；测 1 mm 约需 3160 条。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>在一臂中垂直插入厚 $e=0.10\ \mathrm{mm}$ 的透明薄片，$\lambda=589\ \mathrm{nm}$，观察到条纹移动 $N=170$ 条。求薄片折射率。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$N=\dfrac{2(n-1)e}{\lambda}\Rightarrow n-1=\dfrac{N\lambda}{2e}=\dfrac{170\times589\times10^{-9}}{2\times1.0\times10^{-4}}=\dfrac{1.0013\times10^{-4}}{2.0\times10^{-4}}=0.5007$。</p>
+          <p>$n\approx1.50$。</p>
+          <p class="final">答案：$n\approx1.50$。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>观察到等倾圆环。若把动镜向<b>增大光程差</b>的方向移动，说明圆心处条纹是不断冒出还是缩进，并解释原因；若改为减小 $d$，又如何？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$2d\cos i=k\lambda$。$d$ 增大时中心（$i=0$）的级次 $k=2d/\lambda$ 增大，每增大 $\lambda/2$ 就在中心<b>新冒出一个环</b>并向外扩张；同时原有各级环半径增大（$i$ 增大），整体表现为"圆环从中心涌出、向外胀大"。</p>
+          <p>$d$ 减小时相反：圆环向中心收缩，逐条在中心消失；$d\to0$ 时视场趋于均匀亮度（无条纹）。</p>
+          <p class="final">答案：$d$ 增大 ⇒ 中心冒环、环向外扩；$d$ 减小 ⇒ 环向中心收缩消失。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13-8 -->
+  <div class="kp" id="kp13-8">
+    <h3><span class="no">考点 13-8</span> 干涉条纹的可见度与相干性（进阶）</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>条纹清不清楚，用"可见度"衡量——亮的地方够亮、暗的地方够黑，条纹就锐利。两束光强度越接近、相干性越好，可见度越高；只要有一束太强或光源太"杂"，暗纹就填不平，条纹发灰甚至消失。</div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      可见度（反衬度）$V=\dfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$，其中 $I_{max}=(\sqrt{I_1}+\sqrt{I_2})^2$、$I_{min}=(\sqrt{I_1}-\sqrt{I_2})^2$<br>
+      故 $V=\dfrac{2\sqrt{I_1I_2}}{I_1+I_2}$，$I_1=I_2$ 时 $V=1$（最清晰），任一束为零时 $V=0$<br>
+      <b>时间相干性：</b>相干长度 $L_c\approx\dfrac{\lambda^2}{\Delta\lambda}$，相干时间 $\tau_c=L_c/c$；最大允许光程差 $\Delta_{max}\sim L_c$<br>
+      <b>空间相干性：</b>光源线度 $b$、距离 $l$，可干涉的最大双缝间距 $d_{max}\approx\dfrac{\lambda l}{b}$
+    </div>
+
+    <div class="deep"><span class="dt">两类相干性各管什么</span>
+      <b>时间相干性</b>由光源<b>单色性</b>（谱宽 $\Delta\lambda$）决定：光程差太大时，不同波长的条纹彼此错开叠加，条纹被洗掉 → 白光只能在零光程差附近看到几条彩色纹。<br>
+      <b>空间相干性</b>由光源<b>几何尺寸</b>决定：扩展光源上不同点各自产生一套错位的条纹，叠加后互相填平 → 所以杨氏实验必须先加单缝限制光源宽度。<br>
+      激光在两方面都极好（$\Delta\lambda$ 极小、方向性极强），所以几乎"随便"都能看到干涉。
+    </div>
+
+    <div class="exam">① 给 $I_1,I_2$ 求可见度；② 由 $\Delta\lambda$ 求相干长度、判断某光程差下能否看到条纹；③ 解释白光干涉条纹少、杨氏实验为何加单缝；④ 判断提高条纹清晰度的方法。</div>
+    <div class="tip">$V$ 只取决于两束光的<b>强度比</b>，与总强度无关；把两束都调暗相同比例，$V$ 不变。想让暗纹真正黑，关键是让 $I_1\approx I_2$。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 13-8（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>两束相干光强分别为 $I_1=4I_0$、$I_2=I_0$。求 $I_{max}$、$I_{min}$ 与可见度 $V$；若要 $V=1$，$I_2$ 应调为多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$I_{max}=(\sqrt{4I_0}+\sqrt{I_0})^2=(3\sqrt{I_0})^2=9I_0$；$I_{min}=(2\sqrt{I_0}-\sqrt{I_0})^2=I_0$。</p>
+          <p>$V=\dfrac{9I_0-I_0}{9I_0+I_0}=0.8$（也等于 $\dfrac{2\sqrt4}{4+1}=\dfrac45=0.8$）。</p>
+          <p>$V=1$ 要求 $I_1=I_2$，即 $I_2=4I_0$（或把 $I_1$ 降到 $I_0$）。</p>
+          <p class="final">答案：$9I_0$、$I_0$、$V=0.8$；需 $I_2=4I_0$。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>白光中心波长 $550\ \mathrm{nm}$、谱宽 $\Delta\lambda\approx300\ \mathrm{nm}$，估算相干长度，并解释为什么用白光做双缝实验只能看到中央附近少数几条彩色条纹。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$L_c\approx\lambda^2/\Delta\lambda=(550\ \mathrm{nm})^2/300\ \mathrm{nm}\approx1.0\ \mu\mathrm m$，仅约两个波长。</p>
+          <p>因此只有 $|\delta|\lesssim L_c$（即 $k\lesssim2$）的级次才有各波长条纹近似重合、可见；更高次级中不同波长的明暗位置错开，非相干叠加成均匀白光。加上中央 $\delta=0$ 处所有波长都是亮的 ⇒ 中央白纹，两侧仅见几条内紫外红的彩色纹，再往外就一片白。</p>
+          <p class="final">答案：$L_c\approx1\ \mu$m；只零光程差附近少数级次可见。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章末自测 13 -->
+  <div class="selftest">
+    <h3>✅ 第 13 章 章末自测（4 题）</h3>
+    <p class="st-note">把「光程差」这一条主线串起来。</p>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 1</span></div>
+      <p>杨氏双缝 $d=0.30\ \mathrm{mm}$、$D=1.5\ \mathrm m$、$\lambda=600\ \mathrm{nm}$。屏上 $x=6.0\ \mathrm{mm}$ 处是第几级明纹还是暗纹？该处两束光的光程差与相位差各是多少？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$\delta=d x/D=0.30\times10^{-3}\times6.0\times10^{-3}/1.5=1.2\times10^{-6}\ \mathrm m=1200\ \mathrm{nm}=2\lambda$。</p>
+        <p>$\delta=2\lambda$ ⇒ <b>第 2 级明纹</b>；相位差 $\Delta\phi=\dfrac{2\pi\delta}{\lambda}=4\pi$。</p>
+        <p class="final">答案：第 2 级明纹；$\delta=1.2\ \mu$m，$\Delta\phi=4\pi$。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 2</span></div>
+      <p>空气中一厚度 $e=0.50\ \mu\mathrm m$、$n=1.40$ 的薄膜，白光垂直照射。求反射光中加强的可见波长（$400$–$760$ nm）。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$1|1.40|1$ 恰一个半波损失 ⇒ $\Delta=2ne+\lambda/2$，$2ne=2\times1.40\times500=1400$ nm。</p>
+        <p>加强：$1400+\lambda/2=k\lambda\Rightarrow\lambda=\dfrac{2800}{2k-1}$ nm。$k=3$：$\lambda=560$ nm（可见，黄绿）；$k=2$：$933$ nm（红外）；$k=4$：$400$ nm（边界紫外端）。</p>
+        <p class="final">答案：可见区加强波长约 $560$ nm（另有 400 nm 恰在边界）。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 3</span></div>
+      <p>空气劈尖夹角 $\theta=1.0\times10^{-4}\ \mathrm{rad}$，$\lambda=500\ \mathrm{nm}$。求：(1) 相邻暗纹间距；(2) 长 $L=2.0\ \mathrm{cm}$ 内共能看到多少条暗纹；(3) 若把上玻璃整体平行上抬 $0.25\ \mu\mathrm m$，条纹如何变化？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>(1) $l=\dfrac{\lambda}{2\theta}=\dfrac{500\times10^{-9}}{2\times10^{-4}}=2.5\times10^{-3}\ \mathrm m=2.5\ \mathrm{mm}$。</p>
+        <p>(2) $L=20\ \mathrm{mm}$ 含 $L/l=8$ 个条纹间隔 ⇒ 暗纹数 $=8+1=9$ 条（含棱边第 0 级）。</p>
+        <p>(3) 上抬 $\Delta h=250\ \mathrm{nm}=\lambda/2$，各处膜厚都增加一个 $\Delta e$，恰好等于相邻条纹的膜厚差 ⇒ 整组条纹向棱边平移<b>一个条纹间距</b>，间距与形状不变，视觉上"看不出变化"（因为平移整数条后图样重合）。若上抬 $\lambda/4$ 则明暗整体互换。</p>
+        <p class="final">答案：$l=2.5$ mm；约 9 条暗纹；上抬 $\lambda/2$ 使条纹平移一整条、图样不变。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 4</span></div>
+      <p>迈克尔逊干涉仪一臂长 $10.0\ \mathrm{cm}$ 的气室抽成真空后（原为 $n=1.00030$ 的空气），$\lambda=632.8\ \mathrm{nm}$，观察到条纹移动多少条？由此说明如何测气体折射率。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>光在气室中往返两次，抽气前后光程差变化 $\Delta L=2(n-1)l=2\times0.00030\times0.10=6.0\times10^{-5}\ \mathrm m$。</p>
+        <p>$N=\Delta L/\lambda=6.0\times10^{-5}/632.8\times10^{-9}=94.8\approx95$ 条。</p>
+        <p>反向用法：已知气室长度 $l$，数出条纹数 $N$ 即可得 $n=1+\dfrac{N\lambda}{2l}$，这就是干涉法测气体折射率（瑞利干涉仪）的原理。</p>
+        <p class="final">答案：约 95 条；$n=1+N\lambda/(2l)$。</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 第 14 章 光的衍射 ======================= -->
+<section class="chapter" id="ch14">
+  <div class="chap-head"><div class="chap-badge b4">14</div><h2>第十四章　光的衍射</h2></div>
+  <p class="chap-intro">本章主线：光遇到窄缝/小孔会绕进几何阴影区 → 惠更斯–菲涅耳原理给出定量工具 → 单缝衍射（半波带法，本章第一重点）→ 圆孔衍射与"望远镜能看多清" → 光栅衍射（多缝干涉 + 单缝衍射的双重调制）→ X 射线在晶体上的衍射。</p>
+
+  <div class="map">
+    <div class="mt">🗺 本章知识地图</div>
+    <div class="flow"><i>衍射现象</i>→<i>惠更斯–菲涅耳原理</i>→<b>半波带法</b>→<b>单缝 a sinφ = kλ 暗纹</b>→<i>中央明纹宽 2λ/a</i>→<i>圆孔 · 瑞利判据 θ=1.22λ/D</i>→<b>光栅 (a+b)sinφ=kλ</b>→<i>缺级 / 分辨本领</i>→<i>布拉格 2d sinθ=kλ</i></div>
+    <p>考试重心：① 单缝衍射暗纹/明纹条件与条纹宽度计算；② 中央明纹角宽度与线宽度；③ 光栅方程、最大级次、缺级；④ 瑞利判据与最小分辨距离。注意本章的<b>暗纹条件恰是整数倍波长</b>，与干涉的明纹条件"看起来一样"，最易混淆。</p>
+  </div>
+
+  <!-- 14-1 -->
+  <div class="kp" id="kp14-1">
+    <h3><span class="no">考点 14-1</span> 衍射现象与惠更斯–菲涅耳原理</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>光通过很窄的缝后不再只沿直线前进，而是散开并在屏上形成明暗条纹——这就是衍射。惠更斯–菲涅耳原理说：把缝里波面上的每一点都当成发子波的新波源，屏上任一点的光是<b>所有子波相干叠加</b>的结果；"相干叠加"四个字是它比第 12 章惠更斯原理多出来的关键。</div>
+
+    <div class="deep"><span class="dt">为什么"相干叠加"这么重要</span>
+      第 12 章的惠更斯原理只用子波包络定波前位置，不谈强度。菲涅耳补上了两条：① 子波有<b>振幅与相位</b>，且相位由各自光程决定；② 各子波<b>相干</b>，要按振幅（矢量）叠加再取模方得强度，并乘一个随倾角减小的倾斜因子 $K(\theta)$。<br>
+      于是屏上某点的光场是积分 $E(P)=\int_{\Sigma}K(\theta)\dfrac{A_0}{r}e^{i(kr-\omega t)}\,d\Sigma$。衍射条纹的明暗，本质上就是这个积分里各子波相位是否互相抵消——和第 12 章「N 个同频振动合成」的矢量多边形是同一套数学，只是把有限个矢量换成了连续积分。
+    </div>
+
+    <p><b>两类衍射（按光源/屏的距离分）：</b></p>
+    <ul>
+      <li><b>菲涅耳衍射（近场）</b>：光源或屏离障碍物<b>有限远</b>，入射/出射是球面波，波面曲率不能忽略，计算复杂。</li>
+      <li><b>夫琅禾费衍射（远场）</b>：光源与屏都等效在<b>无穷远</b>（实验室用两个透镜实现：第一个把光变成平行光垂直入射，第二个把同一方向的平行光会聚到焦平面上一点）。入射与出射都是平面波，计算大大简化——<b>本章所有定量公式都是夫琅禾费衍射</b>。</li>
+    </ul>
+
+    <div class="deep"><span class="dt">透镜在夫琅禾费装置里的作用</span>
+      透镜 $L_1$ 把点源放在其前焦面 ⇒ 出射平行光；透镜 $L_2$ 把沿衍射角 $\varphi$ 出射的平行光会聚到<b>后焦面</b>上一点 $P$，且 $x=f\tan\varphi\approx f\varphi$。<b>薄透镜的等光程性</b>（第 13 章）保证"同一 $\varphi$ 的所有子波到 $P$ 光程相等"，所以焦平面上某点的光强只由缝内各子波之间的相对相位决定。这就是为什么所有公式里出现焦距 $f$。</div>
+
+    <div class="exam">概念题：衍射与干涉的区别与联系；为什么说"干涉是有限束光的叠加、衍射是无限多子波的叠加"；夫琅禾费装置的透镜作用；为什么日常难见光的衍射（$\lambda\ll$ 障碍物尺寸，见 12-5）。</div>
+    <div class="tip"><b>干涉与衍射并非两种不同物理</b>：都是相干叠加。习惯上，"有限几束分立光"叫干涉，"同一波面上连续分布的子波"叫衍射；实际装置常两者同时存在（第 14-5 光栅就是"多缝干涉 × 单缝衍射"）。答题时别把两者对立起来。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 14-1（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>简答：(1) 干涉与衍射在物理本质上是否不同？(2) 实验室中如何实现夫琅禾费衍射条件？为什么单缝衍射实验要用两个透镜？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) 本质相同，都是相干波的振幅叠加。区别只是习惯分类：分立的有限束光之间叫干涉，同一波面连续子波之间叫衍射；本质上都是"相位决定强弱"。实际情况常同时发生（如双缝条纹被单缝衍射包络调制）。</p>
+          <p>(2) 用透镜 $L_1$ 使点源位于前焦面 → 平行光垂直入射单缝（等效光源在无穷远）；用透镜 $L_2$ 把各衍射方向的平行光会聚到后焦面（等效屏在无穷远）。两透镜把"无穷远"搬到实验室尺度内，且保证同一衍射角的子波等光程到达焦面点。</p>
+          <p class="final">答案：见上；两透镜分别等效"无穷远光源"与"无穷远屏"。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>单缝宽度 $a=0.10\ \mathrm{mm}$，$\lambda=500\ \mathrm{nm}$。估算中央明纹的衍射角范围，并说明为什么把缝宽增大到 $1.0\ \mathrm{mm}$ 后衍射现象几乎看不见。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>中央明纹角半宽 $\varphi_1\approx\lambda/a=500\times10^{-9}/1.0\times10^{-4}=5.0\times10^{-3}\ \mathrm{rad}\approx0.29^\circ$，全角宽约 $0.57^\circ$（在 $f=1$ m 的焦平面上中央亮纹宽约 $1.0$ cm，肉眼可见）。</p>
+          <p>$a=1.0$ mm 时 $\varphi_1\approx5\times10^{-4}$ rad，中央亮纹在 1 m 焦面上仅约 1 mm，且绝大部分能量集中在几何像内 ⇒ 看起来就是一条清晰的亮线（几何光学极限）。衍射仍存在，只是角宽度太小难以分辨。</p>
+          <p class="final">答案：约 $\pm5\times10^{-3}$ rad；缝宽增大 10 倍，衍射角缩小 10 倍，回到近直线传播。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-2 -->
+  <div class="kp" id="kp14-2">
+    <h3><span class="no">考点 14-2</span> 单缝夫琅禾费衍射：半波带法（本章第一重点）</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>沿衍射角 $\varphi$ 方向，缝的上边缘与下边缘出射的光相差一段路程 $a\sin\varphi$。把缝面按"每相差半个波长"切成一条条窄带（<b>半波带</b>），相邻两条带的子波恰好反相、两两抵消。所以：<b>能切成偶数条 ⇒ 全抵消 ⇒ 暗纹；剩奇数条 ⇒ 剩一条没被抵消 ⇒ 明纹</b>。</div>
+
+    <div class="deep"><span class="dt">半波带法完整推导</span>
+      设单缝宽 $a$，平行光垂直入射，考察与缝面法线成 $\varphi$ 的方向。缝两边缘到该方向远处（经透镜会聚到焦面）的光程差
+      $$\delta=a\sin\varphi.$$
+      把缝宽分成 $N=\dfrac{a\sin\varphi}{\lambda/2}$ 个等宽半波带，每个带贡献的振幅近似相等，相邻带对应点光程差恰为 $\lambda/2$ ⇒ 相位差 $\pi$ ⇒ 两两相消。<br>
+      <ul>
+        <li>$N=2k$（偶数）：全部成对抵消 ⇒ <b>暗纹</b>：$a\sin\varphi=\pm k\lambda\ (k=1,2,3,\dots)$</li>
+        <li>$N=2k+1$（奇数）：剩一条带的振幅 ⇒ <b>明纹（近似）</b>：$a\sin\varphi=\pm(2k+1)\dfrac{\lambda}{2}\ (k=1,2,\dots)$</li>
+        <li>$\varphi=0$：$N=0$，所有子波同相 ⇒ <b>中央明纹</b>（最亮、最宽）</li>
+      </ul>
+      <b>注意 $k$ 从 1 开始</b>：$k=0$ 对应 $\varphi=0$，那是中央明纹而不是暗纹。<br>
+      明纹条件是"近似"的：严格解要用光强公式求极值（见 14-3），次极大位置并不恰好在半波带奇数倍处，且亮度随级次迅速衰减（第 1、2、3 级次极大相对强度约 $4.7\%,\ 1.7\%,\ 0.8\%$）。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式（务必与干涉条件对照记）</span>
+      <b>暗纹</b> $a\sin\varphi=\pm k\lambda\quad(k=1,2,3,\dots)$；<b>明纹（近似）</b> $a\sin\varphi=\pm(2k+1)\dfrac{\lambda}{2}\quad(k=1,2,\dots)$<br>
+      <b>中央明纹角宽</b> $\Delta\varphi_0=\dfrac{2\lambda}{a}$（半角宽 $\lambda/a$）；<b>中央明纹线宽</b> $\Delta x_0=\dfrac{2f\lambda}{a}$<br>
+      <b>其它明纹（相邻暗纹间）宽度</b> $\Delta x=\dfrac{f\lambda}{a}$，即中央明纹是其它明纹的 <b>2 倍宽</b><br>
+      小角近似下第 $k$ 级暗纹位置 $x_k=\pm k\dfrac{f\lambda}{a}$（$x=f\tan\varphi\approx f\varphi$）
+    </div>
+
+    <div class="deep"><span class="dt">动态变化（选择题常客）</span>
+      $a$ 变小 ⇒ 条纹变宽、衍射更显著；$\lambda$ 变大 ⇒ 变宽；$f$ 变大 ⇒ 线宽变大（角宽不变）；缝沿自身平面平移 ⇒ <b>条纹不动</b>（因为各方向的光程差结构没变，透镜仍把同一 $\varphi$ 会聚到同一点）；把装置浸入水中 ⇒ $\lambda\to\lambda/n$，条纹变窄 $n$ 倍。
+    </div>
+
+    <div class="exam">① 求某级暗纹/明纹的衍射角或位置；② 求中央明纹宽度与其它明纹宽度；③ 缝宽变化、换波长、浸水等动态分析；④ 由条纹宽度反求缝宽 $a$；⑤ 与双缝干涉联立（双缝条纹被单缝包络调制 → 缺级，见 14-5）。</div>
+    <div class="tip"><b>本章最大的混淆点</b>：单缝衍射的<b>暗纹</b>条件是 $a\sin\varphi=k\lambda$（整数倍），而双缝干涉的<b>明纹</b>条件是 $\delta=k\lambda$。二者形式相同但角色相反！记法：衍射暗纹来自"偶数个半波带全抵消"；干涉明纹来自"两束同相加强"。做光栅题时两者同时出现，务必分清哪个是 $a$（缝宽）、哪个是 $d$（缝间距）。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 14-2（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$a=0.10\ \mathrm{mm}$，$\lambda=600\ \mathrm{nm}$，$f=1.0\ \mathrm m$。求：(1) 第 1 级暗纹的衍射角；(2) 中央明纹线宽度；(3) 第 2 级明纹（近似）的位置。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\sin\varphi_1=\lambda/a=600\times10^{-9}/1.0\times10^{-4}=6.0\times10^{-3}\Rightarrow\varphi_1\approx6.0\times10^{-3}\ \mathrm{rad}\approx0.34^\circ$。</p>
+          <p>(2) $\Delta x_0=2f\lambda/a=2\times1.0\times6.0\times10^{-3}=1.2\times10^{-2}\ \mathrm m=12\ \mathrm{mm}$。</p>
+          <p>(3) 第 2 级明纹 $a\sin\varphi=\dfrac{5\lambda}{2}\Rightarrow x_2\approx\dfrac{5f\lambda}{2a}=2.5\times6.0\times10^{-3}=15\ \mathrm{mm}$。其它明纹宽 $f\lambda/a=6.0$ mm，恰为中央明纹的一半 ✓。</p>
+          <p class="final">答案：$\varphi_1\approx0.006$ rad；中央宽 $12$ mm；第 2 级明纹约 $\pm15$ mm。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>单缝衍射中，测得屏上第 1 级与第 3 级暗纹间距为 $4.0\ \mathrm{mm}$，$f=0.50\ \mathrm m$、$\lambda=500\ \mathrm{nm}$。求缝宽 $a$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$x_k=k\dfrac{f\lambda}{a}$，故 $x_3-x_1=2\dfrac{f\lambda}{a}=4.0\ \mathrm{mm}$。</p>
+          <p>$a=\dfrac{2f\lambda}{4.0\times10^{-3}}=\dfrac{2\times0.50\times500\times10^{-9}}{4.0\times10^{-3}}=1.25\times10^{-4}\ \mathrm m=0.125\ \mathrm{mm}$。</p>
+          <p class="final">答案：$a=0.125$ mm。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>波长 $\lambda=546\ \mathrm{nm}$ 的单色光垂直入射单缝，已知中央明纹两侧第 1 级暗纹之间的线宽度为 $8.0\ \mathrm{mm}$，透镜焦距 $f=0.80\ \mathrm m$。求：(1) 缝宽；(2) 若把整个装置浸入 $n=1.33$ 的水中，中央明纹宽度变为多少？(3) 若把单缝在自身平面内平移 $2\ \mathrm{mm}$，条纹位置变不变？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\Delta x_0=\dfrac{2f\lambda}{a}\Rightarrow a=\dfrac{2f\lambda}{\Delta x_0}=\dfrac{2\times0.80\times546\times10^{-9}}{8.0\times10^{-3}}=1.092\times10^{-4}\ \mathrm m\approx0.109\ \mathrm{mm}$。</p>
+          <p>(2) $\lambda'=\lambda/n=410.5$ nm ⇒ $\Delta x_0'=\Delta x_0/n=8.0/1.33=6.0\ \mathrm{mm}$。</p>
+          <p>(3) <b>不变</b>。夫琅禾费衍射中透镜把同一衍射角 $\varphi$ 的平行光会聚到焦面固定位置，与缝的横向位置无关；平移只改变入射到透镜的光束位置，不改变各子波之间的相对光程差结构。</p>
+          <p class="final">答案：$a\approx0.109$ mm；入水后 $6.0$ mm；平移不改变条纹。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-3 -->
+  <div class="kp" id="kp14-3">
+    <h3><span class="no">考点 14-3</span> 单缝衍射的光强分布</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>把半波带的"定性两两抵消"做成连续积分，就得到单缝衍射的光强公式 $I=I_0\left(\dfrac{\sin\alpha}{\alpha}\right)^2$。它画出一条中央又高又宽的主峰、两边迅速衰减的小峰；中央明纹集中了约 90% 的光能量。</div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      $$I(\varphi)=I_0\left(\frac{\sin\alpha}{\alpha}\right)^2,\qquad \alpha=\frac{\pi a\sin\varphi}{\lambda}$$
+      $I_0$ 为中央（$\varphi=0$，用 $\lim_{\alpha\to0}\sin\alpha/\alpha=1$）光强。<br>
+      <b>极小（暗纹）</b>：$\alpha=\pm k\pi\Rightarrow a\sin\varphi=\pm k\lambda\ (k=1,2,\dots)$ —— 与半波带法完全一致<br>
+      <b>次极大</b>：由 $\tan\alpha=\alpha$ 解出 $\alpha\approx\pm1.43\pi,\ \pm2.46\pi,\ \pm3.47\pi\dots$，并不严格等于 $(2k+1)\pi/2$<br>
+      相对强度 $I_1/I_0\approx0.047$，$I_2/I_0\approx0.017$，$I_3/I_0\approx0.008$
+    </div>
+
+    <div class="deep"><span class="dt">为什么公式长这样</span>
+      把缝内每一点看作振幅相同的子波源，相邻位置 $y$ 与 $y+dy$ 的子波在 $\varphi$ 方向相位差 $d\phi=\dfrac{2\pi}{\lambda}\sin\varphi\,dy$。沿缝宽积分一个"旋转矢量弧"，合振幅
+      $$A(\varphi)=A_0\frac{\sin\alpha}{\alpha},\quad A_0\propto a,$$
+      取模平方即得光强。这与第 11 章「N 个等振幅、相邻相位差 $\delta$ 的振动合成 $A=A_0\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}$」取 $N\to\infty$ 的极限完全一致 —— <b>衍射本质上就是无穷多个子波的相干合成</b>，全书在这里闭环了。
+    </div>
+
+    <div class="exam">① 由 $I/I_0$ 求对应的 $\alpha$ 或衍射角；② 比较各次极大亮度（能量集中在中央）；③ 解释中央明纹宽度为其它明纹 2 倍（相邻极小间距 $\Delta\alpha=\pi$，中央跨 $-\pi\to+\pi$ 共 $2\pi$）；④ 判断半波带法明纹条件的近似性。</div>
+    <div class="tip">$(\sin\alpha/\alpha)^2$ 在 $\alpha=0$ 处取极限值 1，别把 $\alpha=0$ 当分母为零判成暗纹。另外"次极大不等于奇数半波带位置"是概念判断题的常见陷阱。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 14-3（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>单缝衍射中，求第 1 级次极大光强约为中央光强的百分之几？并说明中央明纹与其它明纹的宽度关系。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>第 1 级次极大 $\alpha\approx1.43\pi$，$I_1/I_0=\left(\dfrac{\sin1.43\pi}{1.43\pi}\right)^2\approx\left(\dfrac{-0.976}{4.49}\right)^2\approx0.047$，即约 <b>4.7%</b>。</p>
+          <p>中央明纹从 $\alpha=-\pi$ 到 $+\pi$，宽度 $2\pi$（$\alpha$ 单位）；其余明纹位于相邻极小之间，宽度 $\pi$ ⇒ 中央明纹是其它明纹的 <b>2 倍宽</b>。</p>
+          <p class="final">答案：约 $4.7\%$；中央明纹宽度为其它明纹的 2 倍。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>单缝衍射光强 $I=I_0(\sin\alpha/\alpha)^2$。求光强降为 $I_0/2$ 时对应的 $\alpha$ 的近似值（提示：数值求解 $\sin\alpha/\alpha=1/\sqrt2\approx0.707$，$\alpha$ 在 $0$ 与 $\pi$ 之间）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>需解 $\dfrac{\sin\alpha}{\alpha}=0.7071$。试 $\alpha=1.39$：$\sin1.39=0.9837$，$0.9837/1.39=0.7077$，非常接近。故 $\alpha\approx1.39\ \mathrm{rad}\approx0.443\pi$。</p>
+          <p>对应 $a\sin\varphi=\dfrac{\alpha\lambda}{\pi}\approx0.443\lambda$，即中央明纹内约 $44.3\%$ 半宽处光强减半（半高全宽 FWHM $\approx0.886\lambda/a$，略小于第一暗纹全宽 $2\lambda/a$）。</p>
+          <p class="final">答案：$\alpha\approx1.39$ rad；这也就是"中央峰半高宽"的常用近似来源。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-4 -->
+  <div class="kp" id="kp14-4">
+    <h3><span class="no">考点 14-4</span> 圆孔夫琅禾费衍射与光学仪器的分辨本领</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>光通过圆孔（比如望远镜的物镜）后不会聚成几何上的一个点，而是一个中央亮斑加一圈圈暗淡光环（<b>艾里斑</b>）。所以两个靠得很近的星点，各自的艾里斑会糊成一团。瑞利给出判据：<b>一个斑的中心刚好落在另一个斑的第一暗环上</b>时，就算刚能分辨。</div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      第一暗环（艾里斑边界）角半径：$\;\theta_1=1.22\dfrac{\lambda}{D}$（$D$ 为圆孔/物镜直径）<br>
+      焦面上艾里斑半径 $r=1.22\dfrac{f\lambda}{D}$；<b>瑞利判据最小分辨角</b> $\theta_{min}=1.22\dfrac{\lambda}{D}$<br>
+      <b>分辨本领</b> $R=\dfrac{1}{\theta_{min}}=\dfrac{D}{1.22\lambda}$；最小可分辨线距离 $\delta y=f\theta_{min}=1.22\dfrac{f\lambda}{D}$<br>
+      显微镜（数值孔径 $NA=n\sin u$）：$\delta y=\dfrac{0.61\lambda}{NA}$
+    </div>
+
+    <div class="deep"><span class="dt">1.22 这个数从哪来</span>
+      圆孔的衍射积分给出光强 $I=I_0\left[\dfrac{2J_1(\beta)}{\beta}\right]^2$，其中 $J_1$ 是一阶贝塞尔函数，$\beta=\dfrac{\pi D\sin\varphi}{\lambda}$。第一个零点在 $\beta=3.8317$，于是 $\sin\varphi_1=\dfrac{3.8317\lambda}{\pi D}=1.22\dfrac{\lambda}{D}$。<br>
+      对比单缝的 $\lambda/a$：圆孔多出因子 1.22（因为圆孔的二维积分）。<b>其余结论都照搬单缝逻辑</b>：孔径越大、波长越短 ⇒ 艾里斑越小 ⇒ 分辨本领越高。这也解释了两个工程事实：天文望远镜拼命做大口径；光刻机/显微镜用短波长（紫外、电子束）追求更高分辨率。
+    </div>
+
+    <div class="exam">① 求艾里斑半径或最小分辨角；② 求恰能分辨两点的最大距离/最小距离；③ 提高分辨本领的途径（增大 $D$、减小 $\lambda$）；④ 人眼、望远镜、显微镜的分辨率估算；⑤ 与"放大率"区分（放大率再高，若衍射极限不够也只是放大一团模糊）。</div>
+    <div class="tip">$\theta_{min}=1.22\lambda/D$ 里的 $\lambda$ 是<b>所用介质中的波长</b>；$D$ 是孔径<b>直径</b>不是半径。另外"能分辨"是<b>几何分辨极限</b>，与探测器像素、像差等因素无关，别把放大倍数与分辨本领混为一谈。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 14-4（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>望远镜物镜直径 $D=5.0\ \mathrm m$，取 $\lambda=550\ \mathrm{nm}$。求最小分辨角（弧度与角秒），并求在 $f=20\ \mathrm m$ 焦面上艾里斑半径。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\theta_{min}=1.22\times550\times10^{-9}/5.0=1.342\times10^{-7}\ \mathrm{rad}$。换算角秒：$1\ \mathrm{rad}=206265''$，故 $\theta\approx1.342\times10^{-7}\times206265=0.0277''$。</p>
+          <p>$r=f\theta=20\times1.342\times10^{-7}=2.68\times10^{-6}\ \mathrm m=2.68\ \mu\mathrm m$（也即 $1.22f\lambda/D$）。</p>
+          <p class="final">答案：$1.34\times10^{-7}$ rad $\approx0.028''$；艾里斑半径约 $2.7\ \mu$m。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>人眼瞳孔直径约 $D=3.0\ \mathrm{mm}$，$\lambda=550\ \mathrm{nm}$。求人眼最小分辨角；在明视距离 $L=25\ \mathrm{cm}$ 处，恰能分辨的两点最小间距是多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\theta_{min}=1.22\times550\times10^{-9}/3.0\times10^{-3}=2.24\times10^{-4}\ \mathrm{rad}\approx0.013^\circ\approx46''$（约 0.77 角分，与实测人眼约 1′ 很接近）。</p>
+          <p>$\delta y=L\theta_{min}=0.25\times2.24\times10^{-4}=5.6\times10^{-5}\ \mathrm m=0.056\ \mathrm{mm}\approx0.06\ \mathrm{mm}$。</p>
+          <p class="final">答案：$\approx2.2\times10^{-4}$ rad；25 cm 处约 $0.06$ mm。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>两颗角间距为 $1.0\times10^{-7}\ \mathrm{rad}$ 的双星，用 $\lambda=550\ \mathrm{nm}$ 观测。至少要多大口径的望远镜才能分辨？若改用 $\lambda=400\ \mathrm{nm}$ 的蓝光，所需口径变为多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>要求 $\theta_{min}\le1.0\times10^{-7}$ ⇒ $D\ge\dfrac{1.22\lambda}{\theta}=\dfrac{1.22\times550\times10^{-9}}{1.0\times10^{-7}}=6.71\ \mathrm m$。</p>
+          <p>$\lambda=400$ nm：$D\ge1.22\times400\times10^{-9}/1.0\times10^{-7}=4.88\ \mathrm m$。</p>
+          <p class="why">口径与波长成正比地 trade-off：波长缩短 27%，所需口径也缩小 27%。这就是天文观测常用较短波段、以及光刻从 DUV 走向 EUV 的物理动因。</p>
+          <p class="final">答案：$\lambda=550$ nm 需 $\ge6.7$ m；$\lambda=400$ nm 需 $\ge4.9$ m。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-5 -->
+  <div class="kp" id="kp14-5">
+    <h3><span class="no">考点 14-5</span> 光栅衍射：主极大、缺级与光栅光谱</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>光栅是成千上万条等宽、等间距的平行狭缝。总光强 =「<b>多缝干涉</b>」的又尖又亮的主极大 × 「<b>单缝衍射</b>」的宽包络。主极大位置由光栅方程 $(a+b)\sin\varphi=k\lambda$ 决定；若某个主极大恰好落在单缝衍射的暗纹上，它就"消失"了，叫<b>缺级</b>。</div>
+
+    <div class="deep"><span class="dt">两个因子相乘（本章最需要建立的图像）</span>
+      设透光缝宽 $a$、不透光部分宽 $b$，<b>光栅常数</b> $d=a+b$（相邻两缝中心距），缝数 $N$。光强
+      $$I(\varphi)=I_0\underbrace{\left(\frac{\sin\alpha}{\alpha}\right)^2}_{\text{单缝衍射包络}}\cdot\underbrace{\left(\frac{\sin N\beta}{\sin\beta}\right)^2}_{\text{多缝干涉因子}},$$
+      其中 $\alpha=\dfrac{\pi a\sin\varphi}{\lambda}$，$\beta=\dfrac{\pi d\sin\varphi}{\lambda}$。<br>
+      <b>多缝干涉因子</b>在 $\beta=k\pi$ 时取极限 $N^2$ ⇒ 极强的<b>主极大</b>：$d\sin\varphi=k\lambda$；两相邻主极大之间还有 $N-2$ 个次极大和 $N-1$ 个极小，但都很弱。$N$ 越大主极大越尖锐（宽度 $\propto1/N$），这就是光栅能精确分光的原因。<br>
+      <b>单缝包络</b>在 $a\sin\varphi=k'\lambda$ 处为零，会把落在那里的主极大整个抹掉 ⇒ 缺级。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      <b>光栅方程（主极大）</b>：$d\sin\varphi=\pm k\lambda,\quad d=a+b,\ k=0,1,2,\dots$<br>
+      <b>最大级次</b>：$|\sin\varphi|\le1\Rightarrow k_{max}=\left\lfloor\dfrac{d}{\lambda}\right\rfloor$（若 $d/\lambda$ 恰为整数，该级在 $90^\circ$ 处实际看不见，取 $k_{max}=d/\lambda-1$）<br>
+      <b>缺级条件</b>：$\dfrac{d}{a}=\dfrac{k}{k'}$（整数比）⇒ $k=\dfrac{d}{a}k'$ 级缺失（$k'=1,2,\dots$）。例 $d=2a$ 时缺 $2,4,6\dots$ 级<br>
+      <b>光栅分辨本领</b>：$R=\dfrac{\lambda}{\Delta\lambda}=kN$（$N$ 为被照明的总缝数）；<b>角色散率</b> $D_\theta=\dfrac{d\varphi}{d\lambda}=\dfrac{k}{d\cos\varphi}$<br>
+      光栅常数与线数：$d=\dfrac{1}{n}$（$n$ 为每单位长度刻线数，如 500 线/mm ⇒ $d=2\ \mu$m）
+    </div>
+
+    <div class="deep"><span class="dt">光栅光谱与干涉级次重叠</span>
+      除 $k=0$ 外，$\sin\varphi\propto k\lambda$ ⇒ 不同波长的同一级主极大展开成光谱（<b>光栅光谱</b>），且级次越高散得越开。$\lambda$ 越大偏角越大 ⇒ 同一级内<b>红在外、紫在内</b>（与棱镜色散相反，棱镜是紫偏折大）。高级次光谱会与低级次重叠（如 2 级红与 3 级紫，见 13-3 同款判据）。<br>
+      白光入射时 $k=0$ 为白色中央线，两侧对称排布一级、二级…彩色光谱。
+    </div>
+
+    <div class="exam">① 由刻线数求 $d$ 再求各级衍射角；② 求最多能看到几级、共几条谱线；③ 判断缺级（给 $a,b$）；④ 光谱重叠判断；⑤ 光栅分辨本领 $R=kN$ 与可分辨最小波长差；⑥ 斜入射时光栅方程改为 $d(\sin i\pm\sin\varphi)=k\lambda$。</div>
+    <div class="tip">三个"间距"符号要分清：$a$ = 缝宽（管单缝衍射与缺级），$b$ = 不透光宽，$d=a+b$ = 光栅常数（管主极大位置）。另外光栅方程 $d\sin\varphi=k\lambda$ 是<b>明纹</b>条件，与单缝衍射 $a\sin\varphi=k\lambda$ 是<b>暗纹</b>条件形式相同、意义相反——缺级正是这两条式子"撞车"的结果。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 14-5（3 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>每毫米 500 条刻线的光栅，$\lambda=589\ \mathrm{nm}$ 垂直入射。求：(1) 光栅常数；(2) 第 1、2 级主极大的衍射角；(3) 最多能看到第几级、共几条谱线。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $d=1/500\ \mathrm{mm}=2.0\times10^{-3}\ \mathrm{mm}=2.0\ \mu\mathrm m$。</p>
+          <p>(2) $\sin\varphi_1=589\ \mathrm{nm}/2.0\ \mu\mathrm m=0.2945\Rightarrow\varphi_1=17.1^\circ$；$\sin\varphi_2=0.589\Rightarrow\varphi_2=36.1^\circ$。</p>
+          <p>(3) $k_{max}=\left\lfloor d/\lambda\right\rfloor=\lfloor2.0/0.589\rfloor=3$（$\sin\varphi_3=0.8835\Rightarrow62.0^\circ$，可见）。故可见 $k=0,\pm1,\pm2,\pm3$ 共 $2\times3+1=7$ 条谱线。</p>
+          <p class="final">答案：$d=2.0\ \mu$m；$17.1^\circ$、$36.1^\circ$；最高 3 级，共 7 条。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>光栅缝宽 $a=1.0\ \mu\mathrm m$、不透光宽 $b=2.0\ \mu\mathrm m$，$\lambda=600\ \mathrm{nm}$。求：(1) 光栅常数与实际能出现的主极大级次；(2) 哪些级次缺级；(3) 屏上实际能看到哪些级。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $d=a+b=3.0\ \mu\mathrm m$，$k_{max}=\lfloor3.0/0.60\rfloor=5$（$\sin\varphi_5=1.0$，恰在 $90^\circ$，实际观察不到，故有效最高为 4 级）。</p>
+          <p>(2) $\dfrac{d}{a}=\dfrac{3.0}{1.0}=3$ ⇒ 缺级 $k=\dfrac{d}{a}k'=3,6,9,\dots$ 级。即第 3 级缺失（因为该方向恰是单缝衍射第 1 级暗纹：$a\sin\varphi=1.0\ \mu\mathrm m\times(3\times0.6/3.0)$… 验证：$\sin\varphi_3=3\times0.6/3.0=0.6$，$a\sin\varphi_3=1.0\times0.6=0.6\ \mu\mathrm m=\lambda$ ⇒ 单缝第 1 级暗纹 ✓）。</p>
+          <p>(3) 可见 $k=0,\pm1,\pm2,\pm4$（$\pm3$ 缺级，$\pm5$ 在 $90^\circ$ 不可见），共 7 条。</p>
+          <p class="final">答案：$d=3.0\ \mu$m，有效最高 4 级；缺 $\pm3$ 级；实际见 $0,\pm1,\pm2,\pm4$。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>光栅宽 $W=3.0\ \mathrm{cm}$、每毫米 600 条刻线，$\lambda=589.0\ \mathrm{nm}$。求第 2 级光谱的分辨本领 $R$，以及在第 2 级恰能分辨的最小波长差 $\Delta\lambda$；并判断能否分辨钠黄双线（$589.0$ 与 $589.6$ nm）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>总缝数 $N=W\times600\ \mathrm{mm^{-1}}=30\ \mathrm{mm}\times600=1.8\times10^4$。</p>
+          <p>$R=kN=2\times1.8\times10^4=3.6\times10^4$。</p>
+          <p>$\Delta\lambda=\lambda/R=589.0\ \mathrm{nm}/3.6\times10^4=0.0164\ \mathrm{nm}$。</p>
+          <p>钠双线间隔 $0.6\ \mathrm{nm}\gg0.016\ \mathrm{nm}$ ⇒ <b>完全能分辨</b>（且第 1 级 $R=1.8\times10^4$、$\Delta\lambda=0.033$ nm 也绰绰有余）。</p>
+          <p class="final">答案：$R=3.6\times10^4$，$\Delta\lambda\approx0.016$ nm；钠双线可清晰分辨。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-6 -->
+  <div class="kp" id="kp14-6">
+    <h3><span class="no">考点 14-6</span> 晶体对 X 射线的衍射：布拉格公式</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>X 射线波长和晶体里原子间距差不多（都是 $0.1\ \mathrm{nm}$ 量级），所以晶体天然就是 X 射线的"三维光栅"。把晶面看成一层层半透反射镜，相邻两层反射光的光程差是 $2d\sin\theta$；等于整数个波长时就出现强的衍射峰——这就是布拉格公式。</div>
+
+    <div class="formula"><span class="ft">核心公式（注意 $\theta$ 是掠射角，不是入射角）</span>
+      $$2d\sin\theta=k\lambda,\qquad k=1,2,3,\dots$$
+      $d$ = 相邻晶面间距；$\theta$ = 入射线（或反射线）<b>与晶面</b>的夹角（掠射角，Bragg angle），与通常说的"入射角（相对法线）"互余；$k$ 为衍射级次。<br>
+      最大级次 $k_{max}=\left\lfloor\dfrac{2d}{\lambda}\right\rfloor$；已知 $\lambda$ 与 $\theta$ 可测晶面间距 $d=\dfrac{k\lambda}{2\sin\theta}$。
+    </div>
+
+    <div class="deep"><span class="dt">公式怎么来的</span>
+      相邻两个平行晶面上、处于同一"散射列"的原子，其散射光在镜面反射方向上的光程差由几何给出 $\Delta=2d\sin\theta$（一束多走了"下去再上来"的两段 $d\sin\theta$）。只有该方向满足相长干涉才出现亮斑/亮峰。<br>
+      <b>与可见光光栅的差别</b>：① X 射线穿透深，是<b>三维</b>多晶面参与（劳厄斑点 / 德拜粉末环），不是平面二维光栅；② $\theta$ 定义在晶面上，最小值可以到很小；③ 只有特定 $\theta$（布拉格角）才有峰，转动晶体或改变波长来"扫"出各级衍射。<br>
+      历史与用途：劳厄（1912）证实 X 射线是电磁波、布拉格父子测定 NaCl 等晶体结构，DNA 双螺旋（Photo 51）也来自 X 射线衍射图。
+    </div>
+
+    <div class="exam">① 给 $d,\theta,k$ 求 $\lambda$ 或给 $\lambda,\theta$ 求 $d$；② 求可出现的最大级次与衍射角；③ 与可见光光栅方程对比（$\sin\theta$ 前的因子 2 与 $\theta$ 定义差异）；④ 概念：为什么可见光不能用晶体做衍射光栅（$\lambda\gg d$，$\sin\theta&gt;1$ 无解）。</div>
+    <div class="tip">最容易错的是 $\theta$ 的定义：布拉格公式里的 $\theta$ 是<b>与晶面的夹角</b>；若题目给的是与法线的入射角 $i$，要用 $\theta=90^\circ-i$。另外光程差是 $2d\sin\theta$ 有个因子 2，别写成 $d\sin\theta$。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 14-6（2 题）</div>
+      <div class="qitem"><div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>晶面间距 $d=0.282\ \mathrm{nm}$（NaCl），用 $\lambda=0.154\ \mathrm{nm}$ 的 Cu Kα X 射线照射。求第 1、2 级布拉格角，并求最大级次。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\sin\theta_1=\dfrac{k\lambda}{2d}=\dfrac{0.154}{0.564}=0.273\Rightarrow\theta_1=15.8^\circ$。</p>
+          <p>$\sin\theta_2=\dfrac{2\times0.154}{0.564}=0.546\Rightarrow\theta_2=33.1^\circ$。</p>
+          <p>$k_{max}=\left\lfloor\dfrac{2d}{\lambda}\right\rfloor=\left\lfloor\dfrac{0.564}{0.154}\right\rfloor=3$（$\sin\theta_3=0.819\Rightarrow55.0^\circ$）。</p>
+          <p class="final">答案：$\theta_1\approx15.8^\circ$、$\theta_2\approx33.1^\circ$；最大 3 级。</p>
+        </div></details>
+      </div>
+      <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>用 $\lambda=0.100\ \mathrm{nm}$ 的 X 射线在某晶体上测得第 1 级布拉格角为 $\theta=20.0^\circ$。求晶面间距；若改用可见光 $\lambda=500\ \mathrm{nm}$ 照射同一晶体，能否得到衍射极大？为什么？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$d=\dfrac{k\lambda}{2\sin\theta}=\dfrac{0.100}{2\times\sin20^\circ}=\dfrac{0.100}{2\times0.342}=0.146\ \mathrm{nm}$。</p>
+          <p>可见光：$\sin\theta_1=\dfrac{500}{2\times0.146}=1712\gg1$，<b>无解</b>。物理原因：$\lambda\gg d$ 时相邻晶面的最大光程差 $2d$ 远小于一个波长，永远无法凑够整数倍 ⇒ 不出现布拉格峰。要让晶体成为"光栅"，波长必须与晶面间距同量级（这正是为什么必须用 X 射线）。</p>
+          <p class="final">答案：$d\approx0.146$ nm；可见光 $\sin\theta&gt;1$，不能产生衍射极大。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章末自测 14 -->
+  <div class="selftest">
+    <h3>✅ 第 14 章 章末自测（4 题）</h3>
+    <p class="st-note">把「干涉明纹 $k\lambda$」与「衍射暗纹 $k\lambda$」放在一起，专门练分辨能力。</p>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 1</span></div>
+      <p>单缝宽 $a=0.20\ \mathrm{mm}$、$f=1.0\ \mathrm m$、$\lambda=632.8\ \mathrm{nm}$。求中央明纹宽度、第 1 与第 2 级暗纹间距；若缝宽减半，中央明纹宽度变为多少？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$\Delta x_0=\dfrac{2f\lambda}{a}=\dfrac{2\times1.0\times632.8\times10^{-9}}{2.0\times10^{-4}}=6.328\times10^{-3}\ \mathrm m=6.33\ \mathrm{mm}$。</p>
+        <p>$x_k=k\dfrac{f\lambda}{a}$ ⇒ $x_2-x_1=\dfrac{f\lambda}{a}=3.16\ \mathrm{mm}$（恰为中央明纹的一半）。</p>
+        <p>$a$ 减半 ⇒ $\Delta x_0$ 加倍为 $12.7\ \mathrm{mm}$。</p>
+        <p class="final">答案：6.33 mm；3.16 mm；缝宽减半后 12.7 mm。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 2</span></div>
+      <p>双缝干涉装置中，缝宽 $a=0.020\ \mathrm{mm}$、缝中心距 $d=0.080\ \mathrm{mm}$，$\lambda=500\ \mathrm{nm}$。问：在单缝衍射中央明纹范围内，能看到几条双缝干涉主极大？哪些干涉级次缺失？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>单缝衍射第 1 级暗纹：$a\sin\varphi=\lambda$。双缝干涉主极大：$d\sin\varphi=k\lambda$。两者相除得缺级条件 $k=\dfrac{d}{a}=\dfrac{0.080}{0.020}=4$，即 $k=\pm4,\pm8,\dots$ 缺级。</p>
+        <p>单缝中央明纹范围 $|\sin\varphi|&lt;\lambda/a=0.025$；干涉级次满足 $|k|=d|\sin\varphi|/\lambda&lt;d/a=4$，即 $k=0,\pm1,\pm2,\pm3$ 共 <b>7 条</b>主极大（$\pm4$ 恰落在单缝第 1 级暗纹上，消失）。</p>
+        <p class="final">答案：中央包络内 7 条主极大；缺 $\pm4,\pm8\dots$ 级。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 3</span></div>
+      <p>一台口径 $D=2.0\ \mathrm m$ 的望远镜，$\lambda=550\ \mathrm{nm}$。求最小分辨角；若用它观察月球（距离 $3.8\times10^{8}\ \mathrm m$）上两个环形山，能分辨的最小间距是多少？改用口径 $D'=8.0\ \mathrm m$ 后提高多少倍？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$\theta_{min}=1.22\dfrac{\lambda}{D}=\dfrac{1.22\times550\times10^{-9}}{2.0}=3.355\times10^{-7}\ \mathrm{rad}\approx0.069''$。</p>
+        <p>月面最小可分辨距离 $\delta y=L\theta_{min}=3.8\times10^{8}\times3.355\times10^{-7}=127.5\ \mathrm m$。</p>
+        <p>$D$ 变 4 倍 ⇒ $\theta_{min}$ 变 $1/4$、分辨本领变 4 倍，最小间距降为约 $32\ \mathrm m$。</p>
+        <p class="final">答案：$3.36\times10^{-7}$ rad；月面约 $128$ m；8 m 口径提高 4 倍（约 32 m）。</p>
+      </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 4</span></div>
+      <p>每毫米 400 线的光栅，$a=1.0\ \mu\mathrm m$、$\lambda=500\ \mathrm{nm}$ 垂直入射。求：(1) 光栅常数与最高可见级次；(2) 缺级情况；(3) 第 2 级红光（$700$ nm）与第 3 级紫光（$400$ nm）是否在同一衍射角重叠？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>(1) $d=1/400\ \mathrm{mm}=2.5\ \mu\mathrm m$。$k_{max}=\lfloor2.5/0.5\rfloor=5$，但 $\sin\varphi_5=5\times0.5/2.5=1.0$ 恰在 $90^\circ$，实际不可见 ⇒ 有效最高 4 级。</p>
+        <p>(2) $d/a=2.5/1.0=2.5$，缺级条件 $k=2.5k'$ 要求 $k$ 为整数 ⇒ $k'=2$ 给 $k=5$（已在 $90^\circ$）、$k'=4$ 给 $k=10$（超范围）⇒ 在可见级次 $0,\pm1,\pm2,\pm3,\pm4$ 内<b>无缺级</b>。</p>
+        <p>(3) 第 2 级红：$\sin\varphi=\dfrac{2\times0.70}{2.5}=0.56$；第 3 级紫：$\sin\varphi=\dfrac{3\times0.40}{2.5}=0.48$。不相等 ⇒ <b>不重叠</b>（该光栅 2 级红与 3 级紫分开）。一般重叠判据是 $k_1\lambda_1=k_2\lambda_2$。</p>
+        <p class="final">答案：$d=2.5\ \mu$m，有效最高 4 级；可见范围内无缺级；两谱线不重叠。</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 公式速查 ======================= -->
+<section class="chapter" id="summary">
+  <div class="chap-head"><div class="chap-badge b1">∑</div><h2>全章公式速查表</h2></div>
+
+  <div class="kp">
+    <h3>第 11 章 · 振动</h3>
+    <table class="sumtable">
+      <tr><th>主题</th><th>公式 / 结论</th></tr>
+      <tr><td>判据</td><td>$F=-kx$ ⇔ $\ddot x+\omega^2x=0$ ⇔ $x=A\cos(\omega t+\varphi)$；$a=-\omega^2x$</td></tr>
+      <tr><td>基本量</td><td>$v=-A\omega\sin(\omega t+\varphi)$，$a_{max}=A\omega^2$，$\omega=2\pi/T=2\pi\nu$</td></tr>
+      <tr><td>弹簧 / 单摆</td><td>$\omega=\sqrt{k/m}$，$T=2\pi\sqrt{m/k}$；$\omega=\sqrt{g/l}$，$T=2\pi\sqrt{l/g}$</td></tr>
+      <tr><td>定解</td><td>$A=\sqrt{x_0^2+v_0^2/\omega^2}$，$\tan\varphi=-v_0/(\omega x_0)$（象限由符号定）</td></tr>
+      <tr><td>旋转矢量</td><td>$\Delta t=\Delta\phi/\omega$；平衡→$A/2$：$T/12$；$A/2$→$A$：$T/6$</td></tr>
+      <tr><td>能量</td><td>$E=\frac12kA^2=\frac12m\omega^2A^2$；$\overline{E_k}=\overline{E_p}=\frac14kA^2$；$|v|=\omega\sqrt{A^2-x^2}$</td></tr>
+      <tr><td>合成</td><td>$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi}$；$\Delta\varphi=2k\pi$ 加强、$(2k+1)\pi$ 减弱</td></tr>
+      <tr><td>垂直合成</td><td>$\frac{x^2}{A_1^2}+\frac{y^2}{A_2^2}-\frac{2xy}{A_1A_2}\cos\delta=\sin^2\delta$；$\delta=\pm\pi/2$ 且 $A_1=A_2$ ⇒ 圆</td></tr>
+      <tr><td>阻尼 / 共振</td><td>$A=A_0e^{-\beta t}$，$\omega=\sqrt{\omega_0^2-\beta^2}$，$Q=\omega_0/(2\beta)$；$\omega_r\approx\omega_0$</td></tr>
+    </table>
+
+    <h3>第 12 章 · 波动</h3>
+    <table class="sumtable">
+      <tr><th>主题</th><th>公式 / 结论</th></tr>
+      <tr><td>基本关系</td><td>$u=\lambda/T=\lambda\nu=\omega/k$；$k=2\pi/\lambda$；弦 $u=\sqrt{F_T/\mu}$，流体声速 $u=\sqrt{K/\rho}$</td></tr>
+      <tr><td>波动方程</td><td>$+x$：$y=A\cos[\omega(t-x/u)+\varphi]=A\cos(\omega t-kx+\varphi)$；$-x$ 改 $+kx$</td></tr>
+      <tr><td>波动微分方程</td><td>$\dfrac{\partial^2y}{\partial x^2}=\dfrac{1}{u^2}\dfrac{\partial^2y}{\partial t^2}$；两点相位差 $\Delta\phi=2\pi\Delta x/\lambda$</td></tr>
+      <tr><td>能量与强度</td><td>$\overline w=\frac12\rho A^2\omega^2$，$I=\frac12\rho u\omega^2A^2$；球面波 $I\propto1/r^2$、$A\propto1/r$；$L=10\lg(I/I_0)$ dB</td></tr>
+      <tr><td>折射</td><td>$\sin i/\sin r=u_1/u_2=n_1/n_2$；衍射明显条件 $d\lesssim\lambda$</td></tr>
+      <tr><td>干涉</td><td>$\delta=\pm k\lambda$ 加强、$\pm(2k+1)\lambda/2$ 减弱（两源同相）；反相则条件对调</td></tr>
+      <tr><td>驻波</td><td>$y=2A\cos kx\cos\omega t$；波腹 $x=k\lambda/2$、波节 $x=(2k+1)\lambda/4$；$L=n\lambda/2$</td></tr>
+      <tr><td>半波损失</td><td>疏→密反射相位突变 $\pi$（界面为波节）；密→疏无（界面为波腹）</td></tr>
+      <tr><td>多普勒</td><td>$\nu'=\dfrac{u\pm v_O}{u\mp v_S}\nu$；反射式 $\nu_r=\dfrac{u+v}{u-v}\nu\approx\nu(1+2v/u)$</td></tr>
+    </table>
+
+    <h3>第 13 章 · 光的干涉</h3>
+    <table class="sumtable">
+      <tr><th>主题</th><th>公式 / 结论</th></tr>
+      <tr><td>光程</td><td>$L=nr$，$\Delta=L_2-L_1$，$\delta=\dfrac{2\pi}{\lambda}\Delta$；薄透镜等光程</td></tr>
+      <tr><td>明暗判据</td><td>$\Delta=\pm k\lambda$ 明；$\Delta=\pm(2k+1)\lambda/2$ 暗；半波损失：疏→密反射加 $\lambda/2$（仅看次数奇偶）</td></tr>
+      <tr><td>杨氏双缝</td><td>$\delta=dx/D$；$x_k=kD\lambda/d$；$\Delta x=\dfrac{D\lambda}{d}$；$I=4I_0\cos^2\dfrac{\pi dx}{D\lambda}$</td></tr>
+      <tr><td>薄膜（等倾）</td><td>$\Delta=2n_2e\cos r\ (+\lambda/2)$；垂直 $2n_2e\ (+\lambda/2)$；反射透射互补</td></tr>
+      <tr><td>增透 / 增反</td><td>增透最薄 $e=\lambda/(4n_2)$（$n_1&lt;n_2&lt;n_3$）；增反 $e=\lambda/(2n_2)$ 或高折射率膜 $\lambda/(4n_2)$</td></tr>
+      <tr><td>劈尖</td><td>$\Delta=2e+\lambda/2$；$\Delta e=\lambda/2n$；$l=\dfrac{\lambda}{2n\theta}$；$d=L\lambda/(2l)$；棱边为暗纹</td></tr>
+      <tr><td>牛顿环</td><td>暗环 $r_k=\sqrt{kR\lambda/n}$；明环 $r_k=\sqrt{(k-\frac12)R\lambda/n}$；$R=\dfrac{D_{k+m}^2-D_k^2}{4m\lambda/n}$</td></tr>
+      <tr><td>迈克尔逊</td><td>$d=N\lambda/2$；插片 $2(n-1)e=N\lambda$；$\Delta=2d\cos i$；$d$ 增大 ⇒ 中心冒环外扩</td></tr>
+      <tr><td>可见度</td><td>$V=\dfrac{2\sqrt{I_1I_2}}{I_1+I_2}$；$L_c\approx\lambda^2/\Delta\lambda$；$d_{max}\approx\lambda l/b$</td></tr>
+    </table>
+
+    <h3>第 14 章 · 光的衍射</h3>
+    <table class="sumtable">
+      <tr><th>主题</th><th>公式 / 结论</th></tr>
+      <tr><td>单缝暗纹</td><td>$a\sin\varphi=\pm k\lambda\ (k=1,2,\dots)$；明纹（近似）$a\sin\varphi=\pm(2k+1)\lambda/2$</td></tr>
+      <tr><td>条纹宽度</td><td>中央角宽 $2\lambda/a$、线宽 $\Delta x_0=\dfrac{2f\lambda}{a}$；其它明纹宽 $\dfrac{f\lambda}{a}$（中央的 1/2）</td></tr>
+      <tr><td>光强分布</td><td>$I=I_0\left(\dfrac{\sin\alpha}{\alpha}\right)^2$，$\alpha=\dfrac{\pi a\sin\varphi}{\lambda}$；次极大 $\tan\alpha=\alpha$，$I_1/I_0\approx4.7\%$</td></tr>
+      <tr><td>圆孔 / 瑞利</td><td>$\theta_1=1.22\dfrac{\lambda}{D}$；$\theta_{min}=1.22\dfrac{\lambda}{D}$；$R=\dfrac{D}{1.22\lambda}$；显微镜 $\delta y=\dfrac{0.61\lambda}{NA}$</td></tr>
+      <tr><td>光栅</td><td>$d=a+b$；主极大 $d\sin\varphi=\pm k\lambda$；$k_{max}=\lfloor d/\lambda\rfloor$；$d=\dfrac{1}{\text{线数}}$</td></tr>
+      <tr><td>缺级 / 分辨</td><td>缺级 $k=\dfrac{d}{a}k'$；$R=\dfrac{\lambda}{\Delta\lambda}=kN$；角色散 $D_\theta=\dfrac{k}{d\cos\varphi}$</td></tr>
+      <tr><td>光栅光强</td><td>$I=I_0\left(\dfrac{\sin\alpha}{\alpha}\right)^2\left(\dfrac{\sin N\beta}{\sin\beta}\right)^2$，$\beta=\dfrac{\pi d\sin\varphi}{\lambda}$</td></tr>
+      <tr><td>布拉格</td><td>$2d\sin\theta=k\lambda$（$\theta$ 为掠射角）；$k_{max}=\lfloor2d/\lambda\rfloor$</td></tr>
+    </table>
+
+    <div class="tip" style="margin-top:16px">全书最容易混的一组：<b>干涉明纹 $\delta=k\lambda$</b> ⇔ <b>衍射暗纹 $a\sin\varphi=k\lambda$</b>；<b>光栅主极大 $d\sin\varphi=k\lambda$</b> 与 <b>单缝暗纹 $a\sin\varphi=k'\lambda$</b> 相撞 ⇒ 缺级 $k=(d/a)k'$。把"谁在加强、谁在抵消"想清楚，就不会记反。</div>
+  </div>
+</section>
+
+</main>
+
+<button class="backtop" id="backtop" title="回到顶部">↑</button>
+<footer>
+  依据高等教育出版社《大学物理学（第二版）》下册第 11–14 章整理 · 仅供学习参考，公式与数据请以教材为准<br>
+  MorGlory 的电子笔记 · <a href="index.html" style="color:var(--brand)">返回首页</a>
+</footer>
+
+<script>
+(function(){
+  var answers = Array.prototype.slice.call(document.querySelectorAll('details.answer'));
+  var cnt = document.getElementById('qcount');
+  if(cnt) cnt.textContent = '共 ' + answers.length + ' 道习题 · 答案默认折叠';
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.addEventListener('click', function(){ answers.forEach(function(d){ d.open = true; }); });
+  if(co) co.addEventListener('click', function(){ answers.forEach(function(d){ d.open = false; }); });
+  var pr = document.getElementById('printBtn');
+  if(pr) pr.addEventListener('click', function(){
+    answers.forEach(function(d){ d.open = true; });
+    setTimeout(function(){ window.print(); }, 250);
+  });
+  var btn = document.getElementById('backtop');
+  window.addEventListener('scroll', function(){ btn.style.display = window.scrollY > 400 ? 'block' : 'none'; });
+  btn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  /* 章节导航高亮 */
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.chap-nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function hi(){
+    var y = window.scrollY + 90, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('act', i===idx); });
+  }
+  window.addEventListener('scroll', hi, {passive:true}); hi();
+})();
+</script>
+
+</body>
+</html>
