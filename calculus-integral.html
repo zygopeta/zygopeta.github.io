@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>不定积分 · 从听不懂到会套路</title>
+<title>不定积分 · 定积分 · 微分方程：从听不懂到会套路</title>
 <style>
   :root{
     --ink:#1b2130;
@@ -263,16 +263,17 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="kicker">高等数学 · 第三章 → 第四章</div>
-    <h1>不定积分 · 定积分：从"听不懂"到"会套路"</h1>
-    <p class="lead">不定积分不是一门需要背下来的学问，而是一套<em>识别信号的流程</em>。这份笔记先讲清楚它为什么让人晕，再给你四个方法、六道难关、三十三道分层习题（含 7 道压轴），最后用两节定积分（概念框架 + 28 道题型训练）把两章接起来。</p>
+    <div class="kicker">高等数学 · 第三章 → 第四章 → 微分方程</div>
+    <h1>不定积分 · 定积分 · 微分方程：从"听不懂"到"会套路"</h1>
+    <p class="lead">不定积分不是一门需要背下来的学问，而是一套<em>识别信号的流程</em>。这份笔记先讲清楚它为什么让人晕，再给你四个方法、六道难关、三十三道分层习题（含 7 道压轴），再用两节定积分（概念框架 + 28 道题型训练）把两章接起来，最后新增第 12 节微分方程，按十类信号配 30 道中等偏上习题。</p>
     <div class="chips">
       <span class="chip">四大方法：<b>凑微分 · 三角代换 · 分部积分 · 有理函数</b></span>
-      <span class="chip">70 道习题<span style="color:var(--ink-3)">（33 打卡 + 37 定积分）</span></span>
-      <span class="chip"><b>第 10–11 节</b>：定积分概念 + 28 道中等偏上题型</span>
+      <span class="chip">100 道习题<span style="color:var(--ink-3)">（33 打卡 + 37 定积分 + 30 微分方程）</span></span>
+      <span class="chip"><b>第 10–11 节</b>：定积分概念 + 28 道题型</span>
+      <span class="chip"><b>第 12 节</b>：微分方程十类信号 + 30 道题型训练</span>
       <span class="chip">每题都可以<b>求导验回去</b></span>
     </div>
-    <div class="hint-line">建议顺序：先读第 0、1 节理解"它在干什么"，再背第 2 节公式表，然后按 3→4→5→6 学方法，最后做习题（A→B→C→D 组）；学完不定积分再看第 10 节建立概念，再按第 11 节的 A→I 组刷题型。<code>Ctrl/Cmd + P</code> 可直接打印成纸质笔记。</div>
+    <div class="hint-line">建议顺序：先读第 0、1 节理解"它在干什么"，再背第 2 节公式表，然后按 3→4→5→6 学方法，最后做习题（A→B→C→D 组）；学完不定积分再看第 10 节建立概念，再按第 11 节的 A→I 组刷题型；微分方程直接看第 12 节的题型地图，按 A→J 组做。<code>Ctrl/Cmd + P</code> 可直接打印成纸质笔记。</div>
   </div>
 </header>
 
@@ -292,6 +293,7 @@
       <a href="#sec-9"><span class="toc-num">9</span>考前检查清单</a>
       <a href="#sec-10"><span class="toc-num">10</span>定积分：从面积到牛莱公式</a>
       <a href="#sec-11"><span class="toc-num">11</span>定积分题型全覆盖（28 题）</a>
+      <a href="#sec-12"><span class="toc-num">12</span>微分方程题型全覆盖（30 题）</a>
     </nav>
     <div class="aside-note">
       <b>一句话原则</b><br>
@@ -1453,11 +1455,250 @@
       </div>
     </section>
 
+    <!-- ============ 12 ============ -->
+    <section id="sec-12">
+      <div class="sec-head"><span class="sec-no">12</span><h2>微分方程题型全覆盖：30 道中等偏上训练</h2></div>
+      <p class="sec-sub">微分方程的难点不在算，而在<strong>第一步把方程认成哪一类</strong>。这一节把一阶、可降阶、二阶常系数常考的十类信号排成地图，每组先给固定动作，再配 3 道题（D1–D30），每题都有提示与可核对的完整答案。</p>
+
+      <div class="box why">
+        <span class="tag">难度说明</span>
+        <p style="margin-bottom:0">避开纯套公式的送分题，只留需要<strong>先做一个结构性动作</strong>的题：换元、倒过来把 $x$ 当函数、除以 $y^{n}$、乘积分因子、把 $y''$ 写成 $p\frac{\mathrm{d}p}{\mathrm{d}y}$、判断共振、作差反推特征根、对积分方程求导。D26 是欧拉方程提高题，D27 是解的结构证明题，若课堂未涉及可跳过。建议先只看提示，卡住再展开答案；做完把「题型地图」抄成一张纸，考试按信号检索动作。</p>
+      </div>
+
+      <div class="box plain">
+        <p style="margin:2px 0"><strong>总纲（一句话）</strong>：一阶方程按「能否分离 → 是否齐次 → 是否线性 → 是否伯努利 → 是否全微分」依次判断；二阶先看是不是常系数线性，再看右端形状设特解；其余高阶先想办法降阶。</p>
+        <p style="margin:2px 0" class="muted">两个通用验算：把答案代回原方程（一阶解含一个任意常数、二阶齐次解含两个）；有初值时逐条核对，别把 $C$ 定错。</p>
+      </div>
+
+      <h3>题型地图：看到什么 → 用什么</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th style="width:38%">识别信号</th><th style="width:38%">固定动作</th><th>对应题号</th></tr></thead>
+        <tbody>
+          <tr><td class="m">$y'=f(x)g(y)$、右端只含 $y-x$ 或 $ax+by+c$</td><td class="m">分离变量；或令 $u$ 等于那个整体</td><td class="m">D1–D3</td></tr>
+          <tr><td class="m">$y'=\varphi(y/x)$、分子分母同为一次式</td><td class="m">令 $u=y/x$；有常数项时先平移到交点</td><td class="m">D4–D6</td></tr>
+          <tr><td class="m">$y'+P(x)y=Q(x)$；对 $y$ 不线性、对 $x$ 线性</td><td class="m">乘 $\mathrm{e}^{\int P\mathrm{d}x}$；或改求 $x(y)$</td><td class="m">D7–D9</td></tr>
+          <tr><td class="m">出现 $y^{n}\ (n\neq0,1)$</td><td class="m">除以 $y^{n}$，令 $z=y^{1-n}$ 化为一阶线性</td><td class="m">D10–D12</td></tr>
+          <tr><td class="m">$M\mathrm{d}x+N\mathrm{d}y=0$</td><td class="m">验 $M_y=N_x$；不等则找只含单变量的积分因子</td><td class="m">D13–D15</td></tr>
+          <tr><td class="m">$y''=f(x)$、不显含 $y$、不显含 $x$</td><td class="m">积两次 / 令 $p=y'$ / 令 $p=y'$ 且 $y''=p\frac{\mathrm{d}p}{\mathrm{d}y}$</td><td class="m">D16–D18</td></tr>
+          <tr><td class="m">$y''+py'+qy=0$</td><td class="m">特征方程三种根型；初值定两个常数</td><td class="m">D19–D21</td></tr>
+          <tr><td class="m">右端 $\mathrm{e}^{\lambda x}P_n$ 或 $A\cos\beta x+B\sin\beta x$</td><td class="m">按是否共振乘 $x^{k}$ 设特解；几项相加用叠加原理</td><td class="m">D22–D24</td></tr>
+          <tr><td class="m">给出若干个解 / 要你反写方程 / 解的结构证明</td><td class="m">作差得齐次解 → 反推特征根 → 代回求 $f(x)$</td><td class="m">D25–D27</td></tr>
+          <tr><td class="m">含 $\int_0^x$ 的等式、几何与变化率文字题</td><td class="m">两边求导化微分方程，初值从原式取；文字翻成 $y'=f(x,y)$</td><td class="m">D28–D30</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="group-title">A 组 · 可分离变量与简单代换（D1–D3）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">① 把右端拆成「只含 $x$ × 只含 $y$」，两边各自积分；② 右端只依赖 $ax+by+c$ 或 $y-x$ 时，先令 $u$ 等于那个整体；③ 分离时除以含 $y$ 的式子，<strong>务必回头检查被除掉的常数解</strong>。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D1</span>$y'=\mathrm{e}^{2x-y}$，$y(0)=0$</div></div>
+        <details><summary>提示</summary><div class="body">把 $\mathrm{e}^{2x-y}$ 写成 $\mathrm{e}^{2x}\cdot\mathrm{e}^{-y}$，两边乘 $\mathrm{e}^{y}\mathrm{d}x$ 再积分。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\mathrm{e}^{y}\mathrm{d}y=\mathrm{e}^{2x}\mathrm{d}x$，积分得 $\mathrm{e}^{y}=\frac12\mathrm{e}^{2x}+C$。由 $y(0)=0$ 得 $1=\frac12+C$，$C=\frac12$。故 $y=\ln\dfrac{\mathrm{e}^{2x}+1}{2}$。（代回验证：$y'=\frac{2\mathrm{e}^{2x}}{\mathrm{e}^{2x}+1}$，$\mathrm{e}^{2x-y}=\mathrm{e}^{2x}\cdot\frac{2}{\mathrm{e}^{2x}+1}$，一致。）</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D2</span>$y'=1+(y-x)^2$，$y(0)=1$</div></div>
+        <details><summary>提示</summary><div class="body">右端只含 $y-x$，令 $u=y-x$，则 $u'=y'-1$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$u'=u^2$，分离得 $-\frac{1}{u}=x+C$，即 $u=-\frac{1}{x+C}$，$y=x-\frac{1}{x+C}$。由 $y(0)=1$ 得 $C=-1$，故 $y=x+\dfrac{1}{1-x}$（取含 $x=0$ 的那一支，$x\lt 1$）。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D3</span>$y'=y^2-1$，$y(0)=0$</div></div>
+        <details><summary>提示</summary><div class="body">$\int\frac{\mathrm{d}y}{y^2-1}=\frac12\ln\left\lvert\frac{y-1}{y+1}\right\rvert$；注意分离时除以 $y^2-1$ 会丢解。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\frac12\ln\left\lvert\frac{y-1}{y+1}\right\rvert=x+C$，由 $y(0)=0$ 得 $C=0$，故 $\frac{1-y}{1+y}=\mathrm{e}^{2x}$，解出 $y=\dfrac{1-\mathrm{e}^{2x}}{1+\mathrm{e}^{2x}}=-\tanh x$。另有常数解 $y\equiv\pm1$（被除掉），但不满足初值。</div></details>
+      </div>
+      <div class="group-title">B 组 · 齐次方程与可化为齐次（D4–D6）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">① $y'=\varphi(y/x)$：令 $u=y/x$，$y'=u+xu'$，必可分离；② 分子分母都是一次式时，先解出两直线交点 $(h,k)$，作平移 $X=x-h,\;Y=y-k$ 化为齐次；③ 结果写回 $x,y$，并检查 $y=\pm x$ 这类被除掉的特解。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D4</span>$y'=\dfrac{y}{x}+\dfrac{x}{y}$，$y(1)=2$</div></div>
+        <details><summary>提示</summary><div class="body">令 $u=\frac{y}{x}$，$y'=u+xu'$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$u+xu'=u+\frac1u$，即 $u\,\mathrm{d}u=\frac{\mathrm{d}x}{x}$，得 $\frac12u^2=\ln|x|+C$，故 $y^2=x^2(2\ln|x|+C)$。由 $y(1)=2$ 得 $C=4$，取正支 $y=x\sqrt{4+2\ln x}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D5</span>$(x^2+y^2)\,\mathrm{d}x-2xy\,\mathrm{d}y=0$</div></div>
+        <details><summary>提示</summary><div class="body">改写成 $y'=\frac{x^2+y^2}{2xy}$，右端是 $\frac{y}{x}$ 的函数。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">令 $u=\frac{y}{x}$：$u+xu'=\frac{1+u^2}{2u}$，即 $xu'=\frac{1-u^2}{2u}$，分离得 $-\ln\lvert 1-u^2\rvert=\ln|x|+C$，即 $1-u^2=\frac{C}{x}$。还原得 $x^2-y^2=Cx$（$C=0$ 时给出特解 $y=\pm x$）。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D6</span>$y'=\dfrac{x+y-3}{x-y+1}$</div></div>
+        <details><summary>提示</summary><div class="body">解 $x+y-3=0$ 与 $x-y+1=0$ 得交点 $(1,2)$；令 $X=x-1,\;Y=y-2$，再令 $u=Y/X$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">平移后 $Y'=\frac{X+Y}{X-Y}$，$u+Xu'=\frac{1+u}{1-u}$，即 $\frac{1-u}{1+u^2}\mathrm{d}u=\frac{\mathrm{d}X}{X}$。积分得 $\arctan u-\frac12\ln(1+u^2)=\ln|X|+C$，即 $\arctan\frac{Y}{X}=\frac12\ln(X^2+Y^2)+C$。还原：$\arctan\dfrac{y-2}{x-1}=\frac12\ln\big[(x-1)^2+(y-2)^2\big]+C$。</div></details>
+      </div>
+      <div class="group-title">C 组 · 一阶线性方程与积分因子（D7–D9）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">标准形 $y'+P(x)y=Q(x)$，通解 $\boxed{y=\mathrm{e}^{-\int P\mathrm{d}x}\left(\int Q\,\mathrm{e}^{\int P\mathrm{d}x}\mathrm{d}x+C\right)}$；等价动作是两边乘 $\mu=\mathrm{e}^{\int P\mathrm{d}x}$，左端凑成 $(\mu y)'$。<strong>若方程对 $y$ 不线性、对 $x$ 线性，就把 $x$ 当成 $y$ 的函数。</strong></p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D7</span>$y'+\dfrac{2}{x}y=\dfrac{\sin x}{x^2}$，$y(\pi)=0$</div></div>
+        <details><summary>提示</summary><div class="body">$\mu=\mathrm{e}^{\int\frac2x\mathrm{d}x}=x^2$，左端变成 $(x^2y)'$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$(x^2y)'=\sin x$，故 $x^2y=-\cos x+C$，$y=\frac{C-\cos x}{x^2}$。由 $y(\pi)=0$ 得 $C=-1$，即 $y=-\dfrac{1+\cos x}{x^2}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D8</span>$y'=\dfrac{y}{x+y^3}$</div></div>
+        <details><summary>提示</summary><div class="body">把方程倒过来：$\frac{\mathrm{d}x}{\mathrm{d}y}=\frac{x+y^3}{y}=\frac1y x+y^2$，对 $x(y)$ 是一阶线性。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\frac{\mathrm{d}x}{\mathrm{d}y}-\frac1y x=y^2$，积分因子 $\frac1y$，得 $\left(\frac{x}{y}\right)'=y$，故 $\frac{x}{y}=\frac{y^2}{2}+C$，即 $x=\dfrac{y^3}{2}+Cy$（隐式通解）。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D9</span>$y'+y\tan x=\sec x$，$y(0)=1$</div></div>
+        <details><summary>提示</summary><div class="body">$\int\tan x\,\mathrm{d}x=-\ln|\cos x|$，故 $\mu=\sec x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$(y\sec x)'=\sec^2x$，积分得 $y\sec x=\tan x+C$，即 $y=\sin x+C\cos x$。由 $y(0)=1$ 得 $C=1$，故 $y=\sin x+\cos x$。</div></details>
+      </div>
+      <div class="group-title">D 组 · 伯努利方程（D10–D12）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">$y'+P(x)y=Q(x)y^{n}\ (n\neq0,1)$：两边除以 $y^{n}$，令 $z=y^{1-n}$，则 $z'=(1-n)y^{-n}y'$，方程化为关于 $z$ 的一阶线性方程。最后别忘补上 $y\equiv0$。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D10</span>$y'+\dfrac1x y=x^2y^3$</div></div>
+        <details><summary>提示</summary><div class="body">除以 $y^3$ 后令 $z=y^{-2}$，注意 $z'=-2y^{-3}y'$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$y^{-3}y'+\frac1x y^{-2}=x^2$ 即 $-\frac12z'+\frac1x z=x^2$，整理为 $z'-\frac2x z=-2x^2$。积分因子 $x^{-2}$：$(x^{-2}z)'=-2$，得 $x^{-2}z=-2x+C$，$z=Cx^2-2x^3$。故 $y^{-2}=Cx^2-2x^3$，另有 $y\equiv0$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D11</span>$y'-\dfrac2x y=-y^2$</div></div>
+        <details><summary>提示</summary><div class="body">除以 $y^2$，令 $z=y^{-1}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$-z'-\frac2x z=-1$，即 $z'+\frac2x z=1$。积分因子 $x^2$：$(x^2z)'=x^2$，$x^2z=\frac{x^3}{3}+C$，$z=\frac{x}{3}+\frac{C}{x^2}$。故 $y=\dfrac{3x^2}{x^3+C}$，另有 $y\equiv0$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D12</span>$xy'+y=y^2\ln x\ (x\gt0)$</div></div>
+        <details><summary>提示</summary><div class="body">先化成标准形 $y'+\frac1x y=\frac{\ln x}{x}y^2$，除以 $y^2$ 令 $z=1/y$；用到 $\int\frac{\ln x}{x^2}\mathrm{d}x=-\frac{\ln x+1}{x}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$z'-\frac1x z=-\frac{\ln x}{x}$，积分因子 $\frac1x$：$\left(\frac{z}{x}\right)'=-\frac{\ln x}{x^2}$，故 $\frac{z}{x}=\frac{\ln x+1}{x}+C$，$z=1+\ln x+Cx$。故 $y=\dfrac{1}{1+\ln x+Cx}$，另有 $y\equiv0$。</div></details>
+      </div>
+      <div class="group-title">E 组 · 全微分方程与积分因子（D13–D15）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">对 $M\mathrm{d}x+N\mathrm{d}y=0$：先算 $M_y$ 与 $N_x$。相等则存在 $u$ 使 $\mathrm{d}u=M\mathrm{d}x+N\mathrm{d}y$，由 $u=\int M\mathrm{d}x+\varphi(y)$ 定出 $\varphi$，通解 $u=C$。不等时看 $\frac{M_y-N_x}{N}$ 是否只含 $x$（则 $\mu=\mathrm{e}^{\int\cdot\,\mathrm{d}x}$），或 $\frac{N_x-M_y}{M}$ 是否只含 $y$。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D13</span>$(3x^2+6xy^2)\,\mathrm{d}x+(6x^2y+4y^3)\,\mathrm{d}y=0$</div></div>
+        <details><summary>提示</summary><div class="body">$M_y=12xy$，$N_x=12xy$，恰当；设 $u=\int M\mathrm{d}x+\varphi(y)$，再用 $u_y=N$ 定 $\varphi$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$u=x^3+3x^2y^2+\varphi(y)$，$u_y=6x^2y+\varphi'(y)=6x^2y+4y^3$，故 $\varphi=y^4$。通解 $x^3+3x^2y^2+y^4=C$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D14</span>$(3xy+y^2)\,\mathrm{d}x+(x^2+xy)\,\mathrm{d}y=0$</div></div>
+        <details><summary>提示</summary><div class="body">$M_y=3x+2y$，$N_x=2x+y$，算 $\frac{M_y-N_x}{N}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\frac{M_y-N_x}{N}=\frac{x+y}{x(x+y)}=\frac1x$ 只含 $x$，故 $\mu=\mathrm{e}^{\int\frac1x\mathrm{d}x}=x$。乘 $x$ 后：$(3x^2y+xy^2)\mathrm{d}x+(x^3+x^2y)\mathrm{d}y=0$，此时 $M_y=N_x=3x^2+2xy$。$u=\int M\mathrm{d}x=x^3y+\frac12x^2y^2+\varphi(y)$，$u_y=x^3+x^2y+\varphi'(y)=N$ 得 $\varphi'=0$。通解 $x^3y+\frac12x^2y^2=C$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D15</span>$y\,\mathrm{d}x-x\,\mathrm{d}y+y^2\sin y\,\mathrm{d}y=0$</div></div>
+        <details><summary>提示</summary><div class="body">观察到 $\mathrm{d}\left(\frac{x}{y}\right)=\frac{y\,\mathrm{d}x-x\,\mathrm{d}y}{y^2}$，两边除以 $y^2$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">除以 $y^2$ 得 $\frac{y\,\mathrm{d}x-x\,\mathrm{d}y}{y^2}+\sin y\,\mathrm{d}y=0$，即 $\mathrm{d}\left(\frac{x}{y}-\cos y\right)=0$。通解 $\frac{x}{y}-\cos y=C$，即 $x=y(C+\cos y)$。</div></details>
+      </div>
+      <div class="group-title">F 组 · 可降阶的高阶方程（D16–D18）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">三种固定动作：$y''=f(x)$ 直接积两次；不显含 $y$ 时令 $p=y'$，$y''=p'$；不显含 $x$ 时令 $p=y'$，<strong>并把 $y''$ 写成 $p\frac{\mathrm{d}p}{\mathrm{d}y}$</strong>（最容易错的一步）。初值条件的个数要够定出全部常数。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D16</span>$y''=x\mathrm{e}^{x}$，$y(0)=0,\;y'(0)=1$</div></div>
+        <details><summary>提示</summary><div class="body">连续积分两次：$\int x\mathrm{e}^{x}\mathrm{d}x=(x-1)\mathrm{e}^{x}+C$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$y'=(x-1)\mathrm{e}^{x}+C_1$，由 $y'(0)=1$ 得 $C_1=2$；再积 $y=(x-2)\mathrm{e}^{x}+2x+C_2$，由 $y(0)=0$ 得 $C_2=2$。故 $y=(x-2)\mathrm{e}^{x}+2x+2$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D17</span>$(1+x^2)y''=2xy'$，$y(0)=1,\;y'(0)=3$</div></div>
+        <details><summary>提示</summary><div class="body">不显含 $y$，令 $p=y'$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$\frac{\mathrm{d}p}{p}=\frac{2x}{1+x^2}\mathrm{d}x$，得 $p=C_1(1+x^2)$；由 $p(0)=3$ 得 $C_1=3$。再积 $y=3x+x^3+C_2$，由 $y(0)=1$ 得 $C_2=1$。故 $y=x^3+3x+1$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D18</span>$y\,y''=(y')^2$，$y(0)=1,\;y'(0)=2$</div></div>
+        <details><summary>提示</summary><div class="body">不显含 $x$，令 $p=y'$，$y''=p\frac{\mathrm{d}p}{\mathrm{d}y}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$yp\frac{\mathrm{d}p}{\mathrm{d}y}=p^2$，即 $\frac{\mathrm{d}p}{p}=\frac{\mathrm{d}y}{y}$，$p=C_1y$，再分离得 $y=C_2\mathrm{e}^{C_1x}$。由 $y(0)=1,\;y'(0)=2$ 得 $C_2=1,\;C_1=2$，故 $y=\mathrm{e}^{2x}$（$C_1=0$ 时给出常数解）。</div></details>
+      </div>
+      <div class="group-title">G 组 · 二阶常系数齐次方程（D19–D21）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">$y''+py'+qy=0$ → 特征方程 $r^2+pr+q=0$。相异实根 $r_1,r_2$：$C_1\mathrm{e}^{r_1x}+C_2\mathrm{e}^{r_2x}$；重根 $r$：$(C_1+C_2x)\mathrm{e}^{rx}$；共轭复根 $\alpha\pm\mathrm{i}\beta$：$\mathrm{e}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。<strong>初值条件用来定两个常数，别只写通解。</strong></p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D19</span>$y''-5y'+6y=0$，$y(0)=1,\;y'(0)=0$</div></div>
+        <details><summary>提示</summary><div class="body">$r^2-5r+6=0$，$r=2,3$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$y=C_1\mathrm{e}^{2x}+C_2\mathrm{e}^{3x}$。由 $C_1+C_2=1$，$2C_1+3C_2=0$ 解得 $C_1=3,\;C_2=-2$，故 $y=3\mathrm{e}^{2x}-2\mathrm{e}^{3x}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D20</span>$y''+4y'+4y=0$，$y(0)=1,\;y'(0)=1$</div></div>
+        <details><summary>提示</summary><div class="body">$r=-2$ 是二重根。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$y=(C_1+C_2x)\mathrm{e}^{-2x}$。$y(0)=C_1=1$；$y'(0)=C_2-2C_1=1$ 得 $C_2=3$。故 $y=(1+3x)\mathrm{e}^{-2x}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D21</span>$y''+2y'+5y=0$，$y(0)=2,\;y'(0)=0$</div></div>
+        <details><summary>提示</summary><div class="body">$r=-1\pm2\mathrm{i}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$y=\mathrm{e}^{-x}(C_1\cos2x+C_2\sin2x)$。$y(0)=C_1=2$；$y'(0)=-C_1+2C_2=0$ 得 $C_2=1$。故 $y=\mathrm{e}^{-x}(2\cos2x+\sin2x)$。</div></details>
+      </div>
+      <div class="group-title">H 组 · 二阶常系数非齐次方程（D22–D24）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">通解 = 对应齐次通解 + 一个特解。$f(x)=\mathrm{e}^{\lambda x}P_n(x)$ 设 $y^{*}=x^{k}\mathrm{e}^{\lambda x}Q_n(x)$（$\lambda$ 是特征方程的 $k$ 重根，$k=0,1,2$）；$f(x)=\mathrm{e}^{\alpha x}(A\cos\beta x+B\sin\beta x)$ 设 $y^{*}=x^{k}\mathrm{e}^{\alpha x}(M\cos\beta x+N\sin\beta x)$（$\alpha\pm\mathrm{i}\beta$ 是 $k$ 重根）。右端是几项之和时，<strong>分别求特解再相加</strong>。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D22</span>$y''-3y'+2y=x\mathrm{e}^{x}$</div></div>
+        <details><summary>提示</summary><div class="body">特征根 $1,2$，$\lambda=1$ 是单根，特解要乘 $x$；也可令 $y=\mathrm{e}^{x}u$ 代入得 $u''-u'=x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">设 $u=ax^2+bx$（已含乘 $x$），代入 $u''-u'=2a-(2ax+b)=x$ 得 $a=-\frac12,\;b=-1$，故特解 $y^{*}=-\left(\frac{x^2}{2}+x\right)\mathrm{e}^{x}$。通解 $y=C_1\mathrm{e}^{x}+C_2\mathrm{e}^{2x}-\left(\dfrac{x^2}{2}+x\right)\mathrm{e}^{x}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D23</span>$y''+y=4\sin x$</div></div>
+        <details><summary>提示</summary><div class="body">$\pm\mathrm{i}$ 是特征根，特解设 $x(a\cos x+b\sin x)$，直接代入定系数。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">设 $y^{*}=x(a\cos x+b\sin x)$，算得 $y^{*\prime\prime}+y^{*}=-2a\sin x+2b\cos x$。与 $4\sin x$ 比较得 $a=-2,\;b=0$，$y^{*}=-2x\cos x$。通解 $y=C_1\cos x+C_2\sin x-2x\cos x$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D24</span>$y''-y=x^2+\mathrm{e}^{2x}$</div></div>
+        <details><summary>提示</summary><div class="body">用叠加原理拆成 $y''-y=x^2$ 与 $y''-y=\mathrm{e}^{2x}$；$\lambda=0,2$ 都不是特征根，不需乘 $x$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">对 $x^2$ 设 $y_1^{*}=Ax^2+Bx+C$，代入得 $-Ax^2-Bx+(2A-C)=x^2$，即 $A=-1,\;B=0,\;C=-2$，$y_1^{*}=-x^2-2$。对 $\mathrm{e}^{2x}$ 设 $y_2^{*}=k\mathrm{e}^{2x}$，$(4-1)k=1$ 得 $k=\frac13$。故通解 $y=C_1\mathrm{e}^{x}+C_2\mathrm{e}^{-x}-x^2-2+\dfrac13\mathrm{e}^{2x}$。</div></details>
+      </div>
+      <div class="group-title">I 组 · 解的结构与反求方程（D25–D27）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">线性方程解的结构是常考的小问：非齐次两解之差是齐次解；齐次解的线性组合仍是齐次解；由特征根可反写微分方程。另备一题欧拉方程作为提高（若课程未讲可跳过）。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D25</span>已知 $y''+py'+qy=f(x)$ 有三个解 $y_1=x,\;y_2=x+\mathrm{e}^{x},\;y_3=x+\mathrm{e}^{2x}$，求该方程与通解</div></div>
+        <details><summary>提示</summary><div class="body">作差：$y_2-y_1$、$y_3-y_1$ 是对应齐次方程的两个线性无关解，由此反推特征根。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">齐次解为 $\mathrm{e}^{x},\mathrm{e}^{2x}$，特征根 $1,2$，故 $r^2-3r+2=0$，即 $p=-3,\;q=2$。把 $y_1=x$ 代入左端：$0-3\cdot1+2x=2x-3$，故 $f(x)=2x-3$。方程为 $y''-3y'+2y=2x-3$，通解 $y=x+C_1\mathrm{e}^{x}+C_2\mathrm{e}^{2x}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D26</span>$x^2y''+xy'-4y=0\ (x\gt0)$（提高 · 欧拉方程）</div></div>
+        <details><summary>提示</summary><div class="body">令 $x=\mathrm{e}^{t}$，则 $xy'=\frac{\mathrm{d}y}{\mathrm{d}t}$，$x^2y''=\frac{\mathrm{d}^2y}{\mathrm{d}t^2}-\frac{\mathrm{d}y}{\mathrm{d}t}$；或试 $y=x^{k}$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">设 $y=x^{k}$ 代入得 $k(k-1)+k-4=k^2-4=0$，$k=\pm2$，故通解 $y=C_1x^{2}+\dfrac{C_2}{x^{2}}$。（等价写法：令 $x=\mathrm{e}^{t}$ 化为常系数方程 $y''_{tt}-4y=0$。）</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D27</span>设 $y_1,y_2$ 是 $y'+P(x)y=Q(x)$ 的两个不同解，说明 $y_1+C(y_2-y_1)$ 是通解</div></div>
+        <details><summary>提示</summary><div class="body">把 $Y=y_2-y_1$ 代入方程看它满足什么，再数一数通解里有几个任意常数。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$Y'+PY=(y_2'+Py_2)-(y_1'+Py_1)=Q-Q=0$，且 $Y\not\equiv0$，故 $Y=C_0\mathrm{e}^{-\int P\mathrm{d}x}$ 是齐次方程的非零解。于是 $\left(y_1+CY\right)'+P\left(y_1+CY\right)=Q+0=Q$，且含一个任意常数 $C$；一阶方程通解恰含一个任意常数，故 $y=y_1+C(y_2-y_1)$ 就是通解。</div></details>
+      </div>
+      <div class="group-title">J 组 · 积分方程与应用题（D28–D30）</div>
+      <div class="box tip">
+        <span class="tag">方法卡</span>
+        <p style="margin-bottom:0">① 含变上限积分的等式：两边对 $x$ 求导化成微分方程，<strong>初值要从原式（及求导后的式子）取 $x=0$ 得到</strong>，不能自己编；② 应用题先把文字翻成 $y'=f(x,y)$，再认类型；③ 最后一定回代检验初值。</p>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D28</span>$f(x)=\displaystyle\int_0^x f(t)\,\mathrm{d}t+x^2$，求 $f(x)$</div></div>
+        <details><summary>提示</summary><div class="body">两边求导得 $f'=f+2x$；由原式取 $x=0$ 得 $f(0)=0$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">$f'-f=2x$，积分因子 $\mathrm{e}^{-x}$：$(f\mathrm{e}^{-x})'=2x\mathrm{e}^{-x}$，积分得 $f\mathrm{e}^{-x}=-2(x+1)\mathrm{e}^{-x}+C$，$f=-2(x+1)+C\mathrm{e}^{x}$。由 $f(0)=0$ 得 $C=2$，故 $f(x)=2\mathrm{e}^{x}-2x-2$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D29</span>$y(x)=\displaystyle\int_0^x (x-t)y(t)\,\mathrm{d}t+x$，求 $y(x)$</div></div>
+        <details><summary>提示</summary><div class="body">记 $F=\int_0^x(x-t)y(t)\mathrm{d}t$，则 $F'=\int_0^x y(t)\mathrm{d}t$，$F''=y(x)$；原式与求导后分别给出 $y(0)$、$y'(0)$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">原式 $y=F+x$ 两边求两次导：$y''=F''=y$，即 $y''-y=0$。初值：$y(0)=F(0)+0=0$；$y'=F'+1=\int_0^x y\,\mathrm{d}t+1$，故 $y'(0)=1$。解得 $y=\sinh x=\dfrac{\mathrm{e}^{x}-\mathrm{e}^{-x}}{2}$。</div></details>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><div class="ex-q"><span class="ex-no">D30</span>曲线 $y=f(x)$ 上任一点处切线斜率等于该点横坐标平方减去纵坐标，且曲线过原点，求曲线方程</div></div>
+        <details><summary>提示</summary><div class="body">翻译成 $y'=x^2-y$，即 $y'+y=x^2$，再用一阶线性公式；别忘 $y(0)=0$。</div></details>
+        <details class="ans"><summary>答案</summary><div class="body">积分因子 $\mathrm{e}^{x}$：$(y\mathrm{e}^{x})'=x^2\mathrm{e}^{x}$，积分得 $y\mathrm{e}^{x}=\mathrm{e}^{x}(x^2-2x+2)+C$，$y=x^2-2x+2+C\mathrm{e}^{-x}$。由 $y(0)=0$ 得 $C=-2$，故 $y=x^2-2x+2-2\mathrm{e}^{-x}$。</div></details>
+      </div>
+
+      <div class="box tip">
+        <span class="tag">这一节的落点</span>
+        <p style="margin-bottom:0">十组题里真正「积分」的部分，都是前面章节练过的基本功；决定分数的仍然是动笔前的判断：这一题该换元、该倒过来写、该除 $y^{n}$、该乘 $x^{k}$，还是该先对等式求导。另外养成两个习惯：<strong>分离变量后补回常数解</strong>、<strong>特解设完检查是否共振</strong>。做完这 30 题，微分方程的常考题型基本就齐了。</p>
+      </div>
+    </section>
+
   </main>
 </div>
 
 <footer>
-  <b>不定积分 · 定积分学习笔记</b>　|　配套《高等数学（第一册）》第三章、第四章
+  <b>不定积分 · 定积分 · 微分方程学习笔记</b>　|　配套《高等数学（第一册）》积分与微分方程部分
   <br>公式排版由本地 MathJax 渲染，双击公式可查看 LaTeX 源码
 </footer>
 
