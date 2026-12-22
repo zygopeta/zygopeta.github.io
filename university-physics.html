@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1e3a8a">
-<title>大学物理考点精讲 · 振动 / 波动 / 光的干涉 / 光的衍射 | MorGlory 的电子笔记</title>
-<meta name="description" content="高等教育出版社《大学物理学（第二版）》下册第11-14章知识点精讲：振动、波动、光的干涉、光的衍射。通俗讲解 + 考点剖析 + 分层习题与详解答案。">
+<title>大学物理考点精讲 · 振动 / 波动 / 光的干涉 / 光的衍射 / 光的偏振 | MorGlory 的电子笔记</title>
+<meta name="description" content="高等教育出版社《大学物理学（第二版）》下册第11-15章知识点精讲：振动、波动、光的干涉、光的衍射、光的偏振。通俗讲解 + 公式逐符号详解 + 考点剖析 + 分层习题与详解答案。">
 <script>
   window.MathJax = {
     tex: {
@@ -96,6 +96,7 @@
   .b2{background:linear-gradient(135deg,#0e9f6e,#22c55e)}
   .b3{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
   .b4{background:linear-gradient(135deg,#0e8fa8,#38bdf8)}
+  .b5{background:linear-gradient(135deg,#d946ef,#f472b6)}
   .chap-head h2{margin:0;font-size:1.65rem;letter-spacing:.5px}
   .chap-intro{color:var(--muted);margin:8px 0 16px;font-size:.96rem}
 
@@ -125,6 +126,15 @@
   .formula{background:var(--brand-soft);border:1px solid #d5e3fc;border-radius:10px;
     padding:13px 18px;margin:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .formula .ft{font-weight:800;color:#1d4ed8;font-size:.88rem;display:block;margin-bottom:6px}
+  /* 公式详解：逐符号解释 */
+  .fexp{background:#fff;border:1px dashed #b9cdf5;border-radius:9px;
+    padding:11px 15px;margin:10px 0 2px;font-size:.9rem;line-height:1.8}
+  .fexp .fe-t{font-weight:800;color:#1d4ed8;font-size:.85rem;display:block;margin-bottom:5px}
+  .fexp .fe-l{margin:6px 0;padding-left:10px;border-left:2px solid #dbe7ff}
+  .fexp .fe-l b{color:#1d4ed8}
+  .fexp .fe-u{color:var(--muted);font-size:.85rem}
+  .fexp ul{margin:5px 0;padding-left:20px}
+  .fexp li{margin:4px 0}
   .tip{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
     padding:10px 16px;margin:12px 0;font-size:.95rem}
   .tip::before{content:"⚠ 易错 / 辨析：";font-weight:800;color:var(--warn-ink)}
@@ -199,6 +209,7 @@
     .kp h3{font-size:1.04rem}
     .easy,.deep,.tip,.exam,.method{font-size:.9rem;padding:10px 12px;margin:10px 0}
     .formula{padding:10px 12px;font-size:.88rem}
+    .fexp{padding:9px 11px;font-size:.85rem;line-height:1.75}
     .qitem{padding:11px 12px}
     .ans-body{padding:11px 12px;font-size:.9rem}
     details.answer summary{width:100%;text-align:center;padding:9px 14px;min-height:40px}
@@ -219,13 +230,13 @@
 </head>
 <body>
 
-<div class="backblog">← 返回 <a href="index.html">MorGlory 的电子笔记</a> · 本站第 11–14 章课程笔记</div>
+<div class="backblog">← 返回 <a href="index.html">MorGlory 的电子笔记</a> · 本站第 11–15 章课程笔记</div>
 
 <header class="hero" id="top">
   <h1>大学物理考点精讲 · 下册</h1>
-  <p class="sub">高等教育出版社《大学物理学（第二版）》· 第 11 章 振动 ／ 第 12 章 波动 ／ 第 13 章 光的干涉 ／ 第 14 章 光的衍射</p>
-  <div class="tags"><span>通俗讲透原理</span><span>公式来龙去脉</span><span>考点逐条拆解</span><span>分层习题</span><span>全题详解</span></div>
-  <div class="meta">共 4 章 · 29 个考点 · 90+ 道习题与全题详解 · 手机端已适配</div>
+  <p class="sub">高等教育出版社《大学物理学（第二版）》· 第 11 章 振动 ／ 第 12 章 波动 ／ 第 13 章 光的干涉 ／ 第 14 章 光的衍射 ／ 第 15 章 光的偏振</p>
+  <div class="tags"><span>通俗讲透原理</span><span>公式来龙去脉</span><span>考点逐条拆解</span><span>分层习题</span><span>全题详解</span><span>公式逐符号详解</span></div>
+  <div class="meta">共 5 章 · 35 个考点 · 111 道习题与详解 · 31 组公式逐符号详解 · 手机端已适配</div>
 </header>
 
 <nav class="chap-nav" id="chapnav">
@@ -233,6 +244,7 @@
   <a href="#ch12">第12章 波动</a>
   <a href="#ch13">第13章 光的干涉</a>
   <a href="#ch14">第14章 光的衍射</a>
+  <a href="#ch15">第15章 光的偏振</a>
   <a href="#summary">公式速查</a>
 </nav>
 
@@ -252,10 +264,11 @@
     <ol>
       <li><a href="#ch11">第 11 章　振动</a>（7 考点 + 章末自测）</li>
       <li><a href="#ch12">第 12 章　波动</a>（8 考点 + 章末自测）</li>
-    </ol>
-    <ol start="3">
       <li><a href="#ch13">第 13 章　光的干涉</a>（8 考点 + 章末自测）</li>
+    </ol>
+    <ol start="4">
       <li><a href="#ch14">第 14 章　光的衍射</a>（6 考点 + 章末自测）</li>
+      <li><a href="#ch15">第 15 章　光的偏振</a>（6 考点 + 章末自测）</li>
       <li><a href="#summary">全章公式速查表</a></li>
     </ol>
   </div>
@@ -296,7 +309,15 @@
       振动方程 $x=A\cos(\omega t+\varphi)$；速度 $v=\dfrac{dx}{dt}=-A\omega\sin(\omega t+\varphi)$；加速度 $a=\dfrac{d^2x}{dt^2}=-A\omega^2\cos(\omega t+\varphi)=-\omega^2 x$<br>
       <b>弹簧振子</b>：$\omega=\sqrt{\dfrac{k}{m}},\quad T=2\pi\sqrt{\dfrac{m}{k}}$　　<b>单摆（小角度）</b>：$\omega=\sqrt{\dfrac{g}{l}},\quad T=2\pi\sqrt{\dfrac{l}{g}}$<br>
       三个量互相关联：$\omega=2\pi\nu=\dfrac{2\pi}{T}$；最大值：$v_{max}=A\omega$，$a_{max}=A\omega^2$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$x=A\cos(\omega t+\varphi)$</b>：$x$ 是相对<b>平衡位置</b>的位移（m）；$A$ 是振幅（m），即最大位移，恒取正；$\omega$ 是角频率（$\mathrm{rad/s}$）；$t$ 为时间（s）；$\varphi$ 为<b>初相</b>（rad，由 $t=0$ 时的状态决定）；$(\omega t+\varphi)$ 合称<b>相位</b>，它唯一决定任意时刻的运动状态。选余弦是约定，选正弦只会让 $\varphi$ 差 $\pi/2$。</div>
+<div class="fe-l"><b>$v=\dfrac{dx}{dt}=-A\omega\sin(\omega t+\varphi)$</b>：对 $x$ 求一阶导。速度比位移<b>超前 $\pi/2$</b> 相位（$-\sin\theta=\cos(\theta+\pi/2)$）；过平衡位置 $x=0$ 时 $|v|=v_{max}=A\omega$，到端点 $x=\pm A$ 时 $v=0$。</div>
+<div class="fe-l"><b>$a=-A\omega^2\cos(\omega t+\varphi)=-\omega^2x$</b>：再求一次导。最后一式是简谐振动的<b>运动学判据</b>：加速度与位移成正比、方向相反，比例系数就是 $\omega^2$。端点处 $|a|=a_{max}=A\omega^2$，平衡位置处 $a=0$。用它反推 $\omega=\sqrt{|a/x|}$ 是常用技巧。</div>
+<div class="fe-l"><b>$\omega=\sqrt{k/m},\ T=2\pi\sqrt{m/k}$</b>：$k$ 为回复力等效劲度系数（$\mathrm{N/m}$），$m$ 为等效质量（kg）。量纲检验 $\sqrt{(\mathrm{N/m})/\mathrm{kg}}=\sqrt{(\mathrm{kg\cdot m/s^2/m})/\mathrm{kg}}=1/\mathrm s$，正是角频率单位。<b>$\omega,T,\nu$ 只由系统本身（$k,m$）决定，与 $A,\varphi$ 无关</b>，这叫等时性；$m$ 越大越"懒"（$T$ 大），$k$ 越大越"硬"（$T$ 小）。</div>
+<div class="fe-l"><b>$\omega=2\pi\nu=\dfrac{2\pi}{T}$</b>：$\nu=1/T$ 是频率（Hz），$T$ 是周期（s）。一个周期相位走 $2\pi$，故 $\omega T=2\pi$。三者知一求二，$\omega$ 是"每秒转过的相角"。旋转矢量法里它就是矢量转动的角速度。</div>
+<div class="fe-l"><b>单摆 $\omega=\sqrt{g/l},\ T=2\pi\sqrt{l/g}$</b>：$g\approx9.8\ \mathrm{m/s^2}$，$l$ 为摆长（m）。此时等效 $k=mg/l$ 再除以 $m$ 得 $g/l$。<b>仅在 $\theta&lt;5^\circ$ 的小角度近似 $\sin\theta\approx\theta$ 下成立</b>，且与摆球质量无关。</div>
+<div class="fe-l"><b>适用条件</b>：线性回复力、一维、无阻尼自由振动。若出现阻尼或驱动力，$\omega$ 与 $A$ 都会改变（见考点 11-6）。</div></div></div>
 
     <div class="deep"><span class="dt">单摆为什么只能"小角度"？</span>
       单摆的回复力矩是 $-mgl\sin\theta$，运动方程 $\dfrac{d^2\theta}{dt^2}+\dfrac{g}{l}\sin\theta=0$，这是<b>非线性</b>的，严格解不是简谐振动。只有当 $\theta$ 很小（一般 &lt;5°）时用 $\sin\theta\approx\theta$，才退化成 $\dfrac{d^2\theta}{dt^2}+\dfrac{g}{l}\theta=0$，得到 $T=2\pi\sqrt{l/g}$。角度大时周期会随振幅变大——这正好反证了"等时性"只在简谐近似下成立。
@@ -348,7 +369,14 @@
       在 $t=0$：$x_0=A\cos\varphi$，$v_0=-A\omega\sin\varphi$。两式平方相加消去 $\varphi$：
       $$A=\sqrt{x_0^{2}+\frac{v_0^{2}}{\omega^{2}}},\qquad \tan\varphi=-\frac{v_0}{\omega x_0}.$$
       <b>$\varphi$ 的象限必须由 $\cos\varphi=x_0/A$ 与 $\sin\varphi=-v_0/(A\omega)$ 的符号共同决定</b>，不能只靠 $\tan$。
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$x_0=A\cos\varphi,\ v_0=-A\omega\sin\varphi$</b>：把 $t=0$ 代入振动方程与速度式。$x_0,v_0$ 是题目给的初始位移与初速度（带<b>正负号</b>，取决于你选的正方向），$\omega$ 需先由系统求出。这两式是"由初始条件定解"的全部起点。</div>
+<div class="fe-l"><b>$A=\sqrt{x_0^2+\dfrac{v_0^2}{\omega^2}}$</b>：两式分别除以 $A$ 与 $A\omega$ 后平方相加，用 $\cos^2\varphi+\sin^2\varphi=1$ 消掉 $\varphi$。量纲检验：$v_0/\omega$ 是 $(\mathrm{m/s})/(\mathrm{1/s})=\mathrm m$，与 $x_0$ 同量纲 ✓。物理含义：$x_0^2$ 对应初始势能、$v_0^2/\omega^2$ 对应初始动能，开方即得总振幅。</div>
+<div class="fe-l"><b>$\tan\varphi=-\dfrac{v_0}{\omega x_0}$</b>：两式相除得到。<b>$\tan$ 的周期是 $\pi$，单靠它无法区分 $\varphi$ 与 $\varphi+\pi$</b>，必须用 $\cos\varphi=x_0/A$（定左右）与 $\sin\varphi=-v_0/(A\omega)$（定上下）共同定象限，或直接用旋转矢量图。这是本章大题最集中的失分点。</div>
+<div class="fe-l"><b>常用特例（采用 $x=A\cos(\omega t+\varphi)$ 约定，正方向向右）</b>：$x_0=A,v_0=0\Rightarrow\varphi=0$；$x_0=-A,v_0=0\Rightarrow\varphi=\pi$；$x_0=0,v_0&lt;0\Rightarrow\varphi=\pi/2$（向负方向过平衡位置）；$x_0=0,v_0&gt;0\Rightarrow\varphi=-\pi/2$ 或 $3\pi/2$；$x_0=A/2$ 且向 $+x$ 运动 ⇒ $\varphi=-\pi/3$。</div>
+<div class="fe-l"><b>$\varphi$ 的取值范围与主值</b>：习惯取 $(-\pi,\pi]$ 或 $[0,2\pi)$，两者相差 $2\pi$ 完全等价。$\varphi$ 依赖<b>时间零点与坐标正方向的选取</b>，题目若换计时起点，$\varphi$ 要相应加减 $\omega\Delta t$。</div>
+<div class="fe-l"><b>适用条件</b>：无阻尼自由简谐振动，且 $\omega$ 已知。若题目给的是"某时刻的状态"而非 $t=0$，把该时刻当作新的时间原点即可。</div></div></div>
 
     <div class="deep"><span class="dt">四种典型初态（务必背熟，选择题秒选）</span>
       <ul>
@@ -418,7 +446,14 @@
     <div class="formula"><span class="ft">常用结论（可直接记）</span>
       从平衡位置到 $x=A/2$：$\Delta\phi=\pi/6$，$\Delta t=T/12$；从 $x=A/2$ 到端点 $A$：$\Delta\phi=\pi/3$，$\Delta t=T/6$；<br>
       从平衡位置到端点 $A$：$\Delta\phi=\pi/2$，$\Delta t=T/4$；一个完整周期 $\Delta\phi=2\pi$，$\Delta t=T$。
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>总换算式 $\Delta t=\dfrac{\Delta\phi}{\omega}=\dfrac{\Delta\phi}{2\pi}T$</b>：旋转矢量以角速度 $\omega$ 匀速逆时针转动，转过相角 $\Delta\phi$ 所需时间就是 $\Delta\phi/\omega$。这是本考点<b>唯一需要记的公式</b>，下面几条都是它的推论。</div>
+<div class="fe-l"><b>平衡位置 → $x=A/2$：$\Delta\phi=\pi/6,\ \Delta t=T/12$</b>：矢量投影从 $0$ 变到 $A/2$ 时转过 $\arcsin(1/2)=\pi/6$，故 $\Delta t=(\pi/6)/(2\pi)T=T/12$。注意"平衡位置"指 $x=0$，且必须明确<b>朝哪个方向</b>运动，否则可能对应另一侧。</div>
+<div class="fe-l"><b>$x=A/2$ → 端点 $A$：$\Delta\phi=\pi/3,\ \Delta t=T/6$</b>：从 $\pi/6$ 转到 $0$（或由投影关系 $\arccos(1/2)=\pi/3$），$\Delta t=(\pi/3)/(2\pi)T=T/6$。两段相加 $T/12+T/6=T/4$，正好是"平衡位置 → 端点"的 $\Delta\phi=\pi/2,\ \Delta t=T/4$ ✓。</div>
+<div class="fe-l"><b>一个完整周期 $\Delta\phi=2\pi,\ \Delta t=T$</b>：矢量转一圈回到原状态。同理半周期 $\Delta\phi=\pi,\ \Delta t=T/2$，位移反号、速度反号。</div>
+<div class="fe-l"><b>"最短时间"怎么取</b>：矢量<b>只能逆时针转</b>，从初态到末态若有两个可能角度，取<b>较小的那个</b>；若初末状态还给了速度方向，用速度的符号判断矢量在上半圆还是下半圆，从而定出唯一初末位置。</div>
+<div class="fe-l"><b>适用条件</b>：严格简谐振动（匀速旋转）；旋转矢量长度恒为 $A$，其端点在 $x$ 轴上的投影才是位移（有的教材用 $y$ 轴投影，结论一致）。</div></div></div>
 
     <div class="exam">两类题：① 给一张"位置 + 速度方向"的示意图，直接定初相；② 求从状态 A 到状态 B 的最短时间（含"第一次""再次"等字眼）。用旋转矢量画个圆，标出两个矢量位置，量出夹角即可。</div>
     <div class="method">四步：① 由 $x$ 定 $\cos\phi$，得到两个候选角；② 由 $v$ 的符号定 $\sin\phi$ 符号，确定唯一象限；③ 画圆标出起止矢量；④ 沿逆时针取<b>最小正角</b>（求"最短时间"时）或按题意累加 $2\pi$，再除以 $\omega$。</div>
@@ -477,7 +512,14 @@
       $E_k=\dfrac12mv^2=\dfrac12kA^2\sin^2(\omega t+\varphi)$，$E_p=\dfrac12kx^2=\dfrac12kA^2\cos^2(\omega t+\varphi)$<br>
       <b>$E=E_k+E_p=\dfrac12kA^2=\dfrac12m\omega^2A^2$（守恒，与 $t$ 无关）</b><br>
       由能量求速度：$|v|=\omega\sqrt{A^2-x^2}$；$\overline{E_k}=\overline{E_p}=\dfrac14kA^2$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$E_k=\frac12mv^2,\ E_p=\frac12kx^2$</b>：动能（$\mathrm{kg}$ 与 $\mathrm{m/s}$）与弹性势能（$k$ 单位 $\mathrm{N/m}$、$x$ 单位 m），单位均为 J。<b>势能零点取在平衡位置</b> $x=0$。把 $v=-A\omega\sin(\omega t+\varphi)$、$x=A\cos(\omega t+\varphi)$ 代入并用 $k=m\omega^2$，即得两式的 $\frac12kA^2\sin^2$ / $\cos^2$ 形式。</div>
+<div class="fe-l"><b>$E=E_k+E_p=\frac12kA^2=\frac12m\omega^2A^2$</b>：$\sin^2+\cos^2=1$ ⇒ 总能量<b>与 $t$ 无关、守恒</b>，且正比于 $A^2$。$\frac12m\omega^2A^2$ 由 $k=m\omega^2$ 得到，两种写法等价。能量与 $\varphi$ 无关，因为振幅已包含全部强度信息。</div>
+<div class="fe-l"><b>$\overline{E_k}=\overline{E_p}=\frac14kA^2$</b>：$\sin^2$、$\cos^2$ 在一个周期内的时间平均值都是 $1/2$，故各占总能量一半。注意是<b>时间平均</b>；动能和势能各自以 $2\omega$ 的频率振荡（一个周期内互换两次）。</div>
+<div class="fe-l"><b>$|v|=\omega\sqrt{A^2-x^2}$</b>：由 $\frac12mv^2+\frac12kx^2=\frac12kA^2$ 与 $k=m\omega^2$ 解出。给定位移求速率的最快公式（注意只给大小，方向要另由运动状态判断）。$x=0$ 时 $v=\omega A$，$x=\pm A$ 时 $v=0$ ✓。</div>
+<div class="fe-l"><b>与波动能量的区别（重要）</b>：单个振子的 $E_k+E_p$ 守恒、两者反相变化；而<b>行波体元</b>的动能与势能<b>同相</b>变化、总能量不守恒，能量随波流动（见考点 12-4）。判断题最爱在这里混淆。</div>
+<div class="fe-l"><b>适用条件</b>：无阻尼自由振动；有阻尼时 $A$ 随时间衰减、$E\propto A^2$ 递减；竖直弹簧悬挂时重力势能已被吸收进"平衡位置"，上式形式不变。</div></div></div>
 
     <div class="exam">① 求某位置处 $E_k:E_p$；② 求 $E_k=E_p$ 的位置（经典答案 $x=\pm A/\sqrt2$）；③ 已知总能量或最大速度反求振幅；④ 弹簧振子突然改变质量/劲度系数后新振幅与能量（用能量守恒 + 该瞬间 $x,v$ 连续）。</div>
     <div class="tip">$E\propto A^2$：振幅翻倍，能量变 4 倍。另外 $E_k$ 与 $E_p$ 是<b>此消彼长</b>（一个最大时另一个为零），这与第 12 章<b>波动中质元的动能与势能同步变化</b>恰好相反，是跨章节最经典的对比陷阱。</div>
@@ -537,7 +579,15 @@
       $x=x_1+x_2=A\cos(\omega t+\varphi)$，$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)}$<br>
       $\tan\varphi=\dfrac{A_1\sin\varphi_1+A_2\sin\varphi_2}{A_1\cos\varphi_1+A_2\cos\varphi_2}$（象限由分子分母符号定）<br>
       <b>加强</b> $\Delta\varphi=\pm2k\pi\Rightarrow A=A_1+A_2$；<b>减弱</b> $\Delta\varphi=\pm(2k+1)\pi\Rightarrow A=|A_1-A_2|$（$k=0,1,2,\dots$）
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$x=x_1+x_2=A\cos(\omega t+\varphi)$</b>：两个<b>同方向、同频率</b>的简谐振动叠加后仍是同频率简谐振动。这是"同频合成"结论成立的前提，频率不同会得到拍或更复杂的运动。</div>
+<div class="fe-l"><b>$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)}$</b>：本质是<b>余弦定理</b>——把两个振动看成两个长度 $A_1,A_2$ 的旋转矢量，夹角恰为初相差 $\Delta\varphi=\varphi_2-\varphi_1$，合矢量长度即 $A$。$A$ 取值范围 $|A_1-A_2|\le A\le A_1+A_2$。</div>
+<div class="fe-l"><b>$\tan\varphi=\dfrac{A_1\sin\varphi_1+A_2\sin\varphi_2}{A_1\cos\varphi_1+A_2\cos\varphi_2}$</b>：合矢量在两轴上分量的比值（$\tan\varphi=A_y/A_x$ 的推广形式）。同样要由分子、分母的<b>符号共同定象限</b>，不能只看 $\tan$。</div>
+<div class="fe-l"><b>加强 $\Delta\varphi=\pm2k\pi\Rightarrow A=A_1+A_2$</b>：两矢量同向，$\cos\Delta\varphi=1$。若 $A_1=A_2=A_0$，合振幅 $2A_0$、光强/能量变为 4 倍（$\propto A^2$），这是干涉加强的能量来源（能量重新分配，并非凭空增加）。</div>
+<div class="fe-l"><b>减弱 $\Delta\varphi=\pm(2k+1)\pi\Rightarrow A=|A_1-A_2|$</b>：两矢量反向，$\cos\Delta\varphi=-1$；$A_1=A_2$ 时完全抵消。$k=0,1,2,\dots$，$2\pi$ 周期使 $k$ 可取任意整数。</div>
+<div class="fe-l"><b>$\Delta\varphi$ 为什么等于初相差</b>：两振动同频 ⇒ 任意时刻相位差 $(\omega t+\varphi_2)-(\omega t+\varphi_1)=\varphi_2-\varphi_1$ 恒定。若频率不同，相位差随时间变，不能套此式。</div>
+<div class="fe-l"><b>适用条件</b>：同频、同方向、同一质点；对波则是"同频、同振动方向、同一空间点"的两列波（见考点 12-6，那里 $\Delta\varphi$ 由波程差决定）。</div></div></div>
 
     <div class="deep"><span class="dt">推广：N 个同频率振动的合成</span>
       N 个等振幅 $A_0$、相邻相位差同为 $\delta$ 的振动叠加，合振幅 $A=A_0\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}$。当 $\delta=0$ 时 $A=NA_0$（全同相最强）；当 $N\delta=2k\pi$ 且 $\delta\ne0$ 时 $A=0$（矢量首尾相接成闭合多边形）。这个结论在第 14 章<b>光栅衍射</b>里会以「多缝干涉因子」的形式再次出现，值得提前留个印象。</div>
@@ -592,7 +642,14 @@
       消去 $t$ 得轨迹方程：$\dfrac{x^2}{A_1^2}+\dfrac{y^2}{A_2^2}-\dfrac{2xy}{A_1A_2}\cos\delta=\sin^2\delta$，其中 $\delta=\varphi_2-\varphi_1$<br>
       $\delta=0$ 或 $\pi$ ⇒ 退化为直线；$\delta=\pm\pi/2$ 且 $A_1=A_2$ ⇒ 圆；一般 $\delta$ ⇒ 椭圆<br>
       <b>频率比</b> $\omega_x:\omega_y=m:n$（互质整数）⇒ 闭合稳定李萨如图，切点数/交点数可反推频率比
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$x=A_1\cos(\omega t+\varphi_1),\ y=A_2\cos(\omega t+\varphi_2)$</b>：同一质点在两个<b>互相垂直</b>方向上的同频振动，$A_1,A_2$ 为各自振幅（m），$\delta=\varphi_2-\varphi_1$ 为相位差。消去 $t$ 得空间轨迹（不是时间函数），即李萨如图形。</div>
+<div class="fe-l"><b>$\dfrac{x^2}{A_1^2}+\dfrac{y^2}{A_2^2}-\dfrac{2xy}{A_1A_2}\cos\delta=\sin^2\delta$</b>：一般椭圆方程，含 $xy$ 交叉项说明椭圆主轴相对坐标轴倾斜，倾角由 $\delta$ 与 $A_1/A_2$ 共同决定。量纲：各项均无量纲 ✓。</div>
+<div class="fe-l"><b>$\delta=0$ 或 $\pi$ ⇒ 直线</b>：右端 $\sin^2\delta=0$、$\cos\delta=\pm1$，方程退化为 $\left(\dfrac{x}{A_1}\mp\dfrac{y}{A_2}\right)^2=0$，即 $y=\pm\dfrac{A_2}{A_1}x$。$\delta=\pm\pi/2$ 且 $A_1=A_2$ 时交叉项为零、系数相等 ⇒ <b>圆</b>；若 $A_1\ne A_2$ 则是<b>正椭圆</b>（轴与坐标轴重合）。</div>
+<div class="fe-l"><b>旋向</b>：$\delta&gt;0$ 与 $\delta&lt;0$ 对应两种相反的绕行方向，判断题常给"某时刻从 $+x$ 转向 $\pm y$"来定旋向。写 $E_x=A_1\cos\omega t,\ E_y=A_2\cos(\omega t+\delta)$，看 $t$ 稍增时矢端往哪边走即可。</div>
+<div class="fe-l"><b>$\omega_x:\omega_y=m:n$（互质整数）⇒ 闭合稳定李萨如图</b>：频率成简单整数比时轨迹周期性闭合；用图形与水平/竖直切线的切点数之比可反推频率比（$n_x:n_y=\omega_y:\omega_x$ 之类，按教材约定）。</div>
+<div class="fe-l"><b>与第 15 章的呼应</b>：<b>偏振态就是这个方程</b>——把 $x,y$ 换成电场的两垂直分量 $E_x,E_y$，$\delta$ 换成 o、e 光的相位差，线/圆/椭圆偏振光就一一对应上面的直线/圆/椭圆。学偏振时回看本考点会省一半力气。</div></div></div>
 
     <div class="exam">概念与判断题为主：给 $\delta$ 判断轨迹形状与旋转方向；给李萨如图形求频率比（$f_y/f_x=$ 水平切点数 / 垂直切点数，或直接数"与水平线、竖直线的最多交点"）。</div>
     <div class="tip">$\delta=\pm\pi/2$ 时若 $A_1\ne A_2$，轨迹是<b>正椭圆</b>（轴与坐标轴平行），不是圆。别把"相位差 $\pi/2$"和"圆"直接划等号，圆还要求振幅相等。这和第 13 章「圆偏振光」的两个条件完全对应。</div>
@@ -770,7 +827,15 @@
 
     <div class="formula"><span class="ft">核心公式</span>
       $u=\dfrac{\lambda}{T}=\lambda\nu=\dfrac{\omega}{k}$，其中波数 $k=\dfrac{2\pi}{\lambda}$，$\omega=2\pi\nu=\dfrac{2\pi}{T}$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$u$</b>：波速（相速度，$\mathrm{m/s}$），<b>由介质的性质决定</b>（如弦上 $u=\sqrt{T_{张力}/\mu}$，声速 $u=\sqrt{\gamma RT/M}$），与波源怎么振无关。</div>
+<div class="fe-l"><b>$\lambda$</b>：波长（m），同一时刻相邻两个同相位点之间的距离，也就是一个周期内波传播的距离 $\lambda=uT$。</div>
+<div class="fe-l"><b>$T,\ \nu,\ \omega$</b>：周期（s）、频率（$\mathrm{Hz}$，$\nu=1/T$）、角频率（$\mathrm{rad/s}$，$\omega=2\pi\nu$）。<b>这三个由波源决定，波跨介质时保持不变</b>。</div>
+<div class="fe-l"><b>$k=\dfrac{2\pi}{\lambda}$</b>：波数（$\mathrm{rad/m}$），表示单位长度上累积的相位；$k\lambda=2\pi$ 即"走一个波长，相位落后 $2\pi$"。它也是波动方程里 $kx$ 项的系数，$\omega/k=u$ 说明 $u$ 是相位传播速度。</div>
+<div class="fe-l"><b>$u=\lambda\nu=\lambda/T=\omega/k$</b>：四式完全等价，选择取决于题目给了哪两个量。量纲检验 $\omega/k=(\mathrm{1/s})/(\mathrm{1/m})=\mathrm{m/s}$ ✓。</div>
+<div class="fe-l"><b>最重要的推论</b>：波从介质 1 进入介质 2 时 $\nu$（及 $T,\omega$）不变，$u$ 改变 ⇒ $\lambda$ 按 $\lambda_2/\lambda_1=u_2/u_1$ 改变。<b>"频率不变、波长变"是折射、光程、薄膜干涉所有公式的基础。</b></div>
+<div class="fe-l"><b>符号提醒</b>：这里的 $k$ 是波数，与第 11 章弹簧<b>劲度系数 $k$</b> 完全无关；同一份卷子里两个 $k$ 都可能出现，看上下文区分。</div></div></div>
 
     <div class="deep"><span class="dt">波形图 vs 振动图（最高频的读图陷阱）</span>
       <ul>
@@ -824,7 +889,15 @@
       <b>沿 $-x$ 传播</b>：把上面所有式中的 $kx$ 改成 $+kx$（即 $t+x/u$）<br>
       其中 $k=2\pi/\lambda=\omega/u$。已知某点 $x_0$ 的振动方程 $y_{x_0}=A\cos(\omega t+\varphi_{x_0})$ 时：
       $$y(x,t)=A\cos\left[\omega t+\varphi_{x_0}-\frac{2\pi(x-x_0)}{\lambda}\right]\quad(+x\ \text{传播})$$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$y$</b>：$x$ 处质点在 $t$ 时刻相对平衡位置的位移（m）。<b>波动方程是 $(x,t)$ 的二元函数</b>，而振动方程只是 $t$ 的一元函数——固定 $x$ 得该点振动方程，固定 $t$ 得该时刻波形图，这是读图题的关键。</div>
+<div class="fe-l"><b>$\omega\left(t-\dfrac{x}{u}\right)+\varphi$</b>：$x/u$ 是波从原点传到 $x$ 处所需时间，所以 $x$ 处在 $t$ 时刻的状态 = 原点在<b>较早时刻</b> $t-x/u$ 的状态，这叫<b>延迟（滞后）效应</b>。沿 $+x$ 传播取 $t-x/u$，沿 $-x$ 传播取 $t+x/u$。</div>
+<div class="fe-l"><b>$\omega t-kx+\varphi$</b>：$kx$ 是传播到 $x$ 处累积的相位滞后，$k=2\pi/\lambda=\omega/u$（$\mathrm{rad/m}$）。$\varphi$ 是<b>原点 $x=0$ 处</b>的初相。负号对应 $+x$ 方向；改成 $+kx$ 即 $-x$ 方向。</div>
+<div class="fe-l"><b>$2\pi\left(\dfrac{t}{T}-\dfrac{x}{\lambda}\right)+\varphi$</b>：最适合直接代数计算的形式（把 $t$ 用周期数、$x$ 用波长数表示）。三种写法用 $\omega=2\pi/T,\ k=2\pi/\lambda,\ u=\lambda/T$ 可自由互化，考试常要求互化。</div>
+<div class="fe-l"><b>已知 $x_0$ 处振动方程 $y_{x_0}=A\cos(\omega t+\varphi_{x_0})$ 时</b>：$y(x,t)=A\cos\left[\omega t+\varphi_{x_0}-\dfrac{2\pi(x-x_0)}{\lambda}\right]$（沿 $+x$）。即"从已知点出发，每向传播方向走 $\Delta x$，相位就落后 $2\pi\Delta x/\lambda$"。若沿 $-x$ 传播，减号变加号。</div>
+<div class="fe-l"><b>各量的归属</b>：$A,\omega,\nu,T$ 由<b>波源</b>定；$u$ 由<b>介质</b>定；$\lambda=u/\nu$ 由两者共同定；$\varphi$ 由计时零点与坐标原点选法定。写方程前先按这四条把量凑齐。</div>
+<div class="fe-l"><b>适用条件</b>：均匀、无吸收介质中的<b>平面简谐波</b>（$A$ 不随 $x$ 衰减）；球面波需加 $A\propto1/r$，阻尼介质需加衰减因子。</div></div></div>
 
     <div class="deep"><span class="dt">三大题型与固定套路</span>
       <b>题型 A｜由振动方程写波动方程：</b>先由 $T$ 与 $u$ 求 $\lambda=uT$（或 $k=\omega/u$），再套延迟公式。<br>
@@ -887,7 +960,15 @@
       <b>平均能流密度（波的强度）</b> $I=\overline w\,u=\dfrac12\rho u\omega^2A^2$　单位 $\mathrm{W/m^2}$<br>
       平均能流 $\overline P=IS$（$S$ 为垂直于传播方向的面积）；球面波 $I\propto1/r^2$，$A\propto1/r$<br>
       声强级 $L=10\lg\dfrac{I}{I_0}\ \mathrm{dB}$，$I_0=10^{-12}\ \mathrm{W/m^2}$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$w=\rho A^2\omega^2\sin^2(\omega t-kx+\varphi)$</b>：<b>能量密度</b>（$\mathrm{J/m^3}$），即单位体积介质中动能+势能之和。$\rho$ 为介质密度（$\mathrm{kg/m^3}$），$A$ 振幅（m），$\omega$ 角频率（$\mathrm{1/s}$）。量纲：$\mathrm{kg/m^3\cdot m^2/s^2}=\mathrm{J/m^3}$ ✓。注意它<b>随 $x,t$ 振荡</b>，且与 $\sin^2$ 成正比（行波体元动能与势能同相，这点与孤立振子相反）。</div>
+<div class="fe-l"><b>$\overline w=\frac12\rho A^2\omega^2$</b>：对时间取平均（$\overline{\sin^2}=1/2$）。这是最常直接代入的量。</div>
+<div class="fe-l"><b>$I=\overline w\,u=\frac12\rho u\omega^2A^2$</b>：<b>平均能流密度 / 波的强度</b>（$\mathrm{W/m^2}$），等于平均能量密度乘波速——想象单位时间内长 $u$ 的一段"能量柱"穿过单位面积。<b>$I\propto A^2$、$\propto\omega^2$、$\propto u$</b>，三个比例关系是定性题的核心；振幅加倍强度变 4 倍，与第 11 章 $E\propto A^2$ 一致。</div>
+<div class="fe-l"><b>$\overline P=IS$</b>：平均能流（功率，W），$S$ 为<b>垂直于传播方向</b>的面积（$\mathrm{m^2}$）。若面不垂直需取投影 $S_\perp=S\cos\theta$。</div>
+<div class="fe-l"><b>球面波 $I\propto1/r^2,\ A\propto1/r$</b>：由功率守恒 $I\cdot4\pi r^2=$ 常数 ⇒ $I\propto1/r^2$，再由 $I\propto A^2$ ⇒ $A\propto1/r$。所以球面波方程应写成 $y=\dfrac{A_0}{r}\cos(\omega t-kr+\varphi)$，不再是等幅平面波。</div>
+<div class="fe-l"><b>$L=10\lg\dfrac{I}{I_0}\ \mathrm{dB},\ I_0=10^{-12}\ \mathrm{W/m^2}$</b>：<b>声强级</b>，无量纲"分贝"，$\lg$ 为以 10 为底的对数，$I_0$ 是听阈参考强度。$I$ 每乘 10，$L$ 加 $10$ dB；乘 2 约加 $3$ dB。两独立声源叠加是强度相加（$I=I_1+I_2$），不是分贝相加。</div>
+<div class="fe-l"><b>适用条件</b>：简谐行波、线性介质、无吸收；$I$ 是<b>时间平均</b>量。驻波的平均能流为零（能量只在波节与波腹间往复，不向外输送），别套 $I=\overline w u$。</div></div></div>
 
     <div class="exam">① 判断波中质元动能与势能关系（同步、相等）；② $I\propto A^2\omega^2$ 的比例计算；③ 球面波距离加倍时 $I$、$A$ 如何变；④ 声强级的分贝换算（每 10 倍 = +10 dB，每 2 倍 ≈ +3 dB）。</div>
     <div class="tip">与第 11 章对照记：<b>振动系统</b>（孤立振子）$E_k+E_p=$ 常量，二者反相；<b>波动质元</b>（开放系统，能量不断流进流出）总机械能不守恒，$E_k=E_p$ 且同步变化。这是选择题最爱考的对比。</div>
@@ -933,9 +1014,16 @@
 
     <div class="formula"><span class="ft">由惠更斯原理推出折射定律</span>
       波从介质 1 进介质 2，在同一时间内子波在两介质中传播距离分别为 $u_1t$、$u_2t$，几何上给出
-      $$\frac{\sin i}{\sin r}=\frac{u_1}{u_2}=\frac{n_1}{n_2}\quad(\text{对光：}n=c/u)$$
+      $$\frac{\sin i}{\sin r}=\frac{u_1}{u_2}=\frac{n_2}{n_1}\quad(\text{对光：}n=c/u)$$
       注意：机械波波速在密介质中通常更大，而光在光密介质中更慢，因此"折射向法线偏折"的方向对两者要分别判断。
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$i,\ r$</b>：入射角与折射角，都<b>相对界面法线</b>量取（不是相对界面）。$\sin i/\sin r$ 无量纲。</div>
+<div class="fe-l"><b>$u_1,u_2$</b>：波在介质 1、2 中的波速（$\mathrm{m/s}$）。用惠更斯原理：同一时间 $t$ 内，子波在两介质中分别走 $u_1t$、$u_2t$，由波面几何得 $\dfrac{\sin i}{\sin r}=\dfrac{u_1}{u_2}$。这就是折射定律的<b>波动推导</b>，也说明折射根源于两介质中波速不同。</div>
+<div class="fe-l"><b>$n_1,n_2$</b>：绝对折射率（无量纲），对光 $n=c/u$。由 $u=c/n$ 得 $\dfrac{u_1}{u_2}=\dfrac{c/n_1}{c/n_2}=\dfrac{n_2}{n_1}$，于是 $\dfrac{\sin i}{\sin r}=\dfrac{n_2}{n_1}$，等价于大家熟悉的 $n_1\sin i=n_2\sin r$。<b>务必注意顺序</b>：波速比是 $u_1/u_2$，折射率比却是 $n_2/n_1$（<span class="fe-u">本站早期版本曾误写为 $n_1/n_2$，此处已更正</span>）。</div>
+<div class="fe-l"><b>方向判断</b>：$u_2&lt;u_1$（即 $n_2&gt;n_1$，光进入光密介质）⇒ $\sin r&lt;\sin i$ ⇒ $r&lt;i$，折射线<b>向法线偏折</b>；反之远离法线。<b>机械波与光相反</b>：机械波在"更密/更硬"的介质中通常更快，故偏折方向要按 $u$ 而不是按"密度直觉"判断。</div>
+<div class="fe-l"><b>与频率不变性联用</b>：跨介质时 $\nu$ 不变，$u=\lambda\nu$ ⇒ $\dfrac{\lambda_1}{\lambda_2}=\dfrac{u_1}{u_2}=\dfrac{n_2}{n_1}$，即 $\lambda_2=\lambda_1\dfrac{n_1}{n_2}$。真空波长 $\lambda$ 与介质中波长 $\lambda_n=\lambda/n$ 的关系由此而来，是第 13 章光程概念的起点。</div>
+<div class="fe-l"><b>适用条件</b>：各向同性均匀介质、平整界面、几何光学/傍轴近似；晶体双折射时 e 光一般不满足此式（见考点 15-4）。</div></div></div>
 
     <div class="exam">概念题为主：惠更斯原理的内容；衍射明显条件；用子波作图解释反射/折射；声波与光波衍射难易的对比。第 14 章的惠更斯–菲涅耳原理是它的升级版（加了"子波相干叠加"）。</div>
     <div class="tip">惠更斯原理只能给出波前的<b>位置</b>，不能给出各方向强度分布；要定量算衍射光强必须靠第 14 章的惠更斯–菲涅耳原理（引入倾斜因子 + 相位相干叠加）。别把两者的能力混了。</div>
@@ -981,7 +1069,15 @@
       <b>加强</b>：$\delta=\pm k\lambda\ (\Delta\phi=\pm2k\pi)\Rightarrow A=A_1+A_2$<br>
       <b>减弱</b>：$\delta=\pm(2k+1)\dfrac{\lambda}{2}\ (\Delta\phi=\pm(2k+1)\pi)\Rightarrow A=|A_1-A_2|$<br>
       一般（两源初相差 $\Delta\varphi_0\ne0$）：$\Delta\phi=\Delta\varphi_0-\dfrac{2\pi\delta}{\lambda}$，加强改为 $\Delta\phi=\pm2k\pi$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$\delta=r_2-r_1$</b>：<b>波程差</b>（m），两列波从各自波源到相遇点走过的路程之差。它是把"初相差"翻译成"几何量"的桥梁（此处 $\delta$ 是长度，与第 13 章光程差 $\Delta$ 同义，别和考点 11-6 的相位差 $\delta$ 混淆）。</div>
+<div class="fe-l"><b>$\Delta\phi=\dfrac{2\pi\delta}{\lambda}$</b>：波程差换算成相位差的万能式，$\lambda$ 为该介质中的波长（m），$2\pi/\lambda$ 即波数 $k$。两源<b>同相</b>时，相遇点的相位差完全由 $\delta$ 决定。</div>
+<div class="fe-l"><b>$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\left(\dfrac{2\pi\delta}{\lambda}\right)}$</b>：把 $\Delta\phi=2\pi\delta/\lambda$ 代入考点 11-5 的合成振幅公式。它给出<b>空间各点振幅的分布</b>——这就是干涉条纹。</div>
+<div class="fe-l"><b>加强 $\delta=\pm k\lambda$</b>：$\cos(2\pi k)=1$，$A=A_1+A_2$；<b>减弱 $\delta=\pm(2k+1)\dfrac{\lambda}{2}$</b>：$\cos((2k+1)\pi)=-1$，$A=|A_1-A_2|$。$k=0,1,2,\dots$ 为干涉级次。等强度时减弱处完全静止（波节）。</div>
+<div class="fe-l"><b>两源初相差 $\Delta\varphi_0\ne0$ 时</b>：$\Delta\phi=\Delta\varphi_0-\dfrac{2\pi\delta}{\lambda}$（符号取决于 $\delta$ 定义方向）。此时不能直接套 $\delta=k\lambda$，要<b>先算总相位差</b>，再令 $\Delta\phi=\pm2k\pi$（加强）/$\pm(2k+1)\pi$（减弱）反解 $\delta$。这是提高题的常见变式。</div>
+<div class="fe-l"><b>相干条件</b>：频率相同、振动方向相同、相位差恒定。三者缺一不可；否则条纹随时间移动或根本不出现（见考点 13-8 相干性）。</div>
+<div class="fe-l"><b>与光的干涉对照</b>：光要改用<b>光程差</b> $\Delta=\sum n_ir_i$，且反射可能附加半波损失；机械波没有"折射率"与半波损失，直接几何路程差即可。</div></div></div>
 
     <div class="deep"><span class="dt">干涉的实质：能量重新分配</span>
       加强处振幅 $A_1+A_2$，强度 $\propto(A_1+A_2)^2$；减弱处 $\propto(A_1-A_2)^2$。两者平均 $\propto A_1^2+A_2^2$，正好等于两波单独强度之和。<b>干涉不产生也不消灭能量，只是把能量从减弱区"搬"到加强区</b>。若 $A_1=A_2$，减弱点振幅严格为零，这些点永远静止。</div>
@@ -1039,7 +1135,15 @@
       <b>波腹</b>（振幅 $2A$）：$\dfrac{2\pi x}{\lambda}=k\pi\Rightarrow x=k\dfrac{\lambda}{2}$；<b>波节</b>（振幅 0）：$x=(2k+1)\dfrac{\lambda}{4}$<br>
       相邻波节间距 = 相邻波腹间距 = $\dfrac{\lambda}{2}$；波节与相邻波腹间距 = $\dfrac{\lambda}{4}$<br>
       <b>两端固定弦</b>的驻波条件：$L=n\dfrac{\lambda}{2}\Rightarrow\nu_n=n\dfrac{u}{2L}\ (n=1,2,3,\dots)$，$\nu_1$ 为基频，其余为泛音
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$y=2A\cos\left(\dfrac{2\pi x}{\lambda}\right)\cos\omega t$</b>：入射波与反射波（等幅、反向传播）叠加的结果。关键在<b>变量分离</b>：$\cos(2\pi x/\lambda)$ 只管空间（振幅包络），$\cos\omega t$ 只管时间（各点同频同相振动）。所以驻波<b>没有波形传播</b>，各点只在原地振动，相邻波节之间同相、波节两侧反相。</div>
+<div class="fe-l"><b>$A(x)=2A\left|\cos\dfrac{2\pi x}{\lambda}\right|$</b>：位置 $x$ 处的振幅（m），$A$ 是每列行波的振幅，最大值 $2A$。加绝对值是因为振幅取正。</div>
+<div class="fe-l"><b>波腹 $x=k\dfrac{\lambda}{2}$</b>：由 $\cos(2\pi x/\lambda)=\pm1$ ⇒ $2\pi x/\lambda=k\pi$；<b>波节 $x=(2k+1)\dfrac{\lambda}{4}$</b>：由 $\cos=0$。故相邻波节（或波腹）间距 $\lambda/2$，波节与相邻波腹间距 $\lambda/4$。这三个"间距"是填空题最爱。</div>
+<div class="fe-l"><b>两端固定弦 $L=n\dfrac{\lambda}{2}\Rightarrow\nu_n=n\dfrac{u}{2L}$</b>：两端必为波节，弦长须容纳整数个半波长；$u=\sqrt{T/\mu}$ 由弦的张力与线密度定。$n=1$ 为<b>基频</b> $\nu_1=u/(2L)$，$n\ge2$ 为<b>泛音</b>（谐频），各频率成整数倍关系——这正是弦乐器发声的原理。</div>
+<div class="fe-l"><b>$k$</b>：整数（空间序号），$n$：正整数（振动模式序号）。别把 $k$ 与波数 $2\pi/\lambda$ 混淆，本考点内 $k$ 只作计数。</div>
+<div class="fe-l"><b>半波损失与相位</b>：波在<b>波密介质</b>界面反射（固定端）时相位突变 $\pi$，等效于多走 $\lambda/2$，故固定端形成波节；在波疏界面（自由端）反射无相位突变，形成波腹。写驻波方程时坐标原点取在波腹得 $\cos(2\pi x/\lambda)$，取在波节则得 $\sin(2\pi x/\lambda)$，两者只是平移。</div>
+<div class="fe-l"><b>能量</b>：驻波平均能流为零，能量在波节与波腹之间周期性交换，不向外传播——所以它是"驻"波，别对它套 $I=\overline w u$。</div></div></div>
 
     <div class="deep"><span class="dt">半波损失：判断界面是波节还是波腹</span>
       波从<b>波疏介质</b>（$u$ 大 / 波阻抗小）射向<b>波密介质</b>（$u$ 小 / 波阻抗大），在界面反射时反射波相位突变 $\pi$，等效于多（少）走了半个波长 —— 叫<b>半波损失</b>。此时入射波与反射波在界面处反相相消 ⇒ 界面是<b>波节</b>（固定端）。<br>
@@ -1098,7 +1202,14 @@
       分子：观察者<b>朝向</b>波源运动取 $+$（远离取 $-$）；分母：波源<b>朝向</b>观察者运动取 $-$（远离取 $+$）。<br>
       特例 1（源静止、观察者接近）：$\nu'=\dfrac{u+v_O}{u}\nu$　特例 2（观察者静止、源接近）：$\nu'=\dfrac{u}{u-v_S}\nu$<br>
       若 $v_S&gt;u$（超声速），公式失效，出现<b>冲击波 / 马赫锥</b>，$\sin\theta=u/v_S$。
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$\nu,\ \nu'$</b>：波源发出的频率与观察者<b>接收到</b>的频率（Hz）。多普勒效应改变的是接收频率，<b>波源频率本身不变</b>；$\nu'&gt;\nu$ 表示接近（音调变高），$\nu'&lt;\nu$ 表示远离。</div>
+<div class="fe-l"><b>$u$</b>：波在介质中的传播速度（$\mathrm{m/s}$），相对<b>介质</b>定义；<b>$v_O$</b> 观察者相对介质的速率；<b>$v_S$</b> 波源相对介质的速率。三者都必须相对同一参考系（介质），这是最容易出错的地方。</div>
+<div class="fe-l"><b>符号规则（分子看观察者、分母看波源）</b>：分子 $u\pm v_O$ —— 观察者<b>朝向</b>波源运动取 $+$（单位时间多撞上几个波峰，频率升高），远离取 $-$；分母 $u\mp v_S$ —— 波源<b>朝向</b>观察者运动取 $-$（波长被压短，频率升高），远离取 $+$。记忆口诀「<b>靠近都让 $\nu'$ 变大</b>」，再据此选符号比死记更稳。</div>
+<div class="fe-l"><b>物理机制不同</b>：观察者运动改变的是<b>相对波速</b>（$u\pm v_O$），波长 $\lambda$ 不变；波源运动改变的是<b>波长</b>（$\lambda'=(u\mp v_S)/\nu$，介质中波速仍为 $u$）。所以两个特例的分式形状不一样：$\dfrac{u+v_O}{u}$ 与 $\dfrac{u}{u-v_S}$。</div>
+<div class="fe-l"><b>特例与极限</b>：$v_O,v_S\ll u$ 时 $\nu'\approx\nu\left(1\pm\dfrac{v}{u}\right)$；波源静止、观察者远离可出现 $\nu'=0$（$v_O=u$）；$v_S&gt;u$ 时分母变负、<b>公式失效</b>，产生冲击波/马赫锥，$\sin\theta=u/v_S$（$\theta$ 为锥半角，马赫数 $M=v_S/u$）。</div>
+<div class="fe-l"><b>光的多普勒</b>：光无需介质，须用相对论公式 $\nu'=\nu\sqrt{\dfrac{1\pm\beta}{1\mp\beta}}$（$\beta=v/c$）；本题公式只对<b>机械波</b>成立。反射式测速（雷达/超声测血流）要<b>用两次</b>多普勒：先当观察者接收、再当运动的源反射，频移约 $\Delta\nu\approx2\nu v/u$。</div></div></div>
 
     <div class="exam">纯套公式的计算题：火车鸣笛、蝙蝠/声呐测速、雷达与天体红移（电磁波形式略有不同但定性一致）、"反射式多普勒"（先当观察者接收、再当波源发射，两次应用公式，频移约 $2v/u$）。</div>
     <div class="method">先画图判断"谁在动、朝谁动"，再定分子符号与分母符号，最后代数值。最容易错的是把 $v_S$ 放进分子或把两个符号同时弄反；记一句口诀：<b>靠近 = 分子变大或分母变小，总之 $\nu'$ 变大</b>。</div>
@@ -1256,7 +1367,15 @@
       光程 $L=nr$；多段介质 $L=\sum n_ir_i$；光程差 $\Delta=L_2-L_1$；相位差 $\delta=\dfrac{2\pi}{\lambda}\Delta$<br>
       <b>明纹（加强）：</b>$\Delta=\pm k\lambda$（$\delta=\pm2k\pi$）；<b>暗纹（减弱）：</b>$\Delta=\pm(2k+1)\dfrac{\lambda}{2}$（$\delta=\pm(2k+1)\pi$），$k=0,1,2,\dots$<br>
       <b>薄透镜的等光程性：</b>傍轴条件下，从物点到像点的各条光线光程相等（透镜不附加额外光程差），这是所有用透镜观察干涉条纹装置的前提。
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$L=nr$</b>：<b>光程</b>（m），介质折射率 $n$ 与光在其中走过的几何路程 $r$ 的乘积。物理含义：把光在介质中走 $r$ 折算成"同一时间内真空中能走多远"（因 $u=c/n$，时间 $t=r/(c/n)=nr/c=L/c$）。<b>光程相等 ⇔ 传播时间相等</b>，这正是比较相位的正确尺子。</div>
+<div class="fe-l"><b>$L=\sum n_ir_i,\ \Delta=L_2-L_1$</b>：多段介质光程相加；$\Delta$ 为两束光的<b>光程差</b>（m）。注意 $\Delta$ 是长度量纲，与考点 12-6 的波程差 $\delta$ 对应，只是把每段 $r_i$ 乘上 $n_i$。</div>
+<div class="fe-l"><b>$\delta=\dfrac{2\pi}{\lambda}\Delta$</b>：光程差 → 相位差（rad），$\lambda$ 是<b>真空中</b>波长（m）。因为光在介质中的波长 $\lambda_n=\lambda/n$，相位累积 $2\pi r/\lambda_n=2\pi nr/\lambda$，正好用光程。<b>用真空波长配光程，是本章所有公式不出错的保证。</b>（本式 $\delta$ 为相位差，与别处的波程差符号同名，看上下文。）</div>
+<div class="fe-l"><b>明纹 $\Delta=\pm k\lambda$（$\delta=\pm2k\pi$）</b>：两束光同相到达、相长；<b>暗纹 $\Delta=\pm(2k+1)\dfrac{\lambda}{2}$（$\delta=\pm(2k+1)\pi$）</b>：反相、相消。$k=0,1,2,\dots$ 为干涉级次，中央 $k=0$。<b>这是全书最通用的判据</b>：杨氏双缝、薄膜、劈尖、牛顿环、迈克尔逊统统先算 $\Delta$，再套这两条。</div>
+<div class="fe-l"><b>半波损失（额外 $\lambda/2$）</b>：光从光疏介质射向光密介质反射时，相位突变 $\pi$，等效光程多加 $\lambda/2$。判断口诀「<b>疏→密有损失，密→疏没有</b>」；若两束光<b>只有一束</b>发生半波损失，$\Delta$ 要补 $\lambda/2$；两束都有或都没有则相互抵消。第 13 章后面 4 个考点的差异几乎全在这里。</div>
+<div class="fe-l"><b>薄透镜的等光程性</b>：傍轴条件下，从物点到像点的各条光线光程相等（中间厚、两边薄，恰好补偿几何路程差），<b>透镜不引入额外光程差</b>。所以所有"用透镜把条纹成像到屏上"的装置，只需算透镜之前的 $\Delta$。</div>
+<div class="fe-l"><b>适用条件</b>：单色、相干、傍轴；介质无吸收、$n$ 与波长无关（忽略色散），否则不同波长条纹位置不同（白光彩色条纹）。</div></div></div>
 
     <div class="deep"><span class="dt">半波损失：最容易丢的 $\lambda/2$</span>
       光从<b>光疏</b>（$n$ 小）射向<b>光密</b>（$n$ 大）界面反射时，反射光相位突变 $\pi$，相当于光程多了（或少了）$\lambda/2$；从光密射向光疏反射则无此突变；<b>折射/透射光永远没有</b>半波损失。<br>
@@ -1319,7 +1438,15 @@
       光程差（空气中）$\delta=d\dfrac{x}{D}$<br>
       <b>明纹</b> $x_k=\pm k\dfrac{D\lambda}{d}\ (k=0,1,2,\dots)$；<b>暗纹</b> $x_k=\pm(2k+1)\dfrac{D\lambda}{2d}$<br>
       <b>条纹间距</b> $\Delta x=\dfrac{D\lambda}{d}$；角间距 $\Delta\theta=\dfrac{\lambda}{d}$；光强 $I=4I_0\cos^2\left(\dfrac{\pi d x}{D\lambda}\right)$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$d,\ D,\ x,\ \lambda$</b>：双缝间距（m）、缝到屏距离（m）、屏上点到中央亮纹的距离（m）、真空波长（m）。装置要求 $D\gg d$、$x\ll D$（傍轴/小角近似），否则 $\delta=d\dfrac{x}{D}$ 不成立。</div>
+<div class="fe-l"><b>$\delta=d\dfrac{x}{D}$</b>：空气中两束光的光程差。几何推导：$r_2-r_1\approx d\sin\theta\approx d\tan\theta=d\dfrac{x}{D}$，用的是 $\sin\theta\approx\tan\theta=x/D$ 的小角近似。它把屏上位置 $x$ 直接翻译成光程差。</div>
+<div class="fe-l"><b>明纹 $x_k=\pm k\dfrac{D\lambda}{d}$</b>：由 $\delta=k\lambda$ 解出；$k=0$ 为中央明纹（$x=0$ 处两光等光程）。<b>暗纹 $x_k=\pm(2k+1)\dfrac{D\lambda}{2d}$</b>：由 $\delta=(2k+1)\lambda/2$ 解出，暗纹位于相邻明纹正中。</div>
+<div class="fe-l"><b>$\Delta x=\dfrac{D\lambda}{d}$</b>：<b>条纹间距</b>（m），相邻明纹（或暗纹）之间的距离，与级次 $k$ 无关 ⇒ 条纹<b>等间距</b>。定性结论：$D$ 越大、$\lambda$ 越长、$d$ 越小，条纹越疏；这是最常考的定性题。把整个装置浸入折射率 $n$ 的液体，$\lambda\to\lambda/n$，条纹间距变 $1/n$（变密）。</div>
+<div class="fe-l"><b>$\Delta\theta=\dfrac{\lambda}{d}$</b>：<b>角间距</b>（rad），$\Delta\theta\approx\Delta x/D$，与 $D$ 无关，只由 $\lambda/d$ 决定。</div>
+<div class="fe-l"><b>$I=4I_0\cos^2\left(\dfrac{\pi d x}{D\lambda}\right)$</b>：设每束光单独到屏上的强度为 $I_0$，两束等强相干叠加得 $I=4I_0\cos^2(\Delta\phi/2)$，而 $\Delta\phi=2\pi\delta/\lambda=2\pi d x/(D\lambda)$，代入即得。$I_{max}=4I_0$（<b>不是</b> $2I_0$）、$I_{min}=0$，能量在空间重新分配，空间平均仍为 $2I_0$ ✓。</div>
+<div class="fe-l"><b>适用条件与修正</b>：① 双缝等宽等强，否则 $I_{min}\ne0$（见可见度）；② 忽略单缝衍射调制，实际条纹强度被 $\left(\dfrac{\sin\alpha}{\alpha}\right)^2$ 包络调制并可能<b>缺级</b>（见考点 14-5）；③ 一缝后加薄片时，$\delta$ 要加 $(n-1)e$，条纹整体平移 $N=(n-1)e/\lambda$ 条。</div></div></div>
 
     <div class="deep"><span class="dt">五种高频"动态变化"（背下来直接秒选）</span>
       <ul>
@@ -1388,7 +1515,15 @@
       基底玻璃 $n_3$，膜 $n_2$（要求 $n_1&lt;n_2&lt;n_3$，两次反射都有半波损失 ⇒ $\Delta=2n_2e$）<br>
       <b>增透</b>（反射相消，透射增强）：$2n_2e=(2k+1)\dfrac{\lambda}{2}$，最薄 $\;e_{min}=\dfrac{\lambda}{4n_2}$<br>
       <b>增反</b>（反射加强）：$2n_2e=k\lambda$，最薄 $\;e_{min}=\dfrac{\lambda}{2n_2}$（或选 $n_2&gt;n_3$ 的高折射率膜，使仅一次半波损失，$\lambda/4$ 厚度即可增反）
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$n_1,n_2,n_3$</b>：入射侧（空气）、薄膜、基底玻璃的折射率（无量纲）；<b>$e$</b>：膜厚（m）；<b>$\lambda$</b>：真空波长（m）；<b>$k=0,1,2,\dots$</b>：干涉级次。</div>
+<div class="fe-l"><b>$\Delta=2n_2e$</b>：正入射（或小角度）时，膜上表面反射光与下表面反射光的光程差 = 多走的来回 $2e$ 折算成光程 $2n_2e$。若入射角为 $i$，应改为 $2n_2e\cos\gamma$（$\gamma$ 为膜内折射角）。</div>
+<div class="fe-l"><b>为什么这里没有 $+\lambda/2$</b>：题目设 $n_1&lt;n_2&lt;n_3$，<b>两次反射都是"疏→密"</b>，都有半波损失，各加 $\lambda/2$，两者相互抵消 ⇒ 净 $\Delta=2n_2e$。若只有一次半波损失（如 $n_2&gt;n_3$ 的高折射率膜，或空气膜 $n_2&lt;n_3$ 但上表面是密→疏…），则 $\Delta=2n_2e+\lambda/2$。<b>先数半波损失次数，再写 $\Delta$</b>，这是薄膜题唯一的方法。</div>
+<div class="fe-l"><b>增透 $2n_2e=(2k+1)\dfrac{\lambda}{2}\Rightarrow e_{min}=\dfrac{\lambda}{4n_2}$</b>：让两束反射光<b>相消</b>（暗纹条件），反射能量减少 ⇒ 透射增强（能量守恒）。取 $k=0$ 得最小厚度 $\lambda/(4n_2)$，即膜内波长的 $1/4$。相机镜头镀膜、太阳能电池减反膜都用这个。</div>
+<div class="fe-l"><b>增反 $2n_2e=k\lambda\Rightarrow e_{min}=\dfrac{\lambda}{2n_2}$</b>：让反射光<b>相长</b>。注意此处 $k=0$ 给 $e=0$ 无意义，最小非零厚度取 $k=1$ 得 $\lambda/(2n_2)$。若改用 $n_2&gt;n_3$ 的高折射率膜（只有上表面一次半波损失，$\Delta=2n_2e+\lambda/2$），则 $\lambda/4$ 厚度即可增反，这也是高反膜的常见做法。</div>
+<div class="fe-l"><b>多层膜与波长适用性</b>：$e=\lambda/(4n_2)$ 只对<b>设计波长</b>严格相消，白光下其它波长仍有反射 ⇒ 镜头呈蓝紫色反光。多层镀膜可在更宽波段增透。</div>
+<div class="fe-l"><b>适用条件</b>：膜厚均匀、正入射或近正入射、$n_i$ 与波长无关；若要求"反射光相消"还要两束反射光<b>振幅接近</b>才消得干净（故选 $n_2\approx\sqrt{n_1n_3}$）。</div></div></div>
 
     <div class="exam">① 给 $e,n,\lambda$ 判断反射是加强还是减弱、求可见光中哪种颜色被增强/削弱；② 求增透膜最小厚度；③ 判断反射光与透射光的互补关系；④ 斜入射时 $\cos r$ 的使用与条纹移动（$e$ 变大时等倾圆环从中心"冒出"还是"缩进"）。</div>
     <div class="tip">第一件事永远是<b>数半波损失的次数</b>：$1|n|1$ 型薄膜（肥皂泡、油膜浮于水面且 $n_{油}&gt;n_{水}$ 时要具体分析）常加 $\lambda/2$；$1|1.38|1.5$ 型增透膜不加。搞反了整道题的明暗全错。</div>
@@ -1441,7 +1576,15 @@
       相邻条纹膜厚差 $\Delta e=\dfrac{\lambda}{2}$（介质中为 $\dfrac{\lambda}{2n}$）；<b>条纹间距 $l=\dfrac{\lambda}{2\theta}$</b>（介质中 $\dfrac{\lambda}{2n\theta}$）<br>
       <b>测细丝直径：</b>$d=L\tan\theta\approx L\theta=\dfrac{L\lambda}{2l}$，$L$ 为棱边到细丝的距离<br>
       <b>充液后：</b>$\lambda\to\lambda/n$，条纹变密 $n$ 倍
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$e$</b>：劈尖在考察点处的空气膜厚度（m）；<b>$\theta$</b>：劈尖角（rad，很小）；<b>$l$</b>：相邻条纹间距（m）；<b>$L$</b>：棱边到细丝/垫物的水平距离（m）；<b>$d$</b>：被测细丝直径（m）；<b>$\lambda$</b>：真空波长（m）。</div>
+<div class="fe-l"><b>$2e+\dfrac{\lambda}{2}=(2k+1)\dfrac{\lambda}{2}\Rightarrow e_k=k\dfrac{\lambda}{2}$</b>：空气劈尖（$n=1$）上下表面反射光的光程差为 $2e$，<b>只有下表面（空气→玻璃，疏→密）有半波损失</b>，故加 $\lambda/2$。令其等于暗纹条件，化简得 $e_k=k\lambda/2$。$k=0$ 时 $e=0$，即<b>棱边是暗纹</b>——这是判断半波损失存在的实验证据。</div>
+<div class="fe-l"><b>明纹 $2e+\dfrac{\lambda}{2}=k\lambda\Rightarrow e_k=(2k-1)\dfrac{\lambda}{4}$</b>：与暗纹交替；相邻明（或暗）纹对应的膜厚差 $\Delta e=\lambda/2$（介质中折射率 $n$ 时为 $\dfrac{\lambda}{2n}$）。<b>每增厚 $\lambda/2$，就多冒出一条条纹</b>，这是数条纹测厚度的依据。</div>
+<div class="fe-l"><b>$l=\dfrac{\lambda}{2\theta}$</b>：小角下 $e\approx x\theta$，故 $\Delta e=\theta\,l=\lambda/2$ ⇒ $l=\lambda/(2\theta)$（介质中 $\dfrac{\lambda}{2n\theta}$）。$\theta$ 越小条纹越疏，$\lambda$ 越长越疏。充液后 $\lambda\to\lambda/n$ ⇒ 条纹变密 $n$ 倍，这是测液体折射率的常用方法。</div>
+<div class="fe-l"><b>$d=L\tan\theta\approx L\theta=\dfrac{L\lambda}{2l}$</b>：把 $\theta=\lambda/(2l)$ 代入 $d\approx L\theta$。用量：数出长度 $L$ 内的条纹数 $N=L/l$，则 $d=N\lambda/2$。<b>测细丝直径、纸厚、微小位移的标准公式。</b></div>
+<div class="fe-l"><b>条纹走向与缺陷检测</b>：等厚干涉的条纹是<b>等厚线</b>，理想劈尖为平行于棱边的等距直条纹；若被测表面有凹凸，该处厚度突变 ⇒ 条纹局部弯曲，由弯曲方向与 $\lambda/2$ 可判断凹凸深度（考点常考"条纹向棱边弯 ⇒ 凸起还是凹陷"）。</div>
+<div class="fe-l"><b>适用条件</b>：单色光近正入射、$\theta$ 极小、膜厚远小于相干长度；若膜太厚（$\Delta$ 超过相干长度）条纹消失。</div></div></div>
 
     <div class="deep"><span class="dt">检测表面平整度：条纹为什么弯？</span>
       若被测平面有凹陷，该处空气膜<b>变厚</b>。同一条条纹代表等厚，所以要找到相同厚度就必须往<b>棱边方向（膜更薄的方向）移动</b> ⇒ 条纹向棱边弯曲；反之凸起则向远离棱边弯曲。口诀：<b>"凹向棱边，凸背离棱边"</b>（也可统一记为"条纹弯向厚度减小的一侧"）。凹陷深度 $\Delta h=\dfrac{b}{l}\cdot\dfrac{\lambda}{2}$，$b$ 为弯曲量。<br>
@@ -1500,7 +1643,15 @@
       <b>暗环</b> $r_k=\sqrt{kR\lambda}\ (k=0,1,2,\dots)$；<b>明环</b> $r_k=\sqrt{\left(k-\tfrac12\right)R\lambda}\ (k=1,2,\dots)$<br>
       $R=\dfrac{r_{k+m}^2-r_k^2}{m\lambda}=\dfrac{D_{k+m}^2-D_k^2}{4m\lambda}$（$D=2r$ 为直径）；膜内充 $n$ 时 $r_k=\sqrt{\dfrac{kR\lambda}{n}}$<br>
       中心为暗斑（$k=0$）；透镜上移 $h$ 时圆环向中心收缩并逐条消失
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$R$</b>：平凸透镜的曲率半径（m，通常很大）；<b>$r_k$</b>：第 $k$ 级暗环半径（m）；<b>$D_k=2r_k$</b>：直径（m）；<b>$k=0,1,2,\dots$</b>：暗环级次（$k=0$ 是中心暗斑）；<b>$m$</b>：所取两环的级次差；<b>$\lambda$</b>：真空波长。</div>
+<div class="fe-l"><b>几何关系 $r^2\approx2Re$</b>：由 $R^2=(R-e)^2+r^2$ 略去 $e^2$ 得 $e\approx r^2/(2R)$。牛顿环就是"厚度随半径平方变化"的空气劈尖，所以条纹是<b>同心圆环且内疏外密</b>。</div>
+<div class="fe-l"><b>暗环 $r_k=\sqrt{kR\lambda}$</b>：把 $e=r^2/(2R)$ 代入空气膜暗纹条件 $2e+\lambda/2=(2k+1)\lambda/2$（即 $e=k\lambda/2$）得 $r_k^2=kR\lambda$。<b>$r_k\propto\sqrt k$</b> 是"内疏外密"的定量来源，也是与等间距直条纹的最大区别。明环 $r_k=\sqrt{(k-\frac12)R\lambda}$（$k=1,2,\dots$）。</div>
+<div class="fe-l"><b>$R=\dfrac{r_{k+m}^2-r_k^2}{m\lambda}=\dfrac{D_{k+m}^2-D_k^2}{4m\lambda}$</b>：两式相减消去未知的附加光程（接触点不完美、有灰尘或透镜轻微上移都会引入常数厚度 $h$，而 $r^2$ 之差把它消掉）。<b>用直径平方差、不用单环半径</b>是本实验最重要的考点：既消除系统误差，又避免定圆心不准。膜内充折射率 $n$ 液体时 $r_k=\sqrt{kR\lambda/n}$，环变密。</div>
+<div class="fe-l"><b>中心为暗斑</b>：$k=0$ ⇒ $e=0$ 处仍有一次半波损失 ⇒ 相消，反射光看是暗斑（<b>透射光看则是亮斑</b>，明暗互补）。</div>
+<div class="fe-l"><b>透镜上移 $h$ 时</b>：各处膜厚同时增加 $h$，等厚线向中心收缩、环纹逐条"陷进"中心消失（每上移 $\lambda/2$ 消失一条）。反之向下压则环纹外冒。这是判断微小位移方向的高频题。</div>
+<div class="fe-l"><b>适用条件</b>：单色光、近正入射、$e\ll R$、反射光观察；用白光时只在中心附近见彩色环。若测的是透射光，明暗条件全部对调。</div></div></div>
 
     <div class="exam">① 求第 $k$ 级暗/明环半径；② 由两环直径反求 $R$ 或 $\lambda$；③ 动态变化：充水（$r\propto1/\sqrt n$，环变小变密）、透镜上移、换长波长（环变大）；④ 与劈尖的比较（直线 vs 圆、都是 $\Delta e=\lambda/2$）。</div>
     <div class="tip">题目常给<b>直径</b>而不是半径 —— 用 $R=\dfrac{D_{k+m}^2-D_k^2}{4m\lambda}$，别漏那个 4。另外 $k=0$ 对应中心暗斑，所以"第 5 个暗环"通常是 $k=5$（数的时候看清题目把中心算不算第 0 级）。</div>
@@ -1544,7 +1695,15 @@
       动镜移动 $d$ ⇒ 光程差改变 $\Delta=2d$ ⇒ 移过条纹数 $N=\dfrac{2d}{\lambda}$，即 $\;d=\dfrac{N\lambda}{2}$<br>
       一臂中插入厚 $e$、折射率 $n$ 的薄片（光往返穿过两次）⇒ 附加光程差 $2(n-1)e$，条纹移动 $N=\dfrac{2(n-1)e}{\lambda}$<br>
       两臂光程差 $\Delta=2d\cos i$（等倾时为同心圆环；$d=0$ 时视场均匀；$M_1,M_2'$ 不严格平行时为等厚直条纹）
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$d$</b>：动镜 $M_1$ 的移动距离（m）；<b>$N$</b>：视场中移过（冒出或消失）的条纹数（无量纲）；<b>$\lambda$</b>：真空波长；<b>$e,n$</b>：插入一臂的薄片厚度（m）与折射率；<b>$i$</b>：入射到反射镜的光线倾角（等倾干涉中相对法线的角）。</div>
+<div class="fe-l"><b>$\Delta=2d\Rightarrow N=\dfrac{2d}{\lambda},\ d=\dfrac{N\lambda}{2}$</b>：动镜移动 $d$，光在该臂<b>往返</b>一次 ⇒ 光程差改变 $2d$；每改变一个 $\lambda$，就有一条条纹移过视场。<b>因子 2 来自"来回两次"</b>，是本章最经典的考点。数出 $N$ 条即可测微小长度，或已知 $d$ 反测 $\lambda$。</div>
+<div class="fe-l"><b>插片 $2(n-1)e=N\lambda$</b>：原本厚度 $e$ 的空气被折射率 $n$ 的介质替代，单程光程多 $(n-1)e$，往返两次 ⇒ 附加光程差 $2(n-1)e$。由此可测薄片厚度或折射率（$n=1+N\lambda/(2e)$）。注意<b>与动镜移动不同</b>：插片不改变几何路程，只改变光程。</div>
+<div class="fe-l"><b>$\Delta=2d\cos i$</b>：等倾干涉的光程差（$M_1$ 与 $M_2'$ 之间的等效空气膜厚度 $d$，光线以倾角 $i$ 入射）。同一 $i$ 对应同一级条纹 ⇒ <b>同心圆环</b>，用透镜聚焦在焦面上观察（等倾条纹定域在无穷远）。</div>
+<div class="fe-l"><b>条纹动态</b>：$d$ 增大时 $\Delta$ 增大，中心处级次升高 ⇒ <b>中心"冒出"圆环并向外扩张</b>；$d$ 减小时圆环向中心收缩并消失。$d=0$ 时 $\Delta=0$、视场亮度均匀（等厚极限）。若 $M_1,M_2'$ 不严格平行（有微小楔角），则变成<b>等厚直条纹</b>，与劈尖同理。</div>
+<div class="fe-l"><b>半波损失与补偿板</b>：分束器的镀膜面反射会引入附加相位，实际仪器加一块<b>补偿板</b>使两臂在玻璃中走过的光程相同，保证 $\Delta$ 只由 $d$（或插片）决定；用白光时能找到零光程差的彩色中央条纹。</div>
+<div class="fe-l"><b>适用条件</b>：单色或白光、相干长度足够（否则两臂光程差太大时条纹消失——迈克尔逊-莫雷实验、傅里叶光谱仪都基于此）；迈克耳孙干涉仪也用于测引力波（LIGO）、精密测长与折射率。</div></div></div>
 
     <div class="deep"><span class="dt">条纹"冒出"还是"缩进"</span>
       等倾圆环条件 $2d\cos i=k\lambda$。当 $d$ <b>增大</b>时，对同一级 $k$，$\cos i$ 必须减小 ⇒ $i$ 增大 ⇒ 圆环<b>向外扩张</b>，同时中心因 $k$ 增大而不断"吐出"新环（条纹从中心冒出并向外涌）；$d$ 减小时圆环向中心收缩并逐条消失。<br>
@@ -1593,7 +1752,14 @@
       故 $V=\dfrac{2\sqrt{I_1I_2}}{I_1+I_2}$，$I_1=I_2$ 时 $V=1$（最清晰），任一束为零时 $V=0$<br>
       <b>时间相干性：</b>相干长度 $L_c\approx\dfrac{\lambda^2}{\Delta\lambda}$，相干时间 $\tau_c=L_c/c$；最大允许光程差 $\Delta_{max}\sim L_c$<br>
       <b>空间相干性：</b>光源线度 $b$、距离 $l$，可干涉的最大双缝间距 $d_{max}\approx\dfrac{\lambda l}{b}$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$V=\dfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$</b>：<b>条纹可见度 / 反衬度</b>（无量纲，$0\le V\le1$），描述条纹"清不清楚"。$I_{max},I_{min}$ 是条纹的极大与极小强度（$\mathrm{W/m^2}$）。$V=1$ 最清晰（全暗全亮），$V=0$ 无条纹（均匀亮）。</div>
+<div class="fe-l"><b>$I_{max}=(\sqrt{I_1}+\sqrt{I_2})^2,\ I_{min}=(\sqrt{I_1}-\sqrt{I_2})^2$</b>：因为合振幅相加减（$A\propto\sqrt I$），相位相同处相长、相反处相消。故 $V=\dfrac{2\sqrt{I_1I_2}}{I_1+I_2}$；<b>$I_1=I_2$ 时 $V=1$</b>，两束强度差别越大条纹越模糊，任一束为零则 $V=0$。这解释了为什么干涉装置要尽量让两束光等强（分光板 50:50）。</div>
+<div class="fe-l"><b>$L_c\approx\dfrac{\lambda^2}{\Delta\lambda},\ \tau_c=L_c/c$</b>：<b>相干长度</b>（m）与相干时间（s）。$\Delta\lambda$ 是光源的谱线宽度（m），$c$ 为真空光速。谱线越单色（$\Delta\lambda$ 越小），波列越长，能容许的光程差越大。<b>时间相干性</b>要求 $\Delta_{max}\lesssim L_c$：光程差超过波列长度，两束光就不是同一波列分出来的，相位关系随机 ⇒ 条纹消失。</div>
+<div class="fe-l"><b>$d_{max}\approx\dfrac{\lambda l}{b}$</b>：<b>空间相干性</b>。光源线度 $b$（m）、光源到双缝距离 $l$（m）、双缝间距 $d$（m）。扩展光源可看作许多独立点源，各自产生的条纹相互错开；当错开达一个条纹间距时条纹被洗掉。$b$ 越小（越接近点光源）、$l$ 越大（光源越远），可干涉的双缝间距越大。这正是杨氏双缝前必须先加<b>单缝</b>的原因。</div>
+<div class="fe-l"><b>两类相干性别混</b>：时间相干性 ↔ 谱线宽度 ↔ 沿<b>传播方向</b>允许的最大光程差；空间相干性 ↔ 光源尺寸 ↔ <b>横向</b>允许的最大缝距。薄膜太厚看不到条纹属前者，光源太宽看不到条纹属后者。</div>
+<div class="fe-l"><b>适用条件</b>：$L_c\approx\lambda^2/\Delta\lambda$ 为量级估计（严格系数取决于谱线形状）；$d_{max}$ 是傍轴、矩形均匀光源下的近似，常用"错开一个条纹"判据推导。</div></div></div>
 
     <div class="deep"><span class="dt">两类相干性各管什么</span>
       <b>时间相干性</b>由光源<b>单色性</b>（谱宽 $\Delta\lambda$）决定：光程差太大时，不同波长的条纹彼此错开叠加，条纹被洗掉 → 白光只能在零光程差附近看到几条彩色纹。<br>
@@ -1748,7 +1914,15 @@
       <b>中央明纹角宽</b> $\Delta\varphi_0=\dfrac{2\lambda}{a}$（半角宽 $\lambda/a$）；<b>中央明纹线宽</b> $\Delta x_0=\dfrac{2f\lambda}{a}$<br>
       <b>其它明纹（相邻暗纹间）宽度</b> $\Delta x=\dfrac{f\lambda}{a}$，即中央明纹是其它明纹的 <b>2 倍宽</b><br>
       小角近似下第 $k$ 级暗纹位置 $x_k=\pm k\dfrac{f\lambda}{a}$（$x=f\tan\varphi\approx f\varphi$）
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$a$</b>：单缝宽度（m）；<b>$\varphi$</b>：衍射角（相对<b>原入射方向/透镜光轴</b>，不是相对缝面法线的入射角），单位 rad；<b>$k=1,2,3,\dots$</b>：暗纹级次（<b>注意从 1 开始</b>，没有 $k=0$ 的暗纹）；<b>$f$</b>：透镜焦距（m）；<b>$x_k$</b>：屏上第 $k$ 级暗纹到中心的距离（m）；<b>$\lambda$</b>：真空波长。</div>
+<div class="fe-l"><b>暗纹 $a\sin\varphi=\pm k\lambda$</b>：<b>半波带法</b>的核心结论。把缝宽方向上的波面分成 $k$ 个"半波带"，相邻带对应点光程差 $\lambda/2$、两两相消；当 $a\sin\varphi$ 恰能分成<b>偶数个</b>半波带（即 $=k\lambda$）时全部抵消 ⇒ 暗纹。<b>务必与干涉明纹 $\Delta=k\lambda$ 对照记</b>：同一个 $k\lambda$，干涉里是加强、衍射里是抵消，这是全书最易混的一对。</div>
+<div class="fe-l"><b>明纹（近似）$a\sin\varphi=\pm(2k+1)\dfrac{\lambda}{2}$</b>：剩下奇数个半波带时留一个未抵消 ⇒ 明纹。说"近似"是因为严格极大由 $\tan\alpha=\alpha$ 决定（见考点 14-3），$(2k+1)\lambda/2$ 只是很好的近似位置。</div>
+<div class="fe-l"><b>$\Delta\varphi_0=\dfrac{2\lambda}{a}$，$\Delta x_0=\dfrac{2f\lambda}{a}$</b>：中央明纹介于 $\pm1$ 级暗纹之间，故角宽 $=2\lambda/a$（半角宽 $\lambda/a$）；屏上线宽 $=f\cdot2\lambda/a$。<b>其它明纹宽 $\dfrac{f\lambda}{a}$</b>（相邻暗纹间距），恰为中央明纹的一半——"中央又宽又亮"是单缝衍射图样的标志。</div>
+<div class="fe-l"><b>$x_k=\pm k\dfrac{f\lambda}{a}$</b>：由 $x=f\tan\varphi\approx f\varphi$ 与 $\sin\varphi\approx\varphi=k\lambda/a$ 联立得。<b>只在小角近似下成立</b>；$a$ 越小条纹越宽（缝越窄衍射越显著），$a\gg\lambda$ 时条纹收缩、趋于几何光学的直线传播。</div>
+<div class="fe-l"><b>定性结论</b>：白光入射时中央为白色、两侧出现内紫外红的彩色条纹（$\lambda$ 越大偏角越大）；缝宽加倍 ⇒ 条纹宽度减半、亮度增加。</div>
+<div class="fe-l"><b>适用条件</b>：<b>夫琅禾费衍射</b>（远场，或用透镜在焦面观察）、平行光垂直入射、单色、标量衍射近似；菲涅耳（近场）衍射不套此式。</div></div></div>
 
     <div class="deep"><span class="dt">动态变化（选择题常客）</span>
       $a$ 变小 ⇒ 条纹变宽、衍射更显著；$\lambda$ 变大 ⇒ 变宽；$f$ 变大 ⇒ 线宽变大（角宽不变）；缝沿自身平面平移 ⇒ <b>条纹不动</b>（因为各方向的光程差结构没变，透镜仍把同一 $\varphi$ 会聚到同一点）；把装置浸入水中 ⇒ $\lambda\to\lambda/n$，条纹变窄 $n$ 倍。
@@ -1799,7 +1973,15 @@
       <b>极小（暗纹）</b>：$\alpha=\pm k\pi\Rightarrow a\sin\varphi=\pm k\lambda\ (k=1,2,\dots)$ —— 与半波带法完全一致<br>
       <b>次极大</b>：由 $\tan\alpha=\alpha$ 解出 $\alpha\approx\pm1.43\pi,\ \pm2.46\pi,\ \pm3.47\pi\dots$，并不严格等于 $(2k+1)\pi/2$<br>
       相对强度 $I_1/I_0\approx0.047$，$I_2/I_0\approx0.017$，$I_3/I_0\approx0.008$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$I(\varphi),\ I_0$</b>：衍射角 $\varphi$ 方向上的光强与<b>中央最大光强</b>（$\mathrm{W/m^2}$）。$I_0$ 由 $\lim_{\alpha\to0}\dfrac{\sin\alpha}{\alpha}=1$ 定义（否则 $\varphi=0$ 时表达式是 $0/0$）。</div>
+<div class="fe-l"><b>$\alpha=\dfrac{\pi a\sin\varphi}{\lambda}$</b>：<b>半相位参量</b>（无量纲），$a$ 缝宽、$\lambda$ 真空波长。物理含义：缝两端光线到 $\varphi$ 方向的总相位差为 $2\alpha=\dfrac{2\pi a\sin\varphi}{\lambda}$，故 $\alpha$ 是"一半相位差"。把 $a\sin\varphi=k\lambda$ 代入即得 $\alpha=k\pi$。</div>
+<div class="fe-l"><b>$\left(\dfrac{\sin\alpha}{\alpha}\right)^2$</b>：<b>单缝衍射因子</b>（sinc 函数平方），来自缝内无穷多个子波连续叠加（振幅矢量积分）。$I/I_0$ 只依赖 $\alpha$，是<b>归一化的普适曲线</b>；中央主极大集中了绝大部分能量，次极大迅速衰减。</div>
+<div class="fe-l"><b>极小 $\alpha=\pm k\pi$</b>：$\sin\alpha=0$ 且 $\alpha\ne0$ ⇒ $a\sin\varphi=\pm k\lambda$，与半波带法完全一致（互相印证）。<b>次极大 $\tan\alpha=\alpha$</b>：对 $I(\alpha)$ 求导令为零得到，数值解 $\alpha\approx\pm1.43\pi,\ \pm2.46\pi,\ \pm3.47\pi$，<b>并不严格等于 $(2k+1)\pi/2$</b>——这就是明纹条件只能叫"近似"的原因。</div>
+<div class="fe-l"><b>$I_1/I_0\approx0.047,\ I_2/I_0\approx0.016$</b>：代入次极大位置算得，第一、第二次极大只有中央的约 $4.7\%$、$1.6\%$，能量高度集中在中央明纹。定性题常问"为什么只看见中央亮纹"。</div>
+<div class="fe-l"><b>与光栅公式的关系</b>：光栅光强 = 单缝衍射因子 $\times$ 多缝干涉因子，前者是<b>包络</b>、决定各级主极大的相对亮度；包络零点与干涉主极大重合时就出现<b>缺级</b>。</div>
+<div class="fe-l"><b>适用条件</b>：夫琅禾费衍射、单色平行光垂直入射、缝长远大于缝宽（一维处理）；$\varphi$ 大时需用 $\sin\varphi$ 的精确值而非小角近似。</div></div></div>
 
     <div class="deep"><span class="dt">为什么公式长这样</span>
       把缝内每一点看作振幅相同的子波源，相邻位置 $y$ 与 $y+dy$ 的子波在 $\varphi$ 方向相位差 $d\phi=\dfrac{2\pi}{\lambda}\sin\varphi\,dy$。沿缝宽积分一个"旋转矢量弧"，合振幅
@@ -1841,7 +2023,15 @@
       焦面上艾里斑半径 $r=1.22\dfrac{f\lambda}{D}$；<b>瑞利判据最小分辨角</b> $\theta_{min}=1.22\dfrac{\lambda}{D}$<br>
       <b>分辨本领</b> $R=\dfrac{1}{\theta_{min}}=\dfrac{D}{1.22\lambda}$；最小可分辨线距离 $\delta y=f\theta_{min}=1.22\dfrac{f\lambda}{D}$<br>
       显微镜（数值孔径 $NA=n\sin u$）：$\delta y=\dfrac{0.61\lambda}{NA}$
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$D$</b>：圆孔（或物镜、望远镜口径）直径（m）；<b>$\lambda$</b>：真空波长；<b>$f$</b>：焦距（m）；<b>$\theta_1,\ \theta_{min}$</b>：第一暗环角半径与最小分辨角（rad，无量纲）；<b>$R$</b>：分辨本领；<b>$\delta y$</b>：能分辨的最小线距离（m）；<b>$NA=n\sin u$</b>：数值孔径（无量纲）。</div>
+<div class="fe-l"><b>$\theta_1=1.22\dfrac{\lambda}{D}$</b>：圆孔夫琅禾费衍射第一暗环的角半径。系数 $1.22$ 来自一阶贝塞尔函数的第一个零点（$3.83/\pi\approx1.22$），<b>与单缝的 $\lambda/a$ 对照记</b>：圆孔比同宽度的单缝略宽。焦面上艾里斑半径 $r=f\theta_1=1.22f\lambda/D$。</div>
+<div class="fe-l"><b>瑞利判据 $\theta_{min}=1.22\dfrac{\lambda}{D}$</b>：两个等强点光源，当一个的<b>艾里斑中心恰好落在另一个的第一暗环上</b>时，认为刚好能分辨。此时合成光强曲线中间下凹约 $19\%$（人眼可辨）。它是"能分辨"的<b>约定</b>而非硬极限，但考试一律按此算。</div>
+<div class="fe-l"><b>$R=\dfrac{1}{\theta_{min}}=\dfrac{D}{1.22\lambda}$</b>：分辨本领（无量纲，或 $\mathrm{rad^{-1}}$）。<b>$D$ 越大、$\lambda$ 越短，分辨本领越高</b>——这就是天文望远镜拼命做大口径、电子显微镜用极短德布罗意波长、光刻用 EUV 的原因。最小可分辨线距离 $\delta y=f\theta_{min}=1.22f\lambda/D$（屏在焦面上）。</div>
+<div class="fe-l"><b>显微镜 $\delta y=\dfrac{0.61\lambda}{NA}$</b>：$NA=n\sin u$ 为物镜数值孔径（$n$ 为物镜与样品间介质折射率，$u$ 为物镜孔径半角），$0.61=1.22/2$。用油浸物镜提高 $n$ 可把分辨率推到约 $200$ nm（光学衍射极限）。</div>
+<div class="fe-l"><b>量纲检验</b>：$\lambda/D$ 为 $\mathrm{m/m}$ 无量纲，正是角度（rad）；$f\lambda/D$ 为 $\mathrm{m}$，正是长度 ✓。</div>
+<div class="fe-l"><b>适用条件</b>：圆孔、无像差（<b>衍射极限</b>系统）、非相干等强点光源、单色或窄带光；实际光学系统还受像差与大气视宁度限制，望远镜常达不到理论值。</div></div></div>
 
     <div class="deep"><span class="dt">1.22 这个数从哪来</span>
       圆孔的衍射积分给出光强 $I=I_0\left[\dfrac{2J_1(\beta)}{\beta}\right]^2$，其中 $J_1$ 是一阶贝塞尔函数，$\beta=\dfrac{\pi D\sin\varphi}{\lambda}$。第一个零点在 $\beta=3.8317$，于是 $\sin\varphi_1=\dfrac{3.8317\lambda}{\pi D}=1.22\dfrac{\lambda}{D}$。<br>
@@ -1900,7 +2090,16 @@
       <b>缺级条件</b>：$\dfrac{d}{a}=\dfrac{k}{k'}$（整数比）⇒ $k=\dfrac{d}{a}k'$ 级缺失（$k'=1,2,\dots$）。例 $d=2a$ 时缺 $2,4,6\dots$ 级<br>
       <b>光栅分辨本领</b>：$R=\dfrac{\lambda}{\Delta\lambda}=kN$（$N$ 为被照明的总缝数）；<b>角色散率</b> $D_\theta=\dfrac{d\varphi}{d\lambda}=\dfrac{k}{d\cos\varphi}$<br>
       光栅常数与线数：$d=\dfrac{1}{n}$（$n$ 为每单位长度刻线数，如 500 线/mm ⇒ $d=2\ \mu$m）
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$d=a+b$</b>：<b>光栅常数</b>（m），$a$ 为透光缝宽、$b$ 为不透光部分宽度。若每毫米 $N_0$ 线，则 $d=1/N_0\ \mathrm{mm}$。<b>$\varphi$</b>：衍射角（rad）；<b>$k=0,1,2,\dots$</b>：主极大级次；<b>$N$</b>：被照明的总缝数；<b>$\lambda$</b>：真空波长。</div>
+<div class="fe-l"><b>光栅方程 $d\sin\varphi=\pm k\lambda$</b>：相邻两缝对应光线的光程差为 $d\sin\varphi$，相长即为主极大（谱线）。<b>单色光 ⇒ 分立亮线；白光 ⇒ 除中央 $k=0$ 为白线外，各级展开成内紫外红的光谱</b>（$\varphi$ 随 $\lambda$ 增大）。斜入射时左边改为 $d(\sin i\pm\sin\varphi)$。</div>
+<div class="fe-l"><b>$k_{max}=\left\lfloor\dfrac{d}{\lambda}\right\rfloor$</b>：由 $|\sin\varphi|\le1$ 得到，$\lfloor\ \rfloor$ 为向下取整。<b>若 $d/\lambda$ 恰为整数，该级落在 $\varphi=90^\circ$，实际看不到</b>，应取 $k_{max}=d/\lambda-1$。这是最容易被扣分的细节。</div>
+<div class="fe-l"><b>缺级 $\dfrac{d}{a}=\dfrac{k}{k'}\Rightarrow k=\dfrac{d}{a}k'$</b>：光栅主极大 $d\sin\varphi=k\lambda$ 与单缝衍射暗纹 $a\sin\varphi=k'\lambda$ 落在同一角度时，该级主极大被衍射包络"掐掉"。$k'=1,2,\dots$。例 $d=2a$ ⇒ 缺 $2,4,6\dots$ 级；$d/a=2.5$ 时只有 $k'$ 为偶数的 $k=5,10\dots$ 才缺，可能落在可见范围之外。</div>
+<div class="fe-l"><b>$R=\dfrac{\lambda}{\Delta\lambda}=kN$</b>：色分辨本领（无量纲），$N$ 为<b>实际被照明的总缝数</b>。级次越高、缝数越多，越能分开波长相近的两条谱线。$\Delta\lambda$ 是刚能分辨的最小波长差。</div>
+<div class="fe-l"><b>$D_\theta=\dfrac{d\varphi}{d\lambda}=\dfrac{k}{d\cos\varphi}$</b>：角色散率（$\mathrm{rad/m}$），由光栅方程微分得到；线性色散 $D_l=fD_\theta$。$\varphi$ 大时 $\cos\varphi$ 小 ⇒ 高级次色散更大。光栅<b>级次重叠</b>判据 $k_1\lambda_1=k_2\lambda_2$（同角）。</div>
+<div class="fe-l"><b>光强分布 $I=I_0\left(\dfrac{\sin\alpha}{\alpha}\right)^2\left(\dfrac{\sin N\beta}{\sin\beta}\right)^2$</b>：$\alpha=\dfrac{\pi a\sin\varphi}{\lambda}$（单缝衍射包络），$\beta=\dfrac{\pi d\sin\varphi}{\lambda}$（多缝干涉因子）。$\beta=k\pi$ 时取极限得 $N^2$，故主极大强度 $\propto N^2$；两主极大间有 $N-1$ 个暗纹、$N-2$ 个次极大，缝数越多谱线越细越亮。</div>
+<div class="fe-l"><b>适用条件</b>：夫琅禾费衍射、平行光垂直（或给定角度）入射、等宽等间距光栅、忽略缝间吸收差异。</div></div></div>
 
     <div class="deep"><span class="dt">光栅光谱与干涉级次重叠</span>
       除 $k=0$ 外，$\sin\varphi\propto k\lambda$ ⇒ 不同波长的同一级主极大展开成光谱（<b>光栅光谱</b>），且级次越高散得越开。$\lambda$ 越大偏角越大 ⇒ 同一级内<b>红在外、紫在内</b>（与棱镜色散相反，棱镜是紫偏折大）。高级次光谱会与低级次重叠（如 2 级红与 3 级紫，见 13-3 同款判据）。<br>
@@ -1952,7 +2151,15 @@
       $$2d\sin\theta=k\lambda,\qquad k=1,2,3,\dots$$
       $d$ = 相邻晶面间距；$\theta$ = 入射线（或反射线）<b>与晶面</b>的夹角（掠射角，Bragg angle），与通常说的"入射角（相对法线）"互余；$k$ 为衍射级次。<br>
       最大级次 $k_{max}=\left\lfloor\dfrac{2d}{\lambda}\right\rfloor$；已知 $\lambda$ 与 $\theta$ 可测晶面间距 $d=\dfrac{k\lambda}{2\sin\theta}$。
-    </div>
+    
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+<div class="fe-l"><b>$d$</b>：相邻<b>晶面</b>间距（m，注意与光栅常数同符号但含义不同）；<b>$\theta$</b>：<b>掠射角 / 布拉格角</b>，入射线（或反射线）<b>与晶面</b>的夹角，<b>不是</b>相对法线的入射角（二者互余）；<b>$k=1,2,3,\dots$</b>：衍射级次；<b>$\lambda$</b>：X 射线真空波长（m，通常 $0.01\sim1$ nm）。</div>
+<div class="fe-l"><b>$2d\sin\theta=k\lambda$</b>：相邻两晶面反射的 X 射线光程差 = 沿入射/反射方向多走的 $2d\sin\theta$（一上一下各 $d\sin\theta$），相长即出现衍射峰。<b>因子 2 与迈克尔逊的 $2d$ 同源</b>，都是"来回/上下两层"的几何结果。</div>
+<div class="fe-l"><b>为什么用"掠射角"</b>：晶体对 X 射线不能像可见光那样折射聚焦，实验上测的是射线与晶面（解理面）的夹角。若题目给的是相对晶面法线的入射角 $i$，先换 $\theta=90^\circ-i$ 再代入。这是布拉格公式最常见的设陷处。</div>
+<div class="fe-l"><b>$k_{max}=\left\lfloor\dfrac{2d}{\lambda}\right\rfloor$</b>：由 $|\sin\theta|\le1$ 得；<b>$d=\dfrac{k\lambda}{2\sin\theta}$</b>：已知 $\lambda$ 与测得的 $\theta$ 反求晶面间距。若 $\lambda&gt;2d$，连 $k=1$ 都不满足 ⇒ 该晶面族无衍射峰，需换更短波长。</div>
+<div class="fe-l"><b>与可见光光栅的区别</b>：光栅是<b>一维周期性</b>结构、$d\sin\varphi=k\lambda$；晶体是<b>三维</b>点阵，不同晶面族有不同 $d$ 与取向，故需转动晶体逐个满足布拉格条件（劳厄法/转动晶体法/粉末法）。晶体衍射本质是各原子散射波的<b>空间干涉</b>，与第 13 章同源。</div>
+<div class="fe-l"><b>典型应用</b>：X 射线晶体结构分析（DNA 双螺旋、蛋白质晶体学）、测晶格常数、测 X 射线波长（已知 $d$ 的标准晶体）、材料应力与物相分析（XRD）。</div>
+<div class="fe-l"><b>适用条件</b>：单色 X 射线、晶体周期性完好、忽略折射修正与原子散射因子随角度的变化；实际峰位还需考虑系统消光（结构因子为零的晶面族不出现）。</div></div></div>
 
     <div class="deep"><span class="dt">公式怎么来的</span>
       相邻两个平行晶面上、处于同一"散射列"的原子，其散射光在镜面反射方向上的光程差由几何给出 $\Delta=2d\sin\theta$（一束多走了"下去再上来"的两段 $d\sin\theta$）。只有该方向满足相长干涉才出现亮斑/亮峰。<br>
@@ -2031,6 +2238,447 @@
   </div>
 </section>
 
+<!-- ======================= 第 15 章 光的偏振 ======================= -->
+<section class="chapter" id="ch15">
+  <div class="chap-head"><div class="chap-badge b5">15</div><h2>第十五章　光的偏振</h2></div>
+  <p class="chap-intro">本章主线：偏振现象证明光是横波 → 用偏振片"筛"出单一振动方向并定量算强度（马吕斯定律）→ 反射/折射也能自然产生偏振（布儒斯特定律）→ 晶体把一束光劈成两束（双折射）→ 用晶片控制相位差得到圆/椭圆偏振光并做偏振干涉 → 应力、电场、旋光物质带来的偏振应用。</p>
+
+  <div class="map">
+    <div class="mt">🗺 本章知识地图</div>
+    <div class="flow"><i>光是横波 ⇒ E⊥传播方向</i>→<i>自然光 / 线偏振 / 部分偏振</i>→<b>偏振片 + 马吕斯定律 I=I₀cos²α</b>→<i>反射起偏 · 布儒斯特角</i>→<i>双折射 o 光 / e 光</i>→<i>波片 ⇒ 相位差 ⇒ 偏振干涉</i>→<i>人为双折射 / 旋光 / 应用</i></div>
+    <p>考试重心：① 马吕斯定律（含自然光先减半、多偏振片连乘）；② 布儒斯特定律与"反射光振动方向"的判断；③ 波片产生的相位差与偏振态判断；④ o 光 / e 光与主平面辨析。这四块占本章分值约 85%。</p>
+  </div>
+
+  <!-- 15-1 -->
+  <div class="kp" id="kp15-1">
+    <h3><span class="no">考点 15-1</span> 光的偏振态：光为什么一定是横波</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>光是电磁波，真正"振动"的是电场矢量 $\vec E$，而且它永远垂直于传播方向——这就是横波。如果 $\vec E$ 只沿一个固定方向来回振动，叫<b>线偏振光</b>；普通光源发出的 $\vec E$ 在垂直于传播方向的平面里朝各个方向乱振、机会均等，叫<b>自然光</b>。纵波（如声波）根本没有"朝哪个方向振"的选择，所以<b>偏振是横波独有的标志</b>。</div>
+
+    <div class="deep"><span class="dt">把自然光拆成两束——后面所有计算的起点</span>
+      自然光是大量原子独立发光的叠加：每个原子发一段"波列"，各自有确定的振动方向，但不同波列之间方向随机、相位无关（非相干）。统计平均后，任何方向都不占优。<br>
+      关键技巧：在垂直于传播方向的平面内任取一对互相垂直的轴（记为 $x,y$），把每个波列的振幅分解到这两轴上。由于方向随机，两轴分量<b>平均强度相等</b>，而且<b>相位差随机变化、互不相关</b>。于是
+      $$I_x=I_y=\frac{I_0}{2},\qquad \text{二者非相干，不能直接相加振幅}.$$
+      所以「自然光 = 两束等强度、振动方向互相垂直、非相干的线偏振光」。这个模型是马吕斯定律里"自然光过第一片先减半"、偏振干涉里"必须先起偏"的根本原因。<br>
+      如果两垂直分量<b>相干</b>（有固定相位差 $\delta$），合成就不再是乱振：一般 $\delta$ 得<b>椭圆偏振光</b>；$\delta=0$ 或 $\pi$ 退化成<b>线偏振</b>；$\delta=\pm\pi/2$ 且两分量振幅相等得<b>圆偏振</b>。所以线偏振、圆偏振、椭圆偏振统称<b>完全偏振光</b>，本质都是"两个垂直分量相干叠加"。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      自然光分解：$I_x=I_y=\dfrac{I_0}{2}$（两分量非相干）<br>
+      偏振度（偏振化程度）$P=\dfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$<br>
+      完全偏振光 $P=1$；自然光 $P=0$；部分偏振光 $0&lt;P&lt;1$<br>
+      部分偏振光可写成：自然光成分 $I_n$ + 线偏振成分 $I_p$，则 $P=\dfrac{I_p}{I_p+I_n}$<br>
+      完全偏振光的两个垂直相干分量：$E_x=A_1\cos\omega t$，$E_y=A_2\cos(\omega t+\delta)$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$I_0$、$I_x$、$I_y$</b>：光强，单位 $\mathrm{W/m^2}$。$I_0$ 是自然光总强度；$I_x,I_y$ 是把它投影到两个互相垂直方向后各自的分强度。<b>注意是"强度平分"而不是"振幅平分"</b>——振幅投影带 $\cos\theta$，对随机方向平均后 $\overline{\cos^2\theta}=1/2$，故强度各占一半。</div>
+        <div class="fe-l"><b>$P$</b>：偏振度，<b>无量纲</b>，取值 $0\le P\le1$。测量方法：让光通过一个可旋转的检偏器，记录出射光强的最大值 $I_{max}$ 与最小值 $I_{min}$，代入即可。自然光旋转检偏器时强度不变（$I_{max}=I_{min}$）⇒ $P=0$；线偏振光会出现完全消光（$I_{min}=0$）⇒ $P=1$。</div>
+        <div class="fe-l"><b>$I_p$、$I_n$</b>：部分偏振光的"分解模型"——把它看成强度 $I_p$ 的完全线偏振光与强度 $I_n$ 的自然光<b>非相干</b>叠加（总强度 $I=I_p+I_n$）。通过检偏器时：自然光部分恒给 $I_n/2$，偏振部分给 $I_p\cos^2\alpha$，故 $I_{max}=I_p+I_n/2$，$I_{min}=I_n/2$，代回即得 $P=I_p/(I_p+I_n)$。<b>这个分解是解部分偏振光题的万能套路。</b></div>
+        <div class="fe-l"><b>$A_1,A_2,\delta$</b>：两个垂直分量的振幅与相位差（$\delta=\varphi_y-\varphi_x$）。$\delta$ <b>恒定</b>是"完全偏振光"的判据；若 $\delta$ 随时间随机跳变，就是自然光/部分偏振光。消去 $t$ 得轨迹 $\dfrac{E_x^2}{A_1^2}+\dfrac{E_y^2}{A_2^2}-\dfrac{2E_xE_y}{A_1A_2}\cos\delta=\sin^2\delta$，与第 11 章「垂直方向振动合成」完全是同一个方程——<b>偏振态本质就是同一质点（同一空间点）在两个垂直方向上的振动合成</b>，只是这里的"质点"是电场矢量。</div>
+        <div class="fe-l"><b>适用条件与易混</b>：以上讨论都针对<b>单色、沿确定方向传播</b>的傍轴光束；"横波"指 $\vec E\perp\vec k$（$\vec B$ 也垂直于两者）。别把"偏振方向"说成"传播方向"——偏振方向指的是 $\vec E$ 的振动方向，它躺在垂直于传播方向的平面里。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 概念判断题：给一段描述问是哪种偏振态、能否用检偏器区分自然光与圆偏振光；② 给旋转检偏器的 $I_{max},I_{min}$ 求偏振度、求两成分强度；③ 与第 11 章李萨如图形结合，给 $\delta$ 判断合成轨迹形状。</div>
+    <div class="method">判断偏振态的固定流程：<b>先问"两垂直分量相不相干"</b> → 不相干且等强＝自然光，不等强＝部分偏振光；相干 ⇒ 再看 $\delta$ 与振幅比 ⇒ $\delta=0/\pi$ 线偏振、$\delta=\pm\pi/2$ 且 $A_1=A_2$ 圆偏振、其余椭圆偏振。</div>
+    <div class="tip">只用<b>一个</b>检偏器<b>无法区分自然光和圆偏振光</b>（两者旋转检偏器时出射强度都不变）。要区分必须<b>先加一块 $1/4$ 波片</b>：圆偏振光过波片变成线偏振光，再转检偏器会出现消光；自然光过波片仍是自然光，转检偏器强度仍不变。这是选择题的高频陷阱。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 15-1（2 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>一束光通过旋转的检偏器，测得最大光强 $I_{max}=6I_1$、最小光强 $I_{min}=2I_1$（$I_1$ 为某参考强度）。求偏振度，并把该光束分解为自然光成分与线偏振成分。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$P=\dfrac{I_{max}-I_{min}}{I_{max}+I_{min}}=\dfrac{6-2}{6+2}=0.50$。</p>
+          <p>设自然光成分 $I_n$、线偏振成分 $I_p$。检偏器转到与偏振方向平行时 $I_{max}=I_p+I_n/2$，垂直时 $I_{min}=I_n/2$。</p>
+          <p>故 $I_n=2I_{min}=4I_1$，$I_p=I_{max}-I_{min}=4I_1$，总强度 $I=8I_1$。验证 $P=I_p/(I_p+I_n)=4/8=0.5$ ✓。</p>
+          <p class="final">答案：$P=0.50$；自然光 $4I_1$ + 线偏振光 $4I_1$（各占一半）。</p>
+          <p class="why">也可用通式 $I_n=2I_{min}$、$I_p=I_{max}-I_{min}$，一步出结果。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>两束沿同方向传播的相干线偏振光，振动方向互相垂直，振幅比 $A_y/A_x=2$，相位差 $\delta=\pi/2$，且 $E_x$ 超前 $E_y$。说明合成光的偏振态与旋向，并写出轨迹方程。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>取 $E_x=A_1\cos\omega t$，$E_y=A_2\cos(\omega t-\pi/2)=A_2\sin\omega t$（$\delta=\varphi_y-\varphi_x=-\pi/2$）。消去 $t$：
+          $$\frac{E_x^2}{A_1^2}+\frac{E_y^2}{A_2^2}=1.$$
+          这是<b>正椭圆</b>（轴与坐标轴重合），半长轴沿 $y$（$A_2=2A_1$）。</p>
+          <p>旋向：$t=0$ 时 $\vec E=(A_1,0)$，随后 $E_y=A_2\sin\omega t&gt;0$，故矢端从 $+x$ 转向 $+y$；若迎着光传播方向看（光朝观察者来），为逆时针；按光学常用约定称为左旋/右旋需先明确观察方向，答题时把"从 $+x$ 转向 $+y$"写清楚即可。</p>
+          <p class="final">答案：椭圆偏振光（长短轴比 $2:1$，轴与 $x,y$ 重合），$\dfrac{E_x^2}{A_1^2}+\dfrac{E_y^2}{4A_1^2}=1$，矢端由 $+x$ 转向 $+y$。</p>
+          <p class="why">若 $A_1=A_2$ 且 $\delta=\pm\pi/2$，则退化成圆偏振光——这就是 $1/4$ 波片起 $45^\circ$ 入射产生圆偏振光的原理。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-2 -->
+  <div class="kp" id="kp15-2">
+    <h3><span class="no">考点 15-2</span> 偏振片的起偏与检偏 · 马吕斯定律</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>偏振片里有一排被拉直的长链分子，像一道"栅栏"：只允许电场沿<b>透振方向</b>的分量通过，垂直分量被吸收。所以线偏振光入射时，只有 $E\cos\alpha$ 那一半（$\alpha$ 是入射振动方向与透振方向的夹角）能过去；光强正比于振幅平方，于是 $I=I_0\cos^2\alpha$。用来"造"偏振光的叫<b>起偏器</b>，用来"检验"偏振光的叫<b>检偏器</b>，其实是同一块片子换个用法。</div>
+
+    <div class="deep"><span class="dt">马吕斯定律怎么来的，以及"自然光先减半"为什么不是多余的</span>
+      设入射线偏振光振幅 $E_0$、振动方向与偏振片透振方向夹角 $\alpha$。把 $\vec E_0$ 投影到透振方向得 $E=E_0\cos\alpha$，垂直分量被吸收。因光强 $I\propto E^2$（严格地 $I=\frac12\sqrt{\varepsilon/\mu}\,E_0^2$ 之类，比例系数对同一介质相同），立即得
+      $$I=I_0\cos^2\alpha.$$
+      <b>自然光过第一块偏振片：</b>自然光可分解为任意一对垂直方向上的等强非相干分量，取其中一轴与透振方向重合，则只有该分量通过，强度 $I_0/2$；等价地，用马吕斯定律对随机方向 $\alpha$ 取平均：$\overline{\cos^2\alpha}=1/2$，同样得 $I=I_0/2$，且出射光变为沿透振方向的<b>线偏振光</b>。<br>
+      <b>多片串联：</b>每过一片，就按"当前振动方向与该片透振方向的夹角"乘一个 $\cos^2$，并把振动方向<b>重置为该片透振方向</b>。这是解三片、四片题的唯一正确做法——常见错误是把所有角度都相对第一片算。<br>
+      <b>检偏现象：</b>线偏振光入射，检偏器转一圈（$0\to2\pi$），$\cos^2\alpha$ 出现<b>两次极大、两次消光</b>；自然光入射则强度恒为 $I_0/2$、不随转动变化；部分偏振光则有极大极小但极小不为零。这正是实验上区分三种光的方法。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      马吕斯定律 $I=I_0\cos^2\alpha$（$I_0$ 为<b>入射的线偏振光</b>强度）<br>
+      自然光通过一块理想偏振片：$I=\dfrac{I_0}{2}$，出射为线偏振光<br>
+      多片串联：$I=\dfrac{I_0}{2}\cos^2\alpha_1\cos^2\alpha_2\cdots$（$\alpha_i$ 为相邻两片透振方向夹角）<br>
+      部分偏振光过检偏器：$I(\alpha)=\dfrac{I_n}{2}+I_p\cos^2\alpha$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$I_0$</b>：入射到该偏振片上的<b>线偏振光</b>强度（$\mathrm{W/m^2}$）。<b>注意定义</b>：马吕斯定律的 $I_0$ 是"已经偏振好的光"，若入射的是自然光，要先用 $I_0/2$ 把它变成线偏振光，再套 $\cos^2\alpha$。很多错答案就是漏了这一步。</div>
+        <div class="fe-l"><b>$\alpha$</b>：入射线偏振光的<b>振动方向</b>与偏振片<b>透振方向（偏振化方向、透光轴）</b>的夹角，<b>不是</b>光线与偏振片表面的夹角（光线通常垂直入射）。$\alpha=0$ ⇒ 全通过；$\alpha=\pi/2$ ⇒ 完全消光；$\alpha=\pi/3$ ⇒ $I=I_0/4$；$\alpha=\pi/4$ ⇒ $I=I_0/2$；$\alpha=\pi/6$ ⇒ $I=3I_0/4$。这几个特殊角建议直接记。</div>
+        <div class="fe-l"><b>"$I_0/2$ 之后方向被重置"</b>：出射光的振动方向永远等于<b>最后经过的那块偏振片</b>的透振方向，与入射光的振动方向无关（只要没消光）。所以多片串联时，$\alpha_i$ 只需取相邻两片透振方向的夹角，逐片连乘。例：三片依次成 $30^\circ$、$30^\circ$（即 $0^\circ,30^\circ,60^\circ$），$I=\dfrac{I_0}{2}\cos^2 30^\circ\cos^2 30^\circ=\dfrac{I_0}{2}\cdot\dfrac{9}{16}=\dfrac{9I_0}{32}$。</div>
+        <div class="fe-l"><b>$I_n$、$I_p$</b>：部分偏振光分解出的自然光成分与线偏振成分强度（见考点 15-1）。$\alpha$ 从线偏振成分的振动方向量起。$I_{max}=I_n/2+I_p$、$I_{min}=I_n/2$，与偏振度公式自洽。</div>
+        <div class="fe-l"><b>理想化条件</b>：假设偏振片对透振方向分量<b>无吸收</b>、对垂直分量<b>完全吸收</b>；真实偏振片有透过率损耗与消光比，考试一律按理想片处理。另外马吕斯定律要求入射是<b>完全线偏振光</b>；若入射是椭圆/圆偏振光，需先把两分量各自投影再相干叠加，不能简单套 $\cos^2\alpha$。</div>
+        <div class="fe-l"><b>为什么是平方</b>：光强 $\propto$ 电场振幅的平方（$I=\frac12 c\varepsilon_0 E_0^2$ 在真空中），振幅投影一次是 $\cos\alpha$，强度就带 $\cos^2\alpha$。<b>凡是"投影一次、强度平方"的场合（偏振片、干涉项）都容易出现 $\cos^2$</b>，别和干涉条纹的 $\cos^2(\delta/2)$ 混为一谈。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 两个/三个偏振片组合求透过光强（本章第一高频题型）；② 已知入射光强与出射光强反求夹角；③ 旋转某片一周，问光强如何变化、出现几次极大极小；④ 与布儒斯特角、波片结合的综合题。</div>
+    <div class="method">多片题固定三步：<b>①</b> 若第一束是自然光，先乘 $1/2$ 并把振动方向定为第一片透振方向；<b>②</b> 逐片取"上一片透振方向 → 本片透振方向"的夹角，乘 $\cos^2\alpha_i$；<b>③</b> 若两片正交（夹角 $90^\circ$）而中间插了第三片，则原来为零的出射强度会"复活"，这是经典的"插入偏振片反而变亮"现象。</div>
+    <div class="tip">三个最常见的错：① 自然光过第一片忘了 $/2$；② 三片题把第三个角算成与第一片的夹角（应算与前一片）；③ 认为"多加一片偏振片一定更暗"——正交两片之间插一片成 $45^\circ$ 时，$I=\dfrac{I_0}{2}\cos^2 45^\circ\cos^2 45^\circ=\dfrac{I_0}{8}$，而从 0 变成了非零。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 15-2（3 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>强度 $I_0$ 的自然光垂直入射到两块偏振片上，两片透振方向夹角 $60^\circ$。求出射光强；若把第二片再转 $30^\circ$，出射光强又为多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>过第一片：$I_1=I_0/2$，振动方向沿第一片透振方向。</p>
+          <p>过第二片：$I_2=I_1\cos^2 60^\circ=\dfrac{I_0}{2}\times\dfrac14=\dfrac{I_0}{8}$。</p>
+          <p>再转 $30^\circ$ 后夹角为 $90^\circ$（或 $30^\circ$，取决于转向）：若变成 $90^\circ$，$\cos^2 90^\circ=0$ ⇒ 完全消光；若变成 $30^\circ$，则 $I_2=\dfrac{I_0}{2}\times\dfrac34=\dfrac{3I_0}{8}$。题目若未指明转向，答"视转向而定：$0$ 或 $3I_0/8$"最严谨；通常默认转到正交 ⇒ <b>消光</b>。</p>
+          <p class="final">答案：$I_0/8$；转到与首片正交时为 $0$（若转向使夹角变 $30^\circ$ 则为 $3I_0/8$）。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>两偏振片透振方向正交，中间插入第三块偏振片，其透振方向与第一片成 $30^\circ$。自然光 $I_0$ 入射，求最终出射光强。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>三片透振方向依次 $0^\circ,\ 30^\circ,\ 90^\circ$，相邻夹角 $\alpha_1=30^\circ$、$\alpha_2=60^\circ$。</p>
+          <p>$I=\dfrac{I_0}{2}\cos^2 30^\circ\cos^2 60^\circ=\dfrac{I_0}{2}\times\dfrac34\times\dfrac14=\dfrac{3I_0}{32}\approx0.094I_0$。</p>
+          <p class="why">角一定要取"相邻两片"的：第二片到第三片是 $60^\circ$，不是 $90^\circ$。若误用 $90^\circ$ 会得 0，正是本题要抓的错。</p>
+          <p class="final">答案：$3I_0/32$。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>三块偏振片依次成 $0^\circ,\ 45^\circ,\ 90^\circ$，自然光 $I_0$ 入射。(1) 求出射光强；(2) 若把中间那片以光传播方向为轴匀速旋转一周，写出出射光强随转角 $\theta$（中间片与第一片夹角）的函数，并指出极大值与出现次数。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $I=\dfrac{I_0}{2}\cos^2 45^\circ\cos^2 45^\circ=\dfrac{I_0}{2}\times\dfrac12\times\dfrac12=\dfrac{I_0}{8}$。</p>
+          <p>(2) 相邻夹角为 $\theta$ 与 $90^\circ-\theta$：
+          $$I(\theta)=\frac{I_0}{2}\cos^2\theta\cos^2(90^\circ-\theta)=\frac{I_0}{2}\cos^2\theta\sin^2\theta=\frac{I_0}{8}\sin^2 2\theta.$$
+          最大值 $I_{max}=I_0/8$，在 $2\theta=90^\circ,270^\circ$ 即 $\theta=45^\circ,135^\circ$ 取得；转一周（$0\le\theta&lt;360^\circ$）出现 <b>4 次极大</b>（$\theta=45^\circ,135^\circ,225^\circ,315^\circ$）与 4 次消光（$\theta=0^\circ,90^\circ,180^\circ,270^\circ$）。</p>
+          <p class="final">答案：(1) $I_0/8$；(2) $I(\theta)=\dfrac{I_0}{8}\sin^2 2\theta$，极大 $I_0/8$，一周 4 次极大、4 次消光。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-3 -->
+  <div class="kp" id="kp15-3">
+    <h3><span class="no">考点 15-3</span> 反射光与折射光的偏振 · 布儒斯特定律</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>自然光斜射到玻璃或水面上，反射光一般是"部分偏振"的；但当入射角恰好等于某个特殊角 $i_0$ 时，反射光变成<b>完全的线偏振光</b>，振动方向<b>垂直于入射面</b>。这个角由 $\tan i_0=n_2/n_1$ 决定，叫布儒斯特角（起偏振角）。偏振太阳镜就是靠它挡掉水面/路面的水平反光。</div>
+
+    <div class="deep"><span class="dt">为什么偏偏是这个角度？</span>
+      把入射自然光的电场分解成<b>垂直入射面</b>的分量（s 分量，记作"⊥"）和<b>平行入射面</b>的分量（p 分量，记作"∥"）。电磁理论（菲涅耳公式）给出：p 分量的反射率随入射角增大先降后升，在某一角度<b>恰好为零</b>；s 分量的反射率则单调上升。<br>
+      使 p 分量反射为零的条件，几何上等价于<b>反射光线与折射光线互相垂直</b>（$i_0+\gamma_0=90^\circ$）。此时介质中被激起的偶极子沿折射光的 p 方向振荡，而偶极子沿自身轴线方向不辐射电磁波，恰好反射方向就在该轴线上 ⇒ 反射光里 p 分量消失，只剩 s 分量。<br>
+      由折射定律 $n_1\sin i_0=n_2\sin\gamma_0=n_2\sin(90^\circ-i_0)=n_2\cos i_0$，两边同除 $\cos i_0$ 得
+      $$\tan i_0=\frac{n_2}{n_1}\quad(\text{空气中 } n_1\approx1\Rightarrow \tan i_0=n).$$
+      例如玻璃 $n=1.50$ ⇒ $i_0=\arctan1.5\approx56.3^\circ$；水 $n=1.33$ ⇒ $i_0\approx53.1^\circ$。<br>
+      <b>折射光</b>此时仍是部分偏振（p 分量全部透射、s 分量被反射掉一部分），偏振度很低；用<b>玻璃堆</b>（多层平行玻璃片多次反射）可逐次滤掉 s 分量，使透射光接近完全线偏振（振动方向<b>平行于入射面</b>）。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      布儒斯特定律 $\tan i_0=\dfrac{n_2}{n_1}$（$n_1$ 入射介质、$n_2$ 折射介质折射率）<br>
+      起偏角与折射角互余：$i_0+\gamma_0=\dfrac{\pi}{2}$，故 $\sin\gamma_0=\cos i_0$<br>
+      反射光为完全线偏振光，$\vec E\perp$ 入射面（s 分量）；折射光为部分偏振光，以 $\vec E\parallel$ 入射面（p 分量）为主<br>
+      折射定律通式 $n_1\sin i=n_2\sin\gamma$；空气到玻璃 $i_0=\arctan n$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$i_0$</b>：布儒斯特角（起偏振角、偏振角），是<b>入射角</b>，即入射线与<b>界面法线</b>的夹角，单位度或弧度。只有以此角入射，反射光才是完全线偏振光；偏离它反射光只是部分偏振。</div>
+        <div class="fe-l"><b>$n_1,n_2$</b>：入射侧与折射侧介质的<b>绝对折射率</b>（无量纲，$n=c/u$）。<b>顺序千万别反</b>：$\tan i_0=n_2/n_1$ 是"后面介质除以前面介质"。光从玻璃射向空气时 $n_2/n_1=1/1.5$，$\tan i_0=0.667$ ⇒ $i_0\approx33.7^\circ$；且此时需检查是否超过全反射临界角 $\arcsin(1/1.5)\approx41.8^\circ$，$33.7^\circ$ 未超，故仍能起偏。</div>
+        <div class="fe-l"><b>$\gamma_0$</b>：与 $i_0$ 对应的折射角（相对法线）。$i_0+\gamma_0=90^\circ$ 是<b>布儒斯特入射的几何特征</b>，也是最快的检验/反求工具：已知折射角即可得 $i_0$，反之亦然。它由 $\tan i_0=n_2/n_1$ 与折射定律联立推出，不是独立假设。</div>
+        <div class="fe-l"><b>入射面</b>：由入射线与界面法线构成的平面。反射光的 $\vec E$ <b>垂直</b>于该平面（想象水面反光：电场沿水平方向振动，所以偏振太阳镜的透振方向做成<b>竖直</b>才能挡住它）；透射/折射光以<b>平行</b>于该平面的分量为主。这个方向的判断是本章最常考的判断题。</div>
+        <div class="fe-l"><b>$\tan i_0=n_2/n_1$ 的适用条件</b>：① 两种<b>各向同性透明</b>介质、界面平整；② 介质非吸收、非磁性（$\mu_r\approx1$）；③ 入射的是自然光或含 p、s 两分量的光。<b>金属表面不适用</b>（反射率无零点），晶体双折射界面也不适用。</div>
+        <div class="fe-l"><b>与第 13 章"半波损失"的关系</b>：别混淆。半波损失讨论的是反射引起的<b>相位突变 $\pi$</b>，影响干涉条纹的明暗；布儒斯特角讨论的是反射光的<b>偏振态与强度分配</b>。前者在正入射/小角度、后者在特定大角度，出题时若同一装置同时出现，要分开处理。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 已知 $n$ 求 $i_0$、$\gamma_0$（几乎必考）；② 给入射角与折射角判断是否处于起偏角、并说明反射/折射光的偏振态与振动方向；③ 由 $i_0$ 反求折射率；④ 光从介质射向空气的逆向情形；⑤ 玻璃堆、偏振太阳镜、激光器布儒斯特窗的应用解释。</div>
+    <div class="method">解这类题只抓两件事：<b>先画"入射面 + 法线"</b>确认角度定义与 s/p 方向；<b>再联立</b> $\tan i_0=n_2/n_1$（起偏）与 $n_1\sin i=n_2\sin\gamma$（折射）两个方程。若题目给的是"反射光与折射光垂直"，立刻等价于布儒斯特入射。</div>
+    <div class="tip">三个高频坑：① $i_0$ 是相对<b>法线</b>的角，不是相对界面；② $n_2/n_1$ 写反；③ 记反振动方向——记口诀「<b>反射垂直于面，折射平行于面</b>」，再用水面反光 + 偏振镜竖直透振的生活经验加固。另外 $i_0$ 随波长略变（色散），精密题才考虑。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 15-3（3 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>自然光从空气射向折射率 $n=1.50$ 的玻璃。求布儒斯特角 $i_0$、相应折射角 $\gamma_0$，并说明反射光的偏振态与振动方向。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\tan i_0=n_2/n_1=1.50/1.00=1.50\Rightarrow i_0=\arctan1.5\approx56.3^\circ$。</p>
+          <p>$\gamma_0=90^\circ-i_0\approx33.7^\circ$。验算：$\sin\gamma_0=\sin56.3^\circ/1.5=0.832/1.5=0.555=\sin33.7^\circ$ ✓。</p>
+          <p>反射光为完全线偏振光，$\vec E$ 垂直于入射面（s 分量）；折射光为部分偏振光，以平行于入射面的 p 分量为主。</p>
+          <p class="final">答案：$i_0\approx56.3^\circ$，$\gamma_0\approx33.7^\circ$；反射光完全线偏振、$\vec E\perp$ 入射面。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>某介质表面，当自然光以 $i=54.5^\circ$ 入射时反射光为完全线偏振光。求该介质折射率（光从空气入射），以及此时折射光与反射光的夹角。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$i=i_0$ ⇒ $n=\tan i_0=\tan54.5^\circ\approx1.40$。</p>
+          <p>由布儒斯特几何关系，折射光与反射光<b>互相垂直</b>（夹角 $90^\circ$）。严格算：$\gamma_0=90^\circ-54.5^\circ=35.5^\circ$，反射角 $=54.5^\circ$，反射光线与折射光线分居法线两侧，夹角 $=180^\circ-54.5^\circ-35.5^\circ=90^\circ$ ✓。</p>
+          <p class="final">答案：$n\approx1.40$；反射光与折射光夹角 $90^\circ$。</p>
+          <p class="why">"反射光⊥折射光" ⇔ "布儒斯特入射"，这二者等价，常被用作隐蔽条件。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>自然光从水（$n=1.33$）内部射向水—空气界面。求此方向的布儒斯特角，并判断是否会发生全反射；若一束光以该角入射，说明反射光的振动方向。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>此时 $n_1=1.33$（水），$n_2=1.00$（空气）：$\tan i_0=n_2/n_1=1/1.33=0.752\Rightarrow i_0\approx36.9^\circ$。</p>
+          <p>全反射临界角 $i_c=\arcsin(n_2/n_1)=\arcsin(0.752)\approx48.8^\circ$。因 $i_0=36.9^\circ&lt;i_c$，<b>不会全反射</b>，仍可正常起偏。</p>
+          <p>折射角 $\gamma_0=90^\circ-36.9^\circ=53.1^\circ$（验算 $1.33\sin36.9^\circ=0.800=\sin53.1^\circ$ ✓）。反射光仍为完全线偏振，$\vec E\perp$ 入射面。</p>
+          <p class="final">答案：$i_0\approx36.9^\circ&lt;48.8^\circ$，不全反射；反射光 $\vec E$ 垂直入射面。</p>
+          <p class="why">逆向情形特别检验 $n_2/n_1$ 的顺序与"是否超临界角"的额外检查，这是拉开分数的题。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-4 -->
+  <div class="kp" id="kp15-4">
+    <h3><span class="no">考点 15-4</span> 单轴晶体的双折射：o 光与 e 光</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>一束光射进方解石，会分成<b>两束</b>折射光：一束老老实实遵守折射定律，叫<b>寻常光（o 光）</b>；另一束一般不遵守、甚至垂直入射也会偏折，叫<b>非常光（e 光）</b>。两束都是<b>线偏振光</b>，且振动方向互相垂直。原因是晶体内部不同方向的介电性质不同——沿某个特殊方向（<b>光轴</b>）例外，沿光轴传播时不分束。</div>
+
+    <div class="deep"><span class="dt">把几个"面"和"方向"分清，这章就通了一半</span>
+      <b>光轴</b>：晶体里的一个<b>方向</b>（不是一条具体的线），沿此方向传播时 o、e 光速度相同，不发生双折射。<b>主截面</b>：由光轴与界面法线构成的平面；<b>主平面</b>：由光轴与某条光线（o 光或 e 光）构成的平面。入射面与主截面重合时（通常实验就这么摆），两主平面重合且都等于入射面，计算最简。<br>
+      <b>偏振方向</b>：o 光的 $\vec E$ 垂直于自己的主平面；e 光的 $\vec E$ 平行于自己的主平面。所以在"主截面=入射面"的标准摆放下，<b>o 光 $\vec E\perp$ 入射面、e 光 $\vec E\parallel$ 入射面</b>——和布儒斯特角的 s/p 分量恰好对应，可以对照记。<br>
+      <b>为什么速度不同</b>：o 光的电矢量始终垂直于光轴，感受到的介电常数与方向无关，故折射率 $n_o=c/v_o$ 是常数，波面是<b>球面</b>，服从折射定律；e 光的电矢量含沿光轴分量，其等效折射率随传播方向与光轴夹角变化，波面是<b>旋转椭球面</b>，故一般不服从折射定律。垂直光轴方向上传播时两者差别最大，用 $n_e=c/v_e$ 表示 e 光的主折射率。<br>
+      <b>正 / 负晶体</b>：$n_e&gt;n_o$（$v_e&lt;v_o$，椭球在球内）为<b>正晶体</b>（如石英）；$n_e&lt;n_o$（$v_e&gt;v_o$，椭球在球外）为<b>负晶体</b>（如方解石）。<b>惠更斯作图法</b>正是用"o 光球面 + e 光椭球面"两个子波包络面分别作切线，定出两束折射光方向。<br>
+      <b>尼科耳棱镜</b>：把方解石沿对角面切开用加拿大树胶粘合，利用 $n_{胶}$ 介于 $n_o,n_e$ 之间，让 o 光全反射被吸收、只让 e 光通过，得到高质量线偏振光——它是"起偏/检偏器"的另一种实现。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      o 光折射定律：$\dfrac{\sin i}{\sin\gamma_o}=n_o$（$n_o=\dfrac{c}{v_o}$ 为常数）<br>
+      e 光主折射率：$n_e=\dfrac{c}{v_e}$（仅沿"垂直于光轴传播"方向成立，一般方向介于 $n_o$ 与 $n_e$ 之间）<br>
+      沿光轴方向：$v_e=v_o$，$n_e(\text{有效})=n_o$，$\Delta n=0$，<b>无双折射</b><br>
+      双折射率 $\Delta n=n_o-n_e$；正晶体 $\Delta n&lt;0$（$n_e&gt;n_o$），负晶体 $\Delta n&gt;0$（$n_e&lt;n_o$）<br>
+      光轴平行晶体表面、光垂直入射时：两光方向相同但速度不同，出射相位差 $\delta=\dfrac{2\pi}{\lambda}(n_o-n_e)d$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$i$、$\gamma_o$</b>：入射角与 o 光折射角（均相对界面法线）。o 光<b>严格服从</b>折射定律（相对晶体外介质折射率 $n_1$ 时通式为 $n_1\sin i=n_o\sin\gamma_o$）；e 光一般<b>不服从</b>，只在光轴垂直入射面等特殊方位可写成 $n_1\sin i=n_e\sin\gamma_e$。</div>
+        <div class="fe-l"><b>$n_o$、$v_o$</b>：o 光（寻常光）折射率与在晶体中的相速度，$n_o=c/v_o$。$c$ 为真空光速，$v_o$ 单位 $\mathrm{m/s}$。$n_o$ 与传播方向无关，是晶体常数。方解石 $n_o\approx1.658$，石英 $n_o\approx1.544$。</div>
+        <div class="fe-l"><b>$n_e$、$v_e$</b>：e 光（非常光）<b>主折射率</b>与对应速度。$\dfrac{c}{v_e}$ 只在 e 光沿<b>垂直于光轴</b>方向传播时才等于这个常数；沿其它方向有效折射率在 $n_o$ 与 $n_e$ 之间变化，这就是 e 光不守折射定律的根源。方解石 $n_e\approx1.486$，石英 $n_e\approx1.553$。</div>
+        <div class="fe-l"><b>$\Delta n=n_o-n_e$</b>：双折射率，无量纲。定义顺序按教材取 $n_o-n_e$，故<b>负晶体（$n_e&lt;n_o$）$\Delta n&gt;0$</b>、正晶体 $\Delta n&lt;0$；若题目定义成 $n_e-n_o$ 则符号反过来，答题时写明自己的定义即可。$\Delta n$ 直接决定波片厚度与相位差，是后面考点的核心量。</div>
+        <div class="fe-l"><b>$\delta$、$d$、$\lambda$</b>：最后一式是<b>波片公式的雏形</b>。$\delta$ 为 o、e 两分量出射时的相位差（弧度，无量纲），$d$ 为晶片厚度（m），$\lambda$ 为<b>真空中</b>波长（m）。推导：光程差 $\Delta=(n_o-n_e)d$，相位差 $\delta=\dfrac{2\pi}{\lambda}\Delta$。前提是<b>光轴平行于晶片表面且光垂直入射</b>，此时两光不分开、只累积相位差。注意 $\lambda$ 用真空波长；若用介质中波长 $\lambda'=\lambda/n$，公式需相应改写。</div>
+        <div class="fe-l"><b>适用条件</b>：以上均为<b>单轴晶体</b>（只有一个光轴方向，如方解石、石英、冰洲石）；双轴晶体（云母、硫磺等）有两个光轴，不在大纲要求内。<b>光轴是方向不是直线</b>，晶体内任一点都可作一条平行于光轴的线。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 概念辨析：判断 o 光 / e 光、哪个服从折射定律、各自振动方向；② 给 $n_o,n_e$ 判断正/负晶体与快慢；③ 给晶体厚度求相位差（与波片题合流）；④ 沿光轴入射的特殊情形；⑤ 尼科耳棱镜原理与"谁能通过"。</div>
+    <div class="method">看到双折射题先在草稿上画三样东西：<b>界面法线、光轴、入射线</b>。主截面 = 光轴 + 法线；o 光主平面 = 光轴 + o 光线，e 光同理。然后套"o 光 $\vec E\perp$ 主平面、e 光 $\vec E\parallel$ 主平面"。再判正负晶体：$n_e&lt;n_o$ 是负晶体（方解石，e 光更快），$n_e&gt;n_o$ 是正晶体（石英，o 光更快）。</div>
+    <div class="tip">最容易混的三点：① 「光轴」不是光线，是一个方向；② e 光<b>不服从</b>折射定律，但<b>仍服从</b>惠更斯原理（用椭球面子波作图）；③ 垂直入射且光轴平行表面时两束光<b>不分开</b>，但速度不同、会累积相位差——这正是波片的工作状态，别答成"分成两束"。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 15-4（2 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>方解石 $n_o=1.658$、$n_e=1.486$，石英 $n_o=1.544$、$n_e=1.553$。分别判断它们是正晶体还是负晶体，并指出哪种光在晶体中传播更快；若光沿光轴方向传播，会出现什么现象？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$n=c/v$ ⇒ 折射率小者速度快。方解石 $n_e&lt;n_o$ ⇒ <b>负晶体</b>，e 光更快（$v_e=c/1.486$，$v_o=c/1.658$）。石英 $n_e&gt;n_o$ ⇒ <b>正晶体</b>，o 光更快。</p>
+          <p>沿光轴传播时 $v_e=v_o$（有效折射率相同），$\Delta n=0$，<b>不发生双折射</b>，两分量无相位差，出射光偏振态不变。</p>
+          <p class="final">答案：方解石负晶体（e 光快）、石英正晶体（o 光快）；沿光轴无双折射。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一块方解石晶片，光轴平行于表面，$\lambda=589.3\ \mathrm{nm}$ 的钠光垂直入射，$n_o=1.658$、$n_e=1.486$。求：(1) 使 o、e 两光相位差为 $\pi/2$ 的最小晶片厚度；(2) 该厚度的晶片称为什么片？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\delta=\dfrac{2\pi}{\lambda}(n_o-n_e)d=\dfrac{\pi}{2}$ ⇒ $d=\dfrac{\lambda}{4(n_o-n_e)}$。</p>
+          <p>$n_o-n_e=1.658-1.486=0.172$，故 $d_{min}=\dfrac{589.3\times10^{-9}}{4\times0.172}=8.57\times10^{-7}\ \mathrm m\approx0.857\ \mu\mathrm m$。</p>
+          <p>(2) 产生 $\pi/2$ 相位差的晶片叫 <b>$1/4$ 波片</b>（四分之一波片）。一般厚度为 $d=(2k+1)\dfrac{\lambda}{4(n_o-n_e)}$，$k=0,1,2,\dots$。</p>
+          <p class="final">答案：$d_{min}\approx0.857\ \mu$m，为 $1/4$ 波片。</p>
+          <p class="why">真实 $1/4$ 波片常用多级片或云母片（厚度远大于最小值）以保证机械强度，考试按最小厚度算即可。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-5 -->
+  <div class="kp" id="kp15-5">
+    <h3><span class="no">考点 15-5</span> 波片与偏振光的干涉</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>光轴平行于表面的晶片（<b>波片</b>）不把光束分开，却让 o、e 两个垂直分量跑得不一样快，出射时攒下相位差 $\delta$。相位差不同，合成出来的偏振态就不同（线 ↔ 椭圆 ↔ 圆）。若在晶片后再放一块检偏器，把两个分量"投影到同一方向"，它们就能相干叠加，出现明暗（或彩色）的<b>偏振光干涉</b>。</div>
+
+    <div class="deep"><span class="dt">三张"波片"和一台"干涉仪"</span>
+      设入射线偏振光振幅 $A$，振动方向与晶片光轴夹角 $\alpha$：分解出沿光轴的 e 分量 $A_e=A\cos\alpha$ 与垂直光轴的 o 分量 $A_o=A\sin\alpha$，<b>二者相干</b>（来自同一束光）。出射相位差 $\delta=\dfrac{2\pi(n_o-n_e)d}{\lambda}$。<br>
+      <b>$1/4$ 波片</b>（$\delta=\pm\pi/2$）：一般得椭圆偏振光；当 $\alpha=45^\circ$ 时 $A_o=A_e$，退化为<b>圆偏振光</b>；反过来，圆偏振光过 $1/4$ 波片变成线偏振光（这就是检验圆偏振光的方法）。<br>
+      <b>半波片</b>（$\delta=\pi$）：出射仍是线偏振光，但振动面相对原方向<b>转过 $2\alpha$</b>（关于光轴镜像），旋转半波片可连续调节偏振方向。<br>
+      <b>全波片</b>（$\delta=2\pi$）：偏振态不变。<br>
+      <b>偏振光干涉装置</b>：起偏器 $P_1$ → 晶片 $C$ → 检偏器 $P_2$。前两级造出两个有相位差 $\delta$ 的相干垂直分量，$P_2$ 把它们投影到同一透振方向上，于是按第 13 章干涉公式叠加。当 $P_1\perp P_2$（正交）且 $\alpha=45^\circ$ 时
+      $$I=I_0\sin^2\frac{\delta}{2}=I_0\sin^2\left[\frac{\pi(n_o-n_e)d}{\lambda}\right],$$
+      故 $\delta=2k\pi$ 消光（暗）、$\delta=(2k+1)\pi$ 最亮；$P_1\parallel P_2$ 时明暗互换。用白光时不同 $\lambda$ 的 $\delta$ 不同，某些波长被加强、某些被削弱，呈现<b>显色偏振</b>（彩色条纹/彩色图案），这也是光弹应力分析的显示原理。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      波片相位差 $\delta=\dfrac{2\pi}{\lambda}(n_o-n_e)d=\dfrac{2\pi}{\lambda}\Delta n\,d$，$\Delta=(n_o-n_e)d$ 为光程差<br>
+      $1/4$ 波片：$\delta=\pm\dfrac{\pi}{2}+2k\pi$，$d=\dfrac{(2k+1)\lambda}{4|n_o-n_e|}$；$\alpha=45^\circ$ 时得圆偏振光<br>
+      半波片：$\delta=\pi$，$d=\dfrac{(2k+1)\lambda}{2|n_o-n_e|}$，线偏振光振动面转过 $2\alpha$<br>
+      偏振干涉（$P_1\perp P_2$、$\alpha=45^\circ$）$I=I_0\sin^2\dfrac{\delta}{2}$；暗 $\delta=2k\pi$，亮 $\delta=(2k+1)\pi$<br>
+      一般情形 $I=I_0\left[\cos^2(\alpha+\beta)-\sin2\alpha\sin2\beta\sin^2\dfrac{\delta}{2}\right]$（$\beta$ 为 $P_2$ 透振方向与 $P_1$ 的夹角）
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$\delta$</b>：o 光与 e 光的相位差（rad，无量纲），$\delta=\varphi_o-\varphi_e$ 或反之（符号只影响"左旋/右旋"，不影响明暗与偏振态类别）。由 $\delta=\dfrac{2\pi}{\lambda}\times$ 光程差 得到，与第 13 章 $\Delta\phi=\dfrac{2\pi}{\lambda}\Delta$ <b>完全同一个公式</b>——偏振干涉本质仍是光程差引起的相位差。</div>
+        <div class="fe-l"><b>$d$</b>：晶片厚度（m）；<b>$\Delta n=n_o-n_e$</b>：双折射率；<b>$\lambda$</b>：<b>真空</b>中波长（m）；<b>$\Delta$</b>：两分量的光程差（m），量纲 = 无量纲 × 长度 = 长度 ✓。$\Delta n$ 与 $\lambda$ 都随波长略变（色散），所以白光下不同颜色明暗位置不同 ⇒ 彩色。</div>
+        <div class="fe-l"><b>$\alpha$</b>：入射线偏振光振动方向与<b>晶片光轴（在表面内的投影）</b>的夹角。它只决定两分量<b>振幅分配</b>（$A_e=A\cos\alpha,\ A_o=A\sin\alpha$），<b>不改变相位差</b>。$\alpha=0$ 或 $90^\circ$ 时只有一个分量，波片不起作用——这是"波片无效"的常见设问。</div>
+        <div class="fe-l"><b>$k$</b>：整数 $0,1,2,\dots$，代表"多级波片"。最小厚度取 $k=0$。写 $|n_o-n_e|$ 是因为正负晶体符号不同，而厚度必须为正。</div>
+        <div class="fe-l"><b>$I_0$</b>：进入晶片前（或经过 $P_1$ 后）的线偏振光强度（$\mathrm{W/m^2}$）；<b>$I$</b>：经 $P_2$ 出射的强度。$I=I_0\sin^2(\delta/2)$ 只在 <b>$P_1\perp P_2$ 且 $\alpha=45^\circ$</b> 时成立（此时两分量等振幅、干涉最彻底、可见度最高）。</div>
+        <div class="fe-l"><b>$\beta$</b>：$P_2$ 透振方向与 $P_1$ 透振方向的夹角。一般公式中 $\beta=90^\circ$（正交）时 $\cos^2(\alpha+\beta)=\sin^2\alpha$，可化成含 $\sin2\alpha\sin^2(\delta/2)$ 的形式；$\beta=0$（平行）时明暗条件互换，总和仍为 $I_0$（能量守恒，两正交检偏方向互补）。</div>
+        <div class="fe-l"><b>明暗条件怎么记</b>：正交配置下 $\delta=2k\pi$ 即 $\Delta=k\lambda$，两分量"同相"但被 $P_2$ 投影后方向相反 ⇒ 相消（暗）；$\delta=(2k+1)\pi$ 即 $\Delta=(2k+1)\lambda/2$ ⇒ 相长（亮）。<b>与第 13 章"$\Delta=k\lambda$ 加强"正好相反</b>，原因就是正交检偏器额外引入了 $\pi$ 的相位差（投影方向相反），务必留意。</div>
+        <div class="fe-l"><b>适用条件</b>：单色（或已知光谱）、正入射、光轴平行于晶片表面、忽略吸收与表面反射。<b>必须先有起偏器</b>：自然光直接进晶片，两分量非相干，再加检偏器也看不到随 $\delta$ 变化的干涉。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 由晶片厚度求 $\delta$ 并判断出射偏振态（本章最综合的题型）；② 求 $1/4$ / 半波片的最小厚度；③ 给 $P_1,P_2$ 配置求明暗条件、或旋转某元件判断条纹变化；④ 白光显色偏振与应力双折射的定性解释；⑤ 圆偏振光的产生与检验（$1/4$ 波片 + 检偏器）。</div>
+    <div class="method">四步定式：<b>①</b> 分解振幅（$\alpha$ 定 $A_o=A\sin\alpha,\ A_e=A\cos\alpha$）；<b>②</b> 算相位差（$d,\Delta n,\lambda$ 定 $\delta$）；<b>③</b> 判偏振态（$\delta$ 与振幅比）；<b>④</b> 若有检偏器，把两分量各自投影到其透振方向后<b>相干相减/相加</b>，用 $\sin^2(\delta/2)$ 或一般式求强度。</div>
+    <div class="tip">别把"波片相位差"和"马吕斯定律的 $\alpha$"搅在一起：$\alpha$ 只管振幅分配，$\delta$ 只管相位，二者独立。另一个坑是正交检偏下的明暗条件与薄膜干涉相反，记「<b>正交多加半波损失</b>」即可。还有：波片只对<b>特定波长</b>严格是 $1/4$ 波片（$\delta\propto1/\lambda$），换波长就变了。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 15-5（3 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$\lambda=600\ \mathrm{nm}$ 的单色线偏振光垂直入射到 $n_o-n_e=0.010$ 的晶片（光轴平行表面），$d=30\ \mu\mathrm m$，入射振动方向与光轴成 $45^\circ$。求出射光的相位差与偏振态。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\delta=\dfrac{2\pi}{\lambda}(n_o-n_e)d=\dfrac{2\pi}{600\times10^{-9}}\times0.010\times30\times10^{-6}=2\pi\times\dfrac{3.0\times10^{-7}}{6.0\times10^{-7}}=\pi$。</p>
+          <p>$\delta=\pi$ ⇒ 半波片，出射仍为<b>线偏振光</b>，振动面相对入射方向转过 $2\alpha=90^\circ$（即转到与光轴成 $-45^\circ$，与原来垂直）。</p>
+          <p class="final">答案：$\delta=\pi$，出射为线偏振光，振动面转过 $90^\circ$。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>用方解石（$n_o-n_e=0.172$）制作 $\lambda=589.3\ \mathrm{nm}$ 的半波片，求最小厚度；若把该片用于 $\lambda'=500\ \mathrm{nm}$ 的光，相位差变为多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>半波片 $\delta=\pi$ ⇒ $d_{min}=\dfrac{\lambda}{2(n_o-n_e)}=\dfrac{589.3\times10^{-9}}{2\times0.172}=1.713\times10^{-6}\ \mathrm m\approx1.71\ \mu\mathrm m$。</p>
+          <p>换波长：$\delta'=\dfrac{2\pi d(n_o-n_e)}{\lambda'}=\pi\cdot\dfrac{\lambda}{\lambda'}=\pi\times\dfrac{589.3}{500}=1.179\pi\approx3.70\ \mathrm{rad}$（这里忽略 $\Delta n$ 随波长的色散）。</p>
+          <p>此时两分量振幅相等（$\alpha=45^\circ$ 时）、相位差既非 $0$ 也非 $\pi/2$ 的整数倍 ⇒ 出射为<b>椭圆偏振光</b>。</p>
+          <p class="final">答案：$d_{min}\approx1.71\ \mu$m；换 $500$ nm 后 $\delta'\approx1.18\pi$，出射为椭圆偏振光。</p>
+          <p class="why">$\delta\propto1/\lambda$ 是"波片有波长适用性"的定量体现，也是显色偏振的根源。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>偏振干涉装置：$P_1\perp P_2$，晶片光轴与 $P_1$ 成 $45^\circ$。晶片 $d=0.050\ \mathrm{mm}$、$n_o-n_e=0.010$，用 $\lambda=500\ \mathrm{nm}$ 单色光。(1) 求相位差并判断视场明暗；(2) 若改用白光，哪些波长在视场中最亮？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\delta=\dfrac{2\pi}{500\times10^{-9}}\times0.010\times0.050\times10^{-3}=2\pi\times\dfrac{5.0\times10^{-7}}{5.0\times10^{-7}}=2\pi$，即 $\Delta=(n_o-n_e)d=500\ \mathrm{nm}=\lambda$。正交配置下 $\delta=2k\pi$ ⇒ <b>消光（暗）</b>。</p>
+          <p>(2) 最亮条件 $\delta=(2k+1)\pi$ ⇒ $\Delta=(2k+1)\dfrac{\lambda}{2}$ ⇒ $\lambda=\dfrac{2\Delta}{2k+1}=\dfrac{1000}{2k+1}\ \mathrm{nm}$。可见光范围约 $400\sim760$ nm：$k=1$ 给 $\lambda=333$ nm（紫外，舍去）不对，重算——取 $2k+1=2$ 不是奇数，应取 $2k+1=3\Rightarrow\lambda=333$ nm（紫外）；$2k+1=1\Rightarrow\lambda=1000$ nm（红外）。<b>可见区无波长满足最亮条件</b>，故视场整体偏暗，仅在 $\Delta=\lambda$ 附近（$\lambda=500$ nm 消光）呈现互补色（缺绿偏紫红）。</p>
+          <p class="why">更常见的设问是给定 $\Delta$ 后求"哪些可见波长被加强/削弱"：削弱（正交时为暗）条件 $\Delta=k\lambda$ ⇒ $\lambda=\Delta/k=500$ nm（$k=1$）；加强条件 $\Delta=(2k+1)\lambda/2$ ⇒ $\lambda=2\Delta/(2k+1)$，可见区无解。答题时把两个条件都列出最保险。</p>
+          <p class="final">答案：(1) $\delta=2\pi$，正交配置下消光（暗）；(2) 暗纹 $\lambda=\Delta/k$（$k=1$ 为 $500$ nm），亮纹 $\lambda=2\Delta/(2k+1)$，可见区无严格亮纹 ⇒ 呈互补色（偏紫红）。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-6 -->
+  <div class="kp" id="kp15-6">
+    <h3><span class="no">考点 15-6</span> 人为双折射 · 旋光现象 · 偏振的应用</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>本来不双折射的各向同性材料，加上<b>机械应力</b>或<b>外电场</b>后会"临时"变成双折射体（人为双折射），于是用偏振光一照就能看到应力分布或做成高速光开关；另有一类<b>旋光物质</b>（糖水、石英），能让线偏振光的振动面边走边转，转角与浓度成正比，可直接拿来测糖度。</div>
+
+    <div class="deep"><span class="dt">三种"把看不见的东西变可见"的机制</span>
+      <b>光弹效应（应力双折射）</b>：塑料、玻璃受应力后分子排列各向异性，产生与应力成正比的 $\Delta n$，$\Delta n=k\sigma$。把透明模型放在正交偏振片之间，不同应力处相位差 $\delta=\dfrac{2\pi\Delta n\,d}{\lambda}$ 不同 ⇒ 出现彩色条纹，可直接读出应力集中区（工程设计里叫光弹性法）。<br>
+      <b>克尔效应（电致双折射）</b>：某些液体（硝基苯等）在外电场 $E$ 下分子取向有序，$\Delta n=K\lambda E^2$（$K$ 为克尔常数），与 $E^2$ 成正比 ⇒ 与电场方向无关。配合正交偏振片做成<b>克尔盒</b>，可作为无机械惯性的高速光开关/光调制器；类似地泡克耳斯效应（晶体，$\Delta n\propto E$）用于电光调制。<br>
+      <b>旋光现象</b>：线偏振光可分解为等幅的左旋、右旋圆偏振光；旋光物质对两者的折射率 $n_L\ne n_R$，两者走过长度 $l$ 后积累相位差，合成后仍是线偏振光，但振动面转过角度 $\varphi=\dfrac{\pi l}{\lambda}(n_L-n_R)$。对溶液工程上写成 $\varphi=[\alpha]Cl$，测出 $\varphi$ 即得浓度 $C$（糖量计）。<b>右旋</b>（迎着光看顺时针转）与<b>左旋</b>取决于物质；旋光率随波长明显变化（旋光色散，约 $\propto1/\lambda^2$）。<br>
+      <b>常见应用</b>：偏振太阳镜/摄影偏振镜（挡布儒斯特反射光）、3D 电影（左右眼用正交偏振或左右旋圆偏振分光）、LCD 液晶显示（液晶层在电场下改变偏振方向 + 两片正交偏振片作光阀）、光弹应力检测、糖量计与药物纯度/浓度检测、光纤与光通信中的偏振控制。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      光弹效应 $\Delta n=k\sigma$（$\sigma$ 为应力，$k$ 为应力光学系数）<br>
+      克尔效应 $\Delta n=K\lambda E^2$（$K$ 克尔常数，$E$ 电场强度）；对应的相位差 $\delta=\dfrac{2\pi\Delta n\,d}{\lambda}=2\pi K E^2 d$<br>
+      旋光（固体/纯液体）$\varphi=\alpha l$；旋光溶液 $\varphi=[\alpha]Cl$<br>
+      微观解释 $\varphi=\dfrac{\pi l}{\lambda}(n_L-n_R)$；旋光色散 $\alpha\propto\dfrac{1}{\lambda^2}$（定性）
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$\Delta n$</b>：induced 双折射率（无量纲），等于 $|n_o-n_e|$ 或 $|n_\parallel-n_\perp|$。它进入 $\delta=\dfrac{2\pi\Delta n\,d}{\lambda}$ 后决定正交偏振片之间的明暗/颜色，是这些效应的<b>共同输出量</b>。</div>
+        <div class="fe-l"><b>$\sigma$、$k$</b>：应力（$\mathrm{Pa}$ 或 $\mathrm{N/m^2}$）与应力光学系数（单位 $\mathrm{Pa^{-1}}$ 或用 Brewster 作单位，$1\ \mathrm{Brewster}=10^{-12}\ \mathrm{Pa^{-1}}$）。线性关系 $\Delta n=k\sigma$ 只在弹性限度内成立，超过后不再是简单正比。</div>
+        <div class="fe-l"><b>$E$、$K$</b>：外加电场强度（$\mathrm{V/m}$）与克尔常数（单位随 $\Delta n=K\lambda E^2$ 的定义为 $\mathrm{m/V^2}$）。注意 $\Delta n\propto E^2$：<b>与电场正负无关</b>，故克尔盒用交流电场时会出现倍频响应，这是它与泡克耳斯效应（$\Delta n\propto E$，线性）的关键区别。</div>
+        <div class="fe-l"><b>$d$、$\lambda$</b>：光在介质中穿过的长度（m）与真空波长（m）。克尔相位差 $\delta=2\pi K E^2 d$ 中 $\lambda$ 被约掉（因 $\Delta n\propto\lambda$），说明理想克尔盒的相位差<b>与波长无关</b>——这是它能用于白光调制的原因。</div>
+        <div class="fe-l"><b>$\varphi$</b>：振动面转过的角度（rad 或度，无量纲），迎着光传播方向观察。<b>$\alpha$</b>：旋光率（固体/纯液体，单位 $\mathrm{^\circ/mm}$ 或 $\mathrm{rad/m}$）；<b>$[\alpha]$</b>：比旋光率（溶液，常用 $\mathrm{^\circ\cdot dm^{-1}\cdot(g/mL)^{-1}}$）；<b>$C$</b>：溶液质量浓度；<b>$l$</b>：光在旋光物质中走过的长度（固体用 $\mathrm{mm}$、溶液常用 $\mathrm{dm}$）。使用 $\varphi=[\alpha]Cl$ 时<b>务必统一单位</b>，考题常在这里设陷阱。</div>
+        <div class="fe-l"><b>$n_L,n_R$</b>：左旋、右旋圆偏振分量的折射率（无量纲）。二者不等（圆双折射）是旋光的微观成因；$\varphi=\dfrac{\pi l}{\lambda}(n_L-n_R)$ 中 $n_L-n_R$ 可正可负 ⇒ 决定右旋/左旋。由 $\varphi\propto1/\lambda$（若忽略 $n_L-n_R$ 自身色散）可知短波长转得更多，实际旋光色散更强（约 $\propto1/\lambda^2$）。</div>
+        <div class="fe-l"><b>适用条件</b>：光弹/克尔效应要求材料原本各向同性、且在弹性/线性响应范围；旋光公式要求单色光、无吸收、浓度不过高（否则 $[\alpha]$ 随浓度变）。以上都是<b>现象型的线性近似公式</b>，考试以定性判断 + 简单代入为主。</div>
+      </div>
+    </div>
+
+    <div class="exam">多为概念/小计算：① 给应力或电场变化判断条纹/相位差如何变；② 由旋光角求浓度或长度；③ 判断左右旋、旋光色散（哪种颜色转得多）；④ 解释 3D 电影、LCD、偏振太阳镜、糖量计各用了本章哪个知识点。</div>
+    <div class="method">这类题的通用链条：<b>"外因（$\sigma$ 或 $E$ 或 $n_L-n_R$）→ $\Delta n$ 或 $\varphi$ → 相位差/转角 → 正交偏振片下的明暗或颜色"</b>。把这条链条写清楚，定性题就稳了；定量题只需注意单位换算（尤其 $l$ 用 dm 还是 mm）。</div>
+    <div class="tip">三个易混点：① 克尔效应 $\propto E^2$ 而泡克耳斯效应 $\propto E$；② 旋光"转的是振动面"，不是"变成圆偏振光"（出射仍是线偏振光）；③ 旋光色散随波长减小而增强，所以白光下不同颜色转角不同，正交检偏时会出现彩色，与显色偏振的成因不同但外观相似。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 15-6（2 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>某糖溶液比旋光率 $[\alpha]=+66.5^\circ\ \mathrm{dm^{-1}(g/mL)^{-1}}$，样品管长 $l=2.0\ \mathrm{dm}$，测得振动面转过 $\varphi=+13.3^\circ$。求溶液浓度，并说明"+"表示什么。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\varphi=[\alpha]Cl\Rightarrow C=\dfrac{\varphi}{[\alpha]l}=\dfrac{13.3}{66.5\times2.0}=0.100\ \mathrm{g/mL}=100\ \mathrm{g/L}$。</p>
+          <p>"+" 表示<b>右旋</b>（迎着光传播方向观察，振动面顺时针旋转），$[\alpha]$ 符号由物质种类决定，与浓度、管长无关。</p>
+          <p class="final">答案：$C=0.100\ \mathrm{g/mL}$（$100\ \mathrm{g/L}$）；"+" 为右旋糖。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>克尔盒中 $\Delta n=K\lambda E^2$，极板间光程长 $d$。把外加电场加倍、光程长减半，相位差与正交偏振片间的透射光强如何变化？若改用波长加倍的光源呢？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\delta=2\pi K E^2 d$（$\lambda$ 已约掉）。$E\to2E$、$d\to d/2$ ⇒ $\delta\to 2\pi K (4E^2)(d/2)=2\times(2\pi K E^2d)=2\delta$，即相位差<b>加倍</b>。</p>
+          <p>正交配置下 $I=I_0\sin^2(\delta/2)$，故 $I'=I_0\sin^2\delta$，<b>不再是简单的倍数关系</b>；若原 $\delta$ 很小，$I\propto\delta^2$ ⇒ 约变 4 倍；一般情形须按正弦式重算。</p>
+          <p>换 $\lambda\to2\lambda$：$\delta=2\pi K E^2d$ 与 $\lambda$ 无关 ⇒ <b>相位差不变</b>，透射强度也不变（这正是克尔盒可用于白光的原因；但 $[\alpha]$ 类的旋光角会随波长变）。</p>
+          <p class="final">答案：$\delta$ 加倍，$I=I_0\sin^2\delta$（小 $\delta$ 时约 4 倍）；波长加倍不改变 $\delta$ 与 $I$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章末自测 15 -->
+  <div class="selftest">
+    <h3>✅ 第 15 章 章末自测（4 题）</h3>
+    <p class="st-note">把马吕斯定律、布儒斯特角、波片相位差、偏振干涉串成一条线，检验综合运用能力。</p>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 1</span></div>
+      <p>自然光 $I_0$ 依次通过三块偏振片，透振方向分别为 $0^\circ,\ 45^\circ,\ 90^\circ$。若把第一块撤去（只剩 $45^\circ,90^\circ$ 两片），出射光强变为多少？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>三片齐备：$I=\dfrac{I_0}{2}\cos^2 45^\circ\cos^2 45^\circ=I_0/8$。</p>
+        <p>撤去第一片后，入射到 $45^\circ$ 片的是<b>自然光</b>：先 $I_0/2$，再乘 $\cos^2(90^\circ-45^\circ)=\cos^2 45^\circ=1/2$ ⇒ $I=I_0/4$。</p>
+        <p class="why">撤掉一片反而更亮：第一片把自然光变成 $0^\circ$ 线偏振后，还要经过两次投影；而直接让自然光过 $45^\circ$ 片只损失一次 $\cos^2$。这类"少一片更亮"的题专门检验是否死记连乘公式。</p>
+        <p class="final">答案：$I_0/4$（比三片时的 $I_0/8$ 更亮）。</p>
+        </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 2</span></div>
+      <p>自然光以布儒斯特角从空气射入某液体，测得折射角 $\gamma_0=30^\circ$。求液体折射率与起偏角，并说明反射光的振动方向；若在反射光路上放一透振方向平行于入射面的检偏器，出射光强如何？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>$i_0=90^\circ-\gamma_0=60^\circ$；$n=\tan i_0=\tan60^\circ=\sqrt3\approx1.73$。验算 $n_1\sin60^\circ=0.866$，$n_2\sin30^\circ=1.73\times0.5=0.866$ ✓。</p>
+        <p>反射光为完全线偏振，$\vec E\perp$ 入射面。检偏器透振方向<b>平行</b>于入射面 ⇒ 与反射光振动方向垂直 ⇒ 按马吕斯定律 $\alpha=90^\circ$，<b>完全消光</b>（出射为 0）。</p>
+        <p class="final">答案：$n\approx1.73$，$i_0=60^\circ$；反射光 $\vec E\perp$ 入射面；平行入射面的检偏器使其完全消光。</p>
+        </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 3</span></div>
+      <p>$\lambda=589.3\ \mathrm{nm}$、$\Delta n=n_o-n_e=0.172$ 的方解石晶片，光轴平行表面。线偏振光垂直入射、振动方向与光轴成 $30^\circ$。求：(1) 使出射为<b>椭圆偏振光且轴与光轴成 $45^\circ$</b> 是否可能？(2) 使其成为圆偏振光所需的最小厚度（若可能）；(3) $1/4$ 波片最小厚度下的出射偏振态。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>(1) 出射椭圆的<b>主轴方向由 $\delta$ 与振幅比共同决定</b>；当 $\delta=\pm\pi/2$ 时轨迹方程化为 $\dfrac{E_e^2}{A_e^2}+\dfrac{E_o^2}{A_o^2}=1$，主轴与光轴（$e$ 方向）重合，不会倾斜 $45^\circ$。仅当 $\delta$ 为一般值时椭圆才倾斜。所以"轴与光轴成 $45^\circ$"不能由单纯改变厚度在 $\delta=\pm\pi/2$ 下实现，但取合适 $\delta$ 可以；定性回答：<b>需 $\delta\ne0,\pi,\pm\pi/2$，且 $\tan2\psi=\dfrac{2A_oA_e\cos\delta}{A_e^2-A_o^2}$</b>（$\psi$ 为主轴与光轴夹角）。</p>
+        <p>(2) 圆偏振要求 $A_o=A_e$（即 $\alpha=45^\circ$）且 $\delta=\pm\pi/2$。本题 $\alpha=30^\circ$ ⇒ $A_e=A\cos30^\circ\ne A\sin30^\circ=A_o$，<b>振幅不等，仅靠调厚度无法得到圆偏振光</b>。若可把入射方向改为 $45^\circ$，则 $d_{min}=\dfrac{\lambda}{4\Delta n}=\dfrac{589.3\ \mathrm{nm}}{4\times0.172}\approx0.857\ \mu\mathrm m$。</p>
+        <p>(3) 取 $1/4$ 波片最小厚度（$\delta=\pi/2$）且 $\alpha=30^\circ$：$A_e/A_o=\cot30^\circ=\sqrt3$，出射为<b>正椭圆偏振光</b>，长短轴沿光轴及其垂直方向，轴比 $\sqrt3:1$，旋向由 $\delta$ 符号决定。</p>
+        <p class="final">答案：(1) $\delta=\pm\pi/2$ 时主轴必与光轴重合，倾斜需一般 $\delta$；(2) $\alpha=30^\circ$ 振幅不等，不能得圆偏振（若改 $45^\circ$ 则 $d_{min}\approx0.857\ \mu$m）；(3) $1/4$ 波片下为轴比 $\sqrt3:1$ 的正椭圆偏振光。</p>
+        </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 4</span></div>
+      <p>偏振干涉装置 $P_1\perp P_2$、晶片光轴与 $P_1$ 成 $45^\circ$，$\Delta n=0.010$、$d=0.050\ \mathrm{mm}$。用白光（$400\sim760$ nm）照明。(1) 求正交视场中<b>被消光</b>的可见波长；(2) 求<b>最亮</b>的可见波长；(3) 说明视场呈现什么颜色。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+        <p>光程差 $\Delta=\Delta n\,d=0.010\times0.050\ \mathrm{mm}=5.0\times10^{-4}\ \mathrm{mm}=500\ \mathrm{nm}$。</p>
+        <p>正交配置：暗（消光）条件 $\delta=2k\pi\Leftrightarrow\Delta=k\lambda\Rightarrow\lambda=\dfrac{\Delta}{k}=\dfrac{500}{k}\ \mathrm{nm}$。可见区：$k=1\Rightarrow500\ \mathrm{nm}$（绿）；$k=2\Rightarrow250$ nm（紫外，舍去）。故 <b>$500$ nm 被消光</b>。</p>
+        <p>最亮条件 $\delta=(2k+1)\pi\Leftrightarrow\Delta=(2k+1)\dfrac{\lambda}{2}\Rightarrow\lambda=\dfrac{2\Delta}{2k+1}=\dfrac{1000}{2k+1}\ \mathrm{nm}$。$k=0\Rightarrow1000$ nm（红外），$k=1\Rightarrow333$ nm（紫外）⇒ <b>可见区无严格最亮波长</b>。</p>
+        <p>(3) 白光中 $500$ nm（绿）被显著削弱，其余波长部分通过 ⇒ 视场呈<b>绿的互补色（偏紫红/品红）</b>。这就是显色偏振：不同波长在同一 $\Delta$ 下干涉结果不同，白光被"挑颜色"。</p>
+        <p class="final">答案：(1) $500$ nm；(2) 可见区无严格最亮波长（$1000$ nm 与 $333$ nm 均在可见区外）；(3) 呈偏紫红（品红）的互补色。</p>
+        </div></details>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= 公式速查 ======================= -->
 <section class="chapter" id="summary">
   <div class="chap-head"><div class="chap-badge b1">∑</div><h2>全章公式速查表</h2></div>
@@ -2091,6 +2739,19 @@
       <tr><td>布拉格</td><td>$2d\sin\theta=k\lambda$（$\theta$ 为掠射角）；$k_{max}=\lfloor2d/\lambda\rfloor$</td></tr>
     </table>
 
+    <h3>第 15 章 · 光的偏振</h3>
+    <table class="sumtable">
+      <tr><th>主题</th><th>公式 / 结论</th></tr>
+      <tr><td>偏振态</td><td>自然光 $I_x=I_y=I_0/2$（非相干）；偏振度 $P=\dfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$；部分偏振光 $I_n=2I_{min}$、$I_p=I_{max}-I_{min}$</td></tr>
+      <tr><td>马吕斯定律</td><td>$I=I_0\cos^2\alpha$；自然光过一片 $I=I_0/2$；多片 $I=\dfrac{I_0}{2}\prod\cos^2\alpha_i$；$\alpha$ 取相邻两片夹角</td></tr>
+      <tr><td>布儒斯特</td><td>$\tan i_0=\dfrac{n_2}{n_1}$，$i_0+\gamma_0=90^\circ$；反射光 $\vec E\perp$ 入射面（完全线偏振），折射光为部分偏振</td></tr>
+      <tr><td>双折射</td><td>$n_o=c/v_o$（常数，服从折射定律）、$n_e=c/v_e$（主折射率）；沿光轴 $\Delta n=0$ 无双折射；方解石负晶体、石英正晶体</td></tr>
+      <tr><td>波片</td><td>$\delta=\dfrac{2\pi}{\lambda}(n_o-n_e)d$；$1/4$ 波片 $d=\dfrac{(2k+1)\lambda}{4|\Delta n|}$（$\alpha=45^\circ$ 得圆偏振）；半波片 $d=\dfrac{(2k+1)\lambda}{2|\Delta n|}$，振动面转 $2\alpha$</td></tr>
+      <tr><td>偏振干涉</td><td>$P_1\perp P_2$、$\alpha=45^\circ$ 时 $I=I_0\sin^2\dfrac{\delta}{2}$；暗 $\delta=2k\pi$、亮 $\delta=(2k+1)\pi$（与薄膜干涉明暗相反）；白光 ⇒ 显色偏振</td></tr>
+      <tr><td>人为双折射</td><td>光弹 $\Delta n=k\sigma$；克尔 $\Delta n=K\lambda E^2$、$\delta=2\pi K E^2 d$（与 $\lambda$ 无关）</td></tr>
+      <tr><td>旋光</td><td>$\varphi=\alpha l$；溶液 $\varphi=[\alpha]Cl$；微观 $\varphi=\dfrac{\pi l}{\lambda}(n_L-n_R)$；旋光色散 $\alpha\propto1/\lambda^2$</td></tr>
+    </table>
+
     <div class="tip" style="margin-top:16px">全书最容易混的一组：<b>干涉明纹 $\delta=k\lambda$</b> ⇔ <b>衍射暗纹 $a\sin\varphi=k\lambda$</b>；<b>光栅主极大 $d\sin\varphi=k\lambda$</b> 与 <b>单缝暗纹 $a\sin\varphi=k'\lambda$</b> 相撞 ⇒ 缺级 $k=(d/a)k'$。把"谁在加强、谁在抵消"想清楚，就不会记反。</div>
   </div>
 </section>
@@ -2099,7 +2760,7 @@
 
 <button class="backtop" id="backtop" title="回到顶部">↑</button>
 <footer>
-  依据高等教育出版社《大学物理学（第二版）》下册第 11–14 章整理 · 仅供学习参考，公式与数据请以教材为准<br>
+  依据高等教育出版社《大学物理学（第二版）》下册第 11–15 章整理 · 仅供学习参考，公式与数据请以教材为准<br>
   MorGlory 的电子笔记 · <a href="index.html" style="color:var(--brand)">返回首页</a>
 </footer>
 
@@ -2131,7 +2792,5 @@
 })();
 </script>
 
-<script src="site-ui.js"></script>
-<script src="cet6.js"></script>
 </body>
 </html>
