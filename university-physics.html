@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1e3a8a">
-<title>大学物理考点精讲 · 振动 / 波动 / 光的干涉 / 光的衍射 / 光的偏振 | MorGlory 的电子笔记</title>
-<meta name="description" content="高等教育出版社《大学物理学（第二版）》下册第11-15章知识点精讲：振动、波动、光的干涉、光的衍射、光的偏振。通俗讲解 + 公式逐符号详解 + 考点剖析 + 分层习题与详解答案。">
+<title>大学物理考点精讲 · 振动 / 波动 / 光的干涉 / 光的衍射 / 光的偏振 / 狭义相对论 | MorGlory 的电子笔记</title>
+<meta name="description" content="高等教育出版社《大学物理学（第二版）》下册第11-16章知识点精讲：振动、波动、光的干涉、光的衍射、光的偏振、狭义相对论。通俗讲解 + 公式逐符号详解 + 考点剖析 + 分层习题与详解答案。">
 <script>
   window.MathJax = {
     tex: {
@@ -97,6 +97,7 @@
   .b3{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
   .b4{background:linear-gradient(135deg,#0e8fa8,#38bdf8)}
   .b5{background:linear-gradient(135deg,#d946ef,#f472b6)}
+  .b6{background:linear-gradient(135deg,#f59e0b,#ef4444)}
   .chap-head h2{margin:0;font-size:1.65rem;letter-spacing:.5px}
   .chap-intro{color:var(--muted);margin:8px 0 16px;font-size:.96rem}
 
@@ -230,13 +231,13 @@
 </head>
 <body>
 
-<div class="backblog">← 返回 <a href="index.html">MorGlory 的电子笔记</a> · 本站第 11–15 章课程笔记</div>
+<div class="backblog">← 返回 <a href="index.html">MorGlory 的电子笔记</a> · 本站第 11–16 章课程笔记</div>
 
 <header class="hero" id="top">
   <h1>大学物理考点精讲 · 下册</h1>
-  <p class="sub">高等教育出版社《大学物理学（第二版）》· 第 11 章 振动 ／ 第 12 章 波动 ／ 第 13 章 光的干涉 ／ 第 14 章 光的衍射 ／ 第 15 章 光的偏振</p>
+  <p class="sub">高等教育出版社《大学物理学（第二版）》下册 · 第 11–16 章 · 振动 / 波动 / 干涉 / 衍射 / 偏振 / 狭义相对论</p>
   <div class="tags"><span>通俗讲透原理</span><span>公式来龙去脉</span><span>考点逐条拆解</span><span>分层习题</span><span>全题详解</span><span>公式逐符号详解</span></div>
-  <div class="meta">共 5 章 · 35 个考点 · 111 道习题与详解 · 31 组公式逐符号详解 · 手机端已适配</div>
+  <div class="meta">共 6 章 · 41 个考点 · 130 道习题与详解 · 37 组公式逐符号详解 · 手机端已适配</div>
 </header>
 
 <nav class="chap-nav" id="chapnav">
@@ -245,6 +246,7 @@
   <a href="#ch13">第13章 光的干涉</a>
   <a href="#ch14">第14章 光的衍射</a>
   <a href="#ch15">第15章 光的偏振</a>
+  <a href="#ch16">第16章 狭义相对论</a>
   <a href="#summary">公式速查</a>
 </nav>
 
@@ -265,10 +267,11 @@
       <li><a href="#ch11">第 11 章　振动</a>（7 考点 + 章末自测）</li>
       <li><a href="#ch12">第 12 章　波动</a>（8 考点 + 章末自测）</li>
       <li><a href="#ch13">第 13 章　光的干涉</a>（8 考点 + 章末自测）</li>
-    </ol>
-    <ol start="4">
       <li><a href="#ch14">第 14 章　光的衍射</a>（6 考点 + 章末自测）</li>
+    </ol>
+    <ol start="5">
       <li><a href="#ch15">第 15 章　光的偏振</a>（6 考点 + 章末自测）</li>
+      <li><a href="#ch16">第 16 章　狭义相对论</a>（6 考点 + 章末自测）</li>
       <li><a href="#summary">全章公式速查表</a></li>
     </ol>
   </div>
@@ -2679,6 +2682,465 @@
   </div>
 </section>
 
+<!-- ======================= 第 16 章 狭义相对论 ======================= -->
+<section class="chapter" id="ch16">
+  <div class="chap-head"><div class="chap-badge b6">16</div><h2>第十六章　狭义相对论</h2></div>
+  <p class="chap-intro">本章主线：经典时空观（绝对时间 + 伽利略变换）在电磁现象面前崩塌 → 迈克耳孙-莫雷实验的零结果 → 爱因斯坦用两条原理重建时空 → 洛伦兹变换取代伽利略变换 → 由此必然推出"同时是相对的、动钟变慢、动尺变短" → 速度不能再简单相加 → 动力学也要改写（质能关系 $E=mc^2$）。</p>
+
+  <div class="map">
+    <div class="mt">🗺 本章知识地图</div>
+    <div class="flow"><i>伽利略变换 t'=t</i>→<i>迈克耳孙-莫雷零结果</i>→<b>相对性原理 + 光速不变</b>→<b>洛伦兹变换（γ=1/√(1−β²)）</b>→<i>同时相对 / 钟慢 / 尺缩</i>→<i>速度变换</i>→<i>相对论质量 · 动量 · 能量</i></div>
+    <p>考试重心：① 洛伦兹变换与逆变换的代入计算；② 钟慢尺缩（关键是分清谁是"固有"量）；③ 相对论速度变换与光速不变验证；④ 质能关系与动能、能量动量关系。四块约占本章分值 90%。</p>
+  </div>
+
+  <!-- 16-1 -->
+  <div class="kp" id="kp16-1">
+    <h3><span class="no">考点 16-1</span> 经典力学的时空观 · 伽利略变换 · 迈克耳孙-莫雷实验</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>牛顿力学认为时间和空间是两只互不相干的"绝对容器"：全宇宙共用一只钟、一把尺，与谁在运动无关。换到匀速运动的参考系只需做<b>伽利略变换</b> $x'=x-ut,\ t'=t$。可这套观念预言"光速会随参考系变"，而<b>迈克耳孙-莫雷实验</b>拼尽全力也没测到这种变化——经典时空观就此被推翻。</div>
+
+    <div class="deep"><span class="dt">从"绝对时空"到"实验否定"的完整逻辑</span>
+      <b>绝对时空观</b>：时间间隔、空间长度、同时性都与参考系无关（$t'=t$ 就是它的数学写法）。由此得<b>伽利略变换</b>：设 $S'$ 相对 $S$ 以速度 $u$ 沿 $+x$ 匀速运动，$t=t'=0$ 时两原点重合，则同一事件在两系中的坐标满足 $x'=x-ut,\ y'=y,\ z'=z,\ t'=t$；求导得速度变换 $v'_x=v_x-u$、加速度 $a'=a$。因为 $F=ma$ 中 $a$ 不变、$m$ 不变，牛顿定律形式不变——这就是<b>伽利略相对性原理</b>：力学定律在一切惯性系中相同，无法用力学实验测出"绝对静止"。<br>
+      <b>麻烦出在光上</b>：麦克斯韦方程组给出真空光速 $c=1/\sqrt{\varepsilon_0\mu_0}$，是个常数，与参考系无关。若伽利略变换成立，光在相对"以太"以 $v$ 运动的地球上应表现为 $c\pm v$（像船顺水逆水）；于是人们设想存在绝对静止的"<b>以太</b>"作为光速各向同性的特权参考系。<br>
+      <b>迈克耳孙-莫雷实验</b>：用迈克耳孙干涉仪把一束光分成互相垂直的两路，往返长度各为 $L$，再汇合干涉。若存在以太风（地球相对以太速率 $v$），沿风方向与垂直风方向的往返时间差约为 $\Delta t\approx Lv^2/c^3$；把仪器转 $90^\circ$，时间差反号，光程差改变 $2c\Delta t=2Lv^2/c^2$，预期条纹移动
+      $$N=\frac{2Lv^2}{\lambda c^2}.$$
+      取地球公转速度 $v\approx3\times10^4\ \mathrm{m/s}$、$L\sim10\ \mathrm m$、$\lambda\sim5\times10^{-7}\ \mathrm m$，预期 $N\approx0.4$ 条（可测）。<b>结果：转动仪器条纹几乎不动，零结果。</b><br>
+      结论：不存在以太特权系，<b>光速对任何惯性系都一样</b>。伽利略变换与电磁规律矛盾，必须换一套时空变换。爱因斯坦的选择是：<b>保住相对性原理（推广到所有物理定律），放弃绝对时间</b>。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      伽利略坐标变换 $x'=x-ut,\ y'=y,\ z'=z,\ t'=t$；逆变换 $x=x'+ut',\ t=t'$<br>
+      伽利略速度变换 $v'_x=v_x-u,\ v'_y=v_y,\ v'_z=v_z$；加速度 $a'=a$（牛顿定律形式不变）<br>
+      经典时空观：时间间隔 $\Delta t'=\Delta t$、长度 $L'=L$、同时性绝对<br>
+      迈克耳孙-莫雷预期条纹移动 $N=\dfrac{2Lv^2}{\lambda c^2}$；实测 $N\approx0$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$x,y,z,t$ 与 $x',y',z',t'$</b>：同一事件在惯性系 $S$ 与 $S'$ 中的时空坐标（长度单位 m、时间单位 s）。约定 $S'$ 相对 $S$ 以恒定速度 $u$ 沿 $+x$ 方向运动，且 $t=t'=0$ 时两原点重合——<b>所有洛伦兹/伽利略变换题都默认这个"标准构型"</b>，先确认再代公式。</div>
+        <div class="fe-l"><b>$u$</b>：两惯性系的相对速率（$\mathrm{m/s}$），$\beta=u/c$ 常用无量纲形式。<b>$v_x,v'_x$</b>：某物体（或光信号）相对 $S$、$S'$ 的速度分量。注意区分 $u$（系与系之间）和 $v$（物体相对系）。</div>
+        <div class="fe-l"><b>$t'=t$</b>：绝对时间假设的核心。它导致速度简单相减 $v'=v-u$，也就是"车上向前扔球，地面看球速 = 车速 + 球速"的日常直觉。<b>正是这一条被光速不变否掉</b>；相对论里 $t'$ 与 $x$ 有关（见考点 16-2）。</div>
+        <div class="fe-l"><b>$a'=a$ 与相对性原理</b>：对 $v'=v-u$ 再求一次导，$u$ 为常数 ⇒ 加速度不变，故 $F=ma$ 在两系形式相同。这说明<b>力学定律无法区分惯性系</b>，但电磁学（麦克斯韦方程）在伽利略变换下形式会变，矛盾正出在这里。</div>
+        <div class="fe-l"><b>$N=\dfrac{2Lv^2}{\lambda c^2}$</b>：$L$ 为干涉仪每臂的单程长度（m），$v$ 为地球相对以太的速率（$\mathrm{m/s}$），$\lambda$ 为真空波长（m），$c$ 为真空光速。量纲检验：$\dfrac{L v^2}{\lambda c^2}$ 是 $\dfrac{\mathrm m\cdot(\mathrm{m/s})^2}{\mathrm m\cdot(\mathrm{m/s})^2}$ 无量纲 ✓，正是条纹条数。因子 2 来自"转 $90^\circ$ 后时间差反号，光程差改变两倍"。</div>
+        <div class="fe-l"><b>零结果的含义</b>：$N\approx0$ 说明光速各向同性、不随地球运动改变 ⇒ 无以太、无绝对静止系。它不是"实验精度不够"（预期值远大于仪器分辨率），而是<b>原理性否定</b>。</div>
+        <div class="fe-l"><b>适用范围</b>：伽利略变换是相对论在 $u\ll c$ 时的<b>低速近似</b>，日常与工程领域完全够用；一旦 $u$ 接近 $c$ 或涉及电磁/光学现象，必须改用洛伦兹变换。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 判断哪些物理量在伽利略变换下不变（$a$、$F$、质量、时间、长度）；② 给两系相对速度求某物体在另一系的速度；③ 迈克耳孙-莫雷实验的预期条纹数计算与"零结果说明了什么"；④ 概念题：为什么伽利略变换与光速不变不能共存。</div>
+    <div class="method">判断"经典还是相对论"的门槛只有一个：<b>看 $u/c$ 是否可忽略</b>。可忽略就用伽利略变换（简单加减），不可忽略就必须用洛伦兹变换与 $\gamma$。另外记住论证链：伽利略变换 ⇒ 光速应随参考系变 ⇒ 实验说不变 ⇒ 换变换。</div>
+    <div class="tip">常见误解：① 以为迈克耳孙-莫雷实验"证明了相对论"——它只是否定以太/支持光速不变，洛伦兹变换是爱因斯坦从两条原理推出来的；② 把 $u$（相对速度）与 $v$（物体速度）混用；③ 以为经典力学"错了"——它是低速近似，考试里 $\beta\ll1$ 时仍要会用。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 16-1（2 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$S'$ 相对 $S$ 以 $u=30\ \mathrm{m/s}$ 沿 $+x$ 运动。某物体在 $S$ 中以 $v_x=50\ \mathrm{m/s}$ 沿 $+x$ 运动。分别用伽利略变换和洛伦兹速度变换求 $v'_x$，并说明两者差异为何可以忽略。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>伽利略：$v'_x=v_x-u=50-30=20\ \mathrm{m/s}$。</p>
+          <p>相对论：$v'_x=\dfrac{v_x-u}{1-\dfrac{uv_x}{c^2}}=\dfrac{20}{1-\dfrac{30\times50}{(3\times10^8)^2}}=\dfrac{20}{1-1.67\times10^{-14}}\approx20\ \mathrm{m/s}$。</p>
+          <p>修正项 $\dfrac{uv_x}{c^2}\approx1.7\times10^{-14}$，相对偏差约 $10^{-14}$ 量级，远小于任何实验精度 ⇒ 低速下伽利略变换完全够用。</p>
+          <p class="final">答案：两者均约 $20\ \mathrm{m/s}$；相对论修正仅 $10^{-14}$ 量级。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>迈克耳孙干涉仪每臂有效光程 $L=11\ \mathrm m$，用 $\lambda=5.5\times10^{-7}\ \mathrm m$ 的光，取地球公转速率 $v=3.0\times10^4\ \mathrm{m/s}$。估算以太存在时转 $90^\circ$ 应移动的条纹数，并说明实测约为 0 的物理结论。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$N=\dfrac{2Lv^2}{\lambda c^2}=\dfrac{2\times11\times(3.0\times10^4)^2}{5.5\times10^{-7}\times(3.0\times10^8)^2}=\dfrac{2\times11\times9\times10^8}{5.5\times10^{-7}\times9\times10^{16}}=\dfrac{1.98\times10^{11}}{4.95\times10^{10}}\approx4.0$ 条。</p>
+          <p>（用多次反射把有效臂长加大到 $11$ m 后，预期值达约 $0.4$ 条的十倍量级，仪器分辨率约 $0.01$ 条，本可轻松测出。）</p>
+          <p>实测条纹移动近于零 ⇒ <b>不存在"以太"这种绝对静止参考系，真空光速与地球运动无关、各向同性</b>，与伽利略速度叠加矛盾，为光速不变原理提供实验基础。</p>
+          <p class="final">答案：预期约 $4$ 条（远大于仪器分辨率）；实测为零 ⇒ 无以太、光速不变。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16-2 -->
+  <div class="kp" id="kp16-2">
+    <h3><span class="no">考点 16-2</span> 两条基本原理与洛伦兹变换</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>爱因斯坦只立两条规矩：① <b>相对性原理</b>——所有物理定律在一切惯性系中形式相同；② <b>光速不变原理</b>——真空光速 $c$ 对任何惯性系、任何方向都一样，与光源怎么动无关。要同时满足这两条，时间就不能再是"全宇宙共用"的，伽利略变换必须换成<b>洛伦兹变换</b>：空间坐标里混进了时间，时间里也混进了空间。</div>
+
+    <div class="deep"><span class="dt">洛伦兹变换怎么来的，$\gamma$ 为什么长这样</span>
+      仍用标准构型（$S'$ 以 $u$ 沿 $+x$ 相对 $S$ 运动，原点重合时 $t=t'=0$）。由时空均匀性，变换必须是线性的，设 $x'=\gamma(x-ut)$。由相对性原理，逆变换应具相同形式（把 $u\to-u$）：$x=\gamma(x'+ut')$。<br>
+      再用光速不变：设 $t=t'=0$ 时从原点发出一个光信号，在 $S$ 中 $x=ct$，在 $S'$ 中 $x'=ct'$。把两个变换式相乘并代入：
+      $$xx'=\gamma^2(x-ut)(x'+ut')=\gamma^2\;ct\cdot ct'\left(1-\frac{u}{c}\right)\left(1+\frac{u}{c}\right)=\gamma^2c^2tt'\left(1-\frac{u^2}{c^2}\right).$$
+      又 $xx'=c^2tt'$，故 $\gamma^2\left(1-\dfrac{u^2}{c^2}\right)=1$，即
+      $$\gamma=\frac{1}{\sqrt{1-u^2/c^2}}=\frac{1}{\sqrt{1-\beta^2}},\qquad \beta=\frac{u}{c}.$$
+      再把 $x'=\gamma(x-ut)$ 与 $x=\gamma(x'+ut')$ 联立消去 $x'$，解出时间变换 $t'=\gamma\left(t-\dfrac{ux}{c^2}\right)$。<b>关键是 $t'$ 里出现了 $x$</b>：不同地点的钟在同一时刻的读数不再对齐——这就是"同时的相对性"的根源（考点 16-3）。<br>
+      <b>几个必须记住的性质</b>：① $u\ll c$ 时 $\gamma\to1$、$ux/c^2\to0$，退回伽利略变换 $x'=x-ut,\ t'=t$；② $u\to c$ 时 $\gamma\to\infty$，故有质量物体达不到光速；③ <b>时空间隔不变性</b> $x^2+y^2+z^2-c^2t^2=x'^2+y'^2+z'^2-c^2t'^2$（洛伦兹变换相当于时空中的"转动"，保持这个不变量）；④ 逆变换只需 $u\to-u$、撇号互换。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      洛伦兹因子 $\gamma=\dfrac{1}{\sqrt{1-\beta^2}}=\dfrac{1}{\sqrt{1-u^2/c^2}}$，$\beta=\dfrac{u}{c}$<br>
+      正变换 $x'=\gamma(x-ut),\ y'=y,\ z'=z,\ t'=\gamma\left(t-\dfrac{ux}{c^2}\right)$<br>
+      逆变换 $x=\gamma(x'+ut'),\ y=y',\ z=z',\ t=\gamma\left(t'+\dfrac{ux'}{c^2}\right)$<br>
+      时空间隔不变 $x^2+y^2+z^2-c^2t^2=x'^2+y'^2+z'^2-c^2t'^2$<br>
+      低速极限 $\gamma\approx1+\dfrac{\beta^2}{2}$；$\gamma\ge1$，$\beta\to1$ 时 $\gamma\to\infty$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$\gamma$</b>：洛伦兹因子（无量纲，$\gamma\ge1$）。它是本章所有"相对论效应"的放大系数：时间膨胀乘 $\gamma$、长度收缩除 $\gamma$、质量与能量乘 $\gamma$。<b>$\beta=u/c$</b> 是无量纲相对速度，做题时先把 $u$ 化成 $\beta$（如 $u=0.6c\Rightarrow\beta=0.6,\ \gamma=1/0.8=1.25$；$u=0.8c\Rightarrow\gamma=5/3$；$u=0.99c\Rightarrow\gamma\approx7.09$）。</div>
+        <div class="fe-l"><b>$x-ut$</b>：与伽利略变换相同的部分，表示 $S'$ 原点在 $S$ 中的位置。乘上 $\gamma$ 是相对论修正（长度收缩）。</div>
+        <div class="fe-l"><b>$-\dfrac{ux}{c^2}$</b>：<b>整个相对论最反直觉的一项</b>，单位检验 $\dfrac{(\mathrm{m/s})\cdot\mathrm m}{(\mathrm{m/s})^2}=\mathrm s$ ✓ 是时间量。它说明"某事件在 $S'$ 中的时刻"取决于它在 $S$ 中的<b>位置</b>：位置越靠前（$x$ 大），$t'$ 越早（$u&gt;0$ 时）。这就是"同时性相对"和"动钟变慢"的来源，也是与伽利略变换唯一的本质差别。</div>
+        <div class="fe-l"><b>$\dfrac{ux'}{c^2}$ 的符号</b>：逆变换里是<b>加号</b>。记忆法：把正变换中的 $u\to-u$、撇号互换即可得逆变换；别硬背两套。若题目给的是 $S'$ 中的 $(x',t')$ 求 $S$ 中的 $(x,t)$，用逆变换。</div>
+        <div class="fe-l"><b>$y'=y,\ z'=z$</b>：垂直于相对运动方向的空间坐标不变——因为运动只沿 $x$，垂直方向无"尺缩"，这是判断长度收缩方向的关键。</div>
+        <div class="fe-l"><b>时空间隔不变式</b>：$c^2t^2-(x^2+y^2+z^2)$（或上式取负）在变换下不变，是相对论的"不变量"，地位类似转动中保持不变的矢量长度 $r^2$。<b>由此可直接推出钟慢尺缩</b>：取 $\Delta x'=0$（同一只钟）⇒ $c^2\Delta t'^2=c^2\Delta t^2-\Delta x^2$，即 $\Delta t=\gamma\Delta t'$。考试中用它验算很方便。</div>
+        <div class="fe-l"><b>$\gamma\approx1+\beta^2/2$</b>：二项展开的低速近似，说明相对论修正是 $\beta^2$ 量级（如 $\beta=0.01$ 时仅 $5\times10^{-5}$），所以日常完全察觉不到。</div>
+        <div class="fe-l"><b>适用条件</b>：两个<b>惯性系</b>、标准构型（相对运动沿 $x$、原点重合时计时为零）、真空光速 $c$。若涉及加速系或引力，属广义相对论，不在此范围。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 给一个事件的 $(x,t)$ 求 $(x',t')$ 或反过来（本章最基本的计算题）；② 由光速不变推导 $\gamma$；③ 用间隔不变性求未知坐标；④ 给 $u$ 求 $\gamma$ 并判断低速极限；⑤ 概念题：为什么 $t'$ 里必须有 $x$。</div>
+    <div class="method">做题固定四步：<b>①</b> 确认标准构型与正/逆方向（谁相对谁沿 $+x$ 动）；<b>②</b> 先算 $\beta=u/c$ 与 $\gamma=1/\sqrt{1-\beta^2}$；<b>③</b> 把 $(x,t)$ 或 $(x',t')$ 代入对应变换；<b>④</b> 用间隔不变性或"低速应退回经典结果"验算。单位上建议统一用"光年 + 年"或"$\mathrm m + 3\times10^8\ \mathrm{m/s}$"，避免大数运算出错。</div>
+    <div class="tip">三个高频错：① 逆变换忘了改符号（$t$ 式应为 $+$）；② 把 $\gamma$ 算成 $\sqrt{1-\beta^2}$（它是倒数，$\gamma\ge1$）；③ 把 $ux/c^2$ 写成 $ux/c$ 或 $u x /c^3$ —— 记住它必须是<b>时间</b>量纲。此外 $\gamma$ 是两系<b>相对速度</b>的函数，与物体自身速度 $v$ 无关，别混。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 16-2（3 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$S'$ 相对 $S$ 以 $u=0.6c$ 沿 $+x$ 运动。在 $S$ 中某事件发生于 $x=100\ \mathrm m$、$t=5.0\times10^{-7}\ \mathrm s$。求该事件在 $S'$ 中的坐标 $x'$ 与时刻 $t'$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\beta=0.6\Rightarrow\gamma=\dfrac{1}{\sqrt{1-0.36}}=\dfrac{1}{0.8}=1.25$。</p>
+          <p>$x'=\gamma(x-ut)=1.25\left[100-0.6\times3\times10^8\times5.0\times10^{-7}\right]=1.25(100-90)=12.5\ \mathrm m$。</p>
+          <p>$t'=\gamma\left(t-\dfrac{ux}{c^2}\right)=1.25\left[5.0\times10^{-7}-\dfrac{0.6\times3\times10^8\times100}{(3\times10^8)^2}\right]=1.25\left(5.0\times10^{-7}-2.0\times10^{-7}\right)=3.75\times10^{-7}\ \mathrm s$。</p>
+          <p>验算间隔：$c^2t^2-x^2=(150)^2-100^2=12500$；$c^2t'^2-x'^2=(112.5)^2-12.5^2=12500$ ✓。</p>
+          <p class="final">答案：$x'=12.5\ \mathrm m$，$t'=3.75\times10^{-7}\ \mathrm s$。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>两惯性系相对速度 $u=0.8c$。在 $S'$ 中一事件发生于 $x'=60\ \mathrm m$、$t'=2.5\times10^{-7}\ \mathrm s$。用逆变换求它在 $S$ 中的 $x,t$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\beta=0.8\Rightarrow\gamma=\dfrac{1}{\sqrt{1-0.64}}=\dfrac{1}{0.6}=\dfrac53\approx1.667$。</p>
+          <p>逆变换：$x=\gamma(x'+ut')=\dfrac53\left[60+0.8\times3\times10^8\times2.5\times10^{-7}\right]=\dfrac53(60+60)=200\ \mathrm m$。</p>
+          <p>$t=\gamma\left(t'+\dfrac{ux'}{c^2}\right)=\dfrac53\left[2.5\times10^{-7}+\dfrac{0.8\times3\times10^8\times60}{9\times10^{16}}\right]=\dfrac53\left(2.5\times10^{-7}+1.6\times10^{-7}\right)=\dfrac53\times4.1\times10^{-7}\approx6.83\times10^{-7}\ \mathrm s$。</p>
+          <p class="why">注意逆变换的时间项是<b>加号</b>，且 $ux'/c^2$ 用的是 $S'$ 中的坐标 $x'$。</p>
+          <p class="final">答案：$x=200\ \mathrm m$，$t\approx6.83\times10^{-7}\ \mathrm s$。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>利用时空间隔不变性证明：若两事件在 $S$ 中发生于同一地点（$\Delta x=0$）、时间差 $\Delta t$，则任意其它惯性系测得时间差 $\Delta t'\ge\Delta t$，并求 $\Delta t'$ 与 $\Delta t$ 的关系。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>间隔不变：$c^2\Delta t^2-\Delta x^2=c^2\Delta t'^2-\Delta x'^2$。取 $\Delta x=0$ ⇒ $c^2\Delta t'^2=c^2\Delta t^2+\Delta x'^2\ge c^2\Delta t^2$，故 $\Delta t'\ge\Delta t$，等号仅当 $\Delta x'=0$（即与 $S$ 相对静止的系）。</p>
+          <p>具体关系：由洛伦兹变换 $\Delta x'=\gamma(\Delta x-u\Delta t)=-\gamma u\Delta t$，$\Delta t'=\gamma\Delta t$（把 $\Delta x=0$ 代入 $\Delta t'=\gamma(\Delta t-u\Delta x/c^2)$）。即 <b>$\Delta t'=\gamma\Delta t\ge\Delta t$</b>，固有时间最短，这正是"动钟变慢"（考点 16-4）。</p>
+          <p class="final">答案：$\Delta t'=\gamma\Delta t\ge\Delta t$；同一地点测得的时间间隔（原时）最短。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16-3 -->
+  <div class="kp" id="kp16-3">
+    <h3><span class="no">考点 16-3</span> 同时性的相对性</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>在 $S$ 系里"同时"发生在两个不同地点的两件事，在相对 $S$ 运动的 $S'$ 系里<b>不同时</b>——而且总是"<b>运动方向前方</b>的那件事先发生"。这不是钟不准，而是时间本身依赖参考系：洛伦兹变换里 $t'=\gamma(t-ux/c^2)$ 的 $x$ 项直接造成了它。</div>
+
+    <div class="deep"><span class="dt">从变换式一眼看出"谁先谁后"</span>
+      设两事件在 $S$ 中的坐标差为 $(\Delta x,\Delta t)$，由洛伦兹变换的线性性，差值同样满足变换：
+      $$\Delta t'=\gamma\left(\Delta t-\frac{u\Delta x}{c^2}\right),\qquad \Delta x'=\gamma(\Delta x-u\Delta t).$$
+      若两事件在 $S$ 中<b>同时</b>（$\Delta t=0$）但<b>不同地</b>（$\Delta x\ne0$），则
+      $$\Delta t'=-\frac{\gamma u\Delta x}{c^2}\ne0.$$
+      取 $u&gt;0$（$S'$ 沿 $+x$ 运动）、$\Delta x=x_2-x_1&gt;0$（事件 2 在前方）：$\Delta t'=t'_2-t'_1&lt;0$ ⇒ <b>事件 2 先发生</b>。口诀：「<b>前方事件先发生（对沿 +x 运动的观察者而言）</b>」。<br>
+      <b>什么时候"同时"是绝对的？</b>只有 $\Delta x=0$（同一地点）时，$\Delta t=0\Rightarrow\Delta t'=0$。所以<b>同地同时才是绝对同时</b>；异地同时必然相对。<br>
+      <b>因果律会不会被破坏？</b>若两事件有因果联系（信号以 $\le c$ 从 1 传到 2），则 $|\Delta x/\Delta t|\le c$，代入 $\Delta t'=\gamma\Delta t\left(1-\dfrac{u\Delta x}{c^2\Delta t}\right)$，括号中 $\left|\dfrac{u\Delta x}{c^2\Delta t}\right|\le\dfrac{u}{c}&lt;1$ ⇒ $\Delta t'$ 与 $\Delta t$ <b>同号</b>，因果时序在所有惯性系中一致。只有"<b>类空间隔</b>"（$|\Delta x|&gt;c|\Delta t|$，无因果联系）的事件才可能在不同系中颠倒先后顺序——因为它们本来就不可能互相影响。<br>
+      <b>与钟慢尺缩的关系</b>：异地同时的相对性正是"测运动尺必须同时测两端"这一要求在不同系中不等价的原因，直接导致长度收缩；也是"双生子佯谬"中"掉头换系"的关键。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      差值形式 $\Delta t'=\gamma\left(\Delta t-\dfrac{u\Delta x}{c^2}\right)$，$\Delta x'=\gamma(\Delta x-u\Delta t)$<br>
+      在 $S$ 中同时（$\Delta t=0$）且异地（$\Delta x\ne0$）：$\Delta t'=-\dfrac{\gamma u\Delta x}{c^2}\ne0$<br>
+      $u&gt;0,\ \Delta x&gt;0$ ⇒ $\Delta t'&lt;0$ ⇒ 前方事件在 $S'$ 中先发生<br>
+      同地同时（$\Delta x=0,\Delta t=0$）是<b>绝对</b>的；因果事件时序不颠倒（$|\Delta x|\le c|\Delta t|$ 时 $\Delta t'$ 与 $\Delta t$ 同号）
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$\Delta t,\ \Delta x$</b>：两事件在 $S$ 系中的时间差（s）与沿运动方向的坐标差（m），定义为"事件 2 减事件 1"：<b>符号约定必须前后一致</b>，否则"谁先"会判反。$\Delta t',\Delta x'$ 为 $S'$ 系中的对应差值。</div>
+        <div class="fe-l"><b>$-\dfrac{u\Delta x}{c^2}$</b>：同时性相对性的<b>唯一来源</b>。量纲是时间（s），说明 $S$ 中相距 $\Delta x$ 的两只同步钟，在 $S'$ 看来彼此<b>不同步</b>：沿运动方向越靠前的钟，读数越"滞后"（$u&gt;0$ 时 $t'$ 更小）。这叫<b>同时性的相对性 / 钟的不同步</b>。</div>
+        <div class="fe-l"><b>$\gamma$</b>：仍在，且 $\gamma\ge1$ 使效应被放大；$u\to0$ 或 $c\to\infty$ 时 $\Delta t'\to\Delta t$，回到绝对同时（经典极限）。</div>
+        <div class="fe-l"><b>"前方先发生"的判读</b>：$u&gt;0$ 表示 $S'$ 相对 $S$ 沿 $+x$ 运动。$\Delta x&gt;0$ 时 $\Delta t'&lt;0$（事件 2 的 $t'$ 更小）⇒ 事件 2 先发生。等价说法：<b>在 $S'$ 看来，$S$ 系沿 $-x$ 退行，迎面（前方）的事件先发生</b>。判断题常给"列车首尾同时被雷击，车上/地面的人怎么看"，用这条判即可。</div>
+        <div class="fe-l"><b>$\Delta x'= \gamma(\Delta x-u\Delta t)$</b>：配套的"空间差"变换。在 $S$ 中同时（$\Delta t=0$）的两事件，在 $S'$ 中空间间隔变为 $\gamma\Delta x$（不是 $\Delta x/\gamma$）——<b>别把它和长度收缩混用</b>：长度收缩要求"在测量系中同时测两端"，条件不同，结论不同。</div>
+        <div class="fe-l"><b>因果律条件 $|\Delta x|\le c|\Delta t|$</b>：类时间隔（或类光间隔），两事件可用不超光速的信号联系。代入后 $\Delta t'$ 与 $\Delta t$ 同号，先后次序不变；只有类空间隔才可能换序。<b>这是"超光速会导致因果悖论"的数学表述</b>。</div>
+        <div class="fe-l"><b>适用条件</b>：两惯性系、标准构型、异地事件沿 $x$ 方向有分离（若分离垂直于运动方向，$\Delta x=0$ 而 $\Delta y\ne0$，$\Delta t'$ 不变，同时仍同时）。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 经典的"列车雷击"类判断题：给定两事件在一系中同时异地，判断另一系中先后顺序；② 已知 $\Delta x,\Delta t,u$ 求 $\Delta t'$、$\Delta x'$；③ 反过来给 $\Delta t'=0$ 求在 $S$ 中的时间差；④ 判断两事件是否有因果联系、时序能否颠倒。</div>
+    <div class="method">三步走：<b>①</b> 固定"事件 2 减事件 1"的符号约定，写出 $\Delta x,\Delta t$；<b>②</b> 算 $\beta,\gamma$；<b>③</b> 代入 $\Delta t'=\gamma(\Delta t-u\Delta x/c^2)$，看 $\Delta t'$ 的正负定先后。判断题可直接用口诀"前方先发生"秒选，再用公式验一次。</div>
+    <div class="tip">最容易错的是<b>符号</b>：把 $\Delta x$ 定义成"事件 1 减事件 2"就会把先后判反。其次别把 $\Delta x'=\gamma(\Delta x-u\Delta t)$ 当成尺缩公式（尺缩见考点 16-4）。还有：只有<b>异地</b>同时才相对，同一地点发生的两事件同时性在所有系中一致。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 16-3（2 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>在 $S$ 系中两事件同时发生，相距 $\Delta x=1.8\times10^8\ \mathrm m$（事件 2 在 $+x$ 前方）。$S'$ 相对 $S$ 以 $u=0.6c$ 沿 $+x$ 运动。求两事件在 $S'$ 中的时间差，并说明哪个先发生；再求 $\Delta x'$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\beta=0.6,\ \gamma=1.25$。$\Delta t=0$。</p>
+          <p>$\Delta t'=\gamma\left(0-\dfrac{u\Delta x}{c^2}\right)=-1.25\times\dfrac{0.6\times3\times10^8\times1.8\times10^8}{9\times10^{16}}=-1.25\times0.36=-0.45\ \mathrm s$。</p>
+          <p>$\Delta t'&lt;0$ ⇒ $t'_2&lt;t'_1$，<b>前方（$+x$）的事件 2 先发生</b>，早 $0.45\ \mathrm s$。</p>
+          <p>$\Delta x'=\gamma(\Delta x-u\Delta t)=1.25\times1.8\times10^8=2.25\times10^8\ \mathrm m$。</p>
+          <p class="why">注意 $\Delta x'=\gamma\Delta x$ 是"变长"的，与长度收缩 $L=L_0/\gamma$ 不矛盾：这里两事件在 $S'$ 中<b>不同时</b>，不是同一把尺的两端同时测量。</p>
+          <p class="final">答案：$\Delta t'=-0.45\ \mathrm s$（前方事件先发生）；$\Delta x'=2.25\times10^8\ \mathrm m$。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 2</span></div>
+        <p>两事件在 $S$ 中相隔 $\Delta x=3.0\times10^8\ \mathrm m$、$\Delta t=2.0\ \mathrm s$（事件 2 在后）。判断二者能否有因果联系；若 $u=0.8c$，求 $\Delta t'$ 并说明时序是否颠倒。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>因果判据：$c|\Delta t|=3\times10^8\times2.0=6.0\times10^8\ \mathrm m&gt;|\Delta x|=3.0\times10^8\ \mathrm m$ ⇒ <b>类时间隔，可以有因果联系</b>（信号只需 $0.5c$ 即可从事件 1 到事件 2）。</p>
+          <p>$\beta=0.8,\ \gamma=5/3$。$\Delta t'=\gamma\left(\Delta t-\dfrac{u\Delta x}{c^2}\right)=\dfrac53\left(2.0-\dfrac{0.8\times3\times10^8\times3.0\times10^8}{9\times10^{16}}\right)=\dfrac53(2.0-0.8)=\dfrac53\times1.2=2.0\ \mathrm s$。</p>
+          <p>$\Delta t'=2.0\ \mathrm s&gt;0$，与 $\Delta t$ 同号 ⇒ <b>时序未颠倒</b>（符合因果律）。顺带 $\Delta x'=\gamma(\Delta x-u\Delta t)=\dfrac53(3.0\times10^8-0.8\times3\times10^8\times2.0)=\dfrac53(-1.8\times10^8)=-3.0\times10^8\ \mathrm m$。</p>
+          <p class="why">有趣的是此处 $\Delta t'=\Delta t$（数值巧合，因 $\Delta x/\Delta t=0.5c$ 恰使括号内为 $1.2$，乘 $5/3$ 得 $2.0$）。一般只要 $|\Delta x|\le c|\Delta t|$，$\Delta t'$ 与 $\Delta t$ 必同号。</p>
+          <p class="final">答案：类时间隔、有因果联系；$\Delta t'=2.0\ \mathrm s&gt;0$，时序不变。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16-4 -->
+  <div class="kp" id="kp16-4">
+    <h3><span class="no">考点 16-4</span> 狭义相对论的时空观：时间延缓与长度收缩</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>一只跟着物体一起走的钟走一"格"的时间（<b>原时 $\Delta t_0$</b>）是最短的，别人看它在动，就觉得它走慢了——<b>动钟变慢</b> $\Delta t=\gamma\Delta t_0$；一把跟着物体一起走的尺量出来的长度（<b>原长 $L_0$</b>）是最长的，别人看它在动，沿运动方向就变短了——<b>动尺变短</b> $L=L_0/\gamma$。两者是同一套洛伦兹变换的两个侧面，$\gamma$ 永远 $\ge1$。</div>
+
+    <div class="deep"><span class="dt">两条公式其实是从变换式各取一个特例</span>
+      <b>时间延缓</b>：取两个事件发生在<b>同一地点</b>的参考系（$\Delta x'=0$，即与钟一起运动的系 $S'$），其时间差叫<b>原时（固有时间）$\Delta t_0=\Delta t'$</b>。由逆变换 $t=\gamma(t'+ux'/c^2)$ 得 $\Delta t=\gamma\Delta t_0$。因为 $\gamma\ge1$，其它系测得的时间<b>更长</b>，故说"动钟变慢"（同样的一格，别人要等更久）。也可由间隔不变性 $c^2\Delta t_0^2=c^2\Delta t^2-\Delta x^2$ 直接看出。<b>关键：原时是"同地两事件"的时间差，最短。</b><br>
+      <b>长度收缩</b>：测一根运动尺的长度，必须<b>在测量系中同时</b>记下两端位置（$\Delta t=0$）。尺静止系 $S'$ 中两端坐标差是<b>原长 $L_0=\Delta x'$</b>（不需要同时条件，尺不动）。由 $\Delta x'=\gamma(\Delta x-u\Delta t)$ 取 $\Delta t=0$ 得 $\Delta x'=\gamma\Delta x$，即
+      $$L=\Delta x=\frac{L_0}{\gamma}=L_0\sqrt{1-\beta^2}.$$
+      <b>关键：只有沿相对运动方向的长度收缩</b>，垂直方向 $y'=y,z'=z$ 不变；且 $L_0$ 是最长的。注意"同时测两端"在不同系不等价，正是考点 16-3 的同时性相对性在背后起作用。<br>
+      <b>实验与应用</b>：宇宙线 $\mu$ 子（静止寿命约 $2.2\ \mu\mathrm s$，即使以 $c$ 飞也只能走 $660\ \mathrm m$）却能在地面被大量探测到——地面上看来 $\mu$ 子寿命被 $\gamma$ 延长；$\mu$ 子自己看来则是大气层厚度被尺缩。两种解释等价，都是同一相对论效应。<b>双生子佯谬</b>：出行的那位经历加速/换系，不再是单一惯性系，故不对称，回来更年轻；用钟慢 + 同时性相对性可自洽解释。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      时间延缓（动钟变慢）$\Delta t=\gamma\Delta t_0=\dfrac{\Delta t_0}{\sqrt{1-\beta^2}}$，$\Delta t_0$ 为<b>原时</b>（同地两事件时间差，最短）<br>
+      长度收缩（动尺变短）$L=\dfrac{L_0}{\gamma}=L_0\sqrt{1-\beta^2}$，$L_0$ 为<b>原长</b>（尺静止系中长度，最长），仅沿运动方向<br>
+      垂直方向 $y'=y,\ z'=z$ 不变；$\gamma=\dfrac{1}{\sqrt{1-\beta^2}}\ge1$<br>
+      低速近似 $\Delta t\approx\Delta t_0\left(1+\dfrac{\beta^2}{2}\right)$，$L\approx L_0\left(1-\dfrac{\beta^2}{2}\right)$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$\Delta t_0$</b>：<b>原时 / 固有时间</b>（s），在与事件发生地相对静止的参考系中、由<b>同一只钟</b>测得的两个事件的时间差。判据：<b>两事件在同一地点发生</b>（$\Delta x'=0$）。它是所有惯性系中测得的时间差里<b>最小</b>的。</div>
+        <div class="fe-l"><b>$\Delta t$</b>：相对该钟运动的参考系测得的时间差（s），$\Delta t=\gamma\Delta t_0\ge\Delta t_0$。物理含义不是"钟坏了"，而是两系对时间间隔的<b>测量本身</b>不同（各自用自己的同步钟网络）。</div>
+        <div class="fe-l"><b>$L_0$</b>：<b>原长 / 固有长度</b>（m），在尺的<b>静止系</b>中量得的长度，是所有惯性系中最<b>长</b>的。</div>
+        <div class="fe-l"><b>$L$</b>：尺以速度 $u$ 相对观察者运动时，观察者量得的长度（m），$L=L_0/\gamma\le L_0$。<b>必须"同时"记录两端位置</b>，否则测的不是长度。只沿运动方向收缩，这是 $y'=y,z'=z$ 的直接后果——所以高速飞行的球在别人看来是<b>扁的椭球</b>（沿运动方向压扁），不是整体缩小。</div>
+        <div class="fe-l"><b>$\beta,\gamma$</b>：这里的 $\beta=u/c$ 用的是<b>观察者与被测物体（钟或尺）之间的相对速度</b>，与前面洛伦兹变换中的 $u$ 是同一个量。常用数值：$\beta=0.6\Rightarrow\gamma=1.25$（钟慢 1.25 倍、尺缩到 0.8）；$\beta=0.8\Rightarrow\gamma=5/3$（钟慢 1.67 倍、尺缩到 0.6）；$\beta=0.99\Rightarrow\gamma\approx7.09$（尺缩到 0.141）。</div>
+        <div class="fe-l"><b>低速近似</b>：由 $\gamma\approx1+\beta^2/2$ 得两式，说明效应是 $\beta^2$ 阶。<b>验算技巧</b>：$\beta\to0$ 时应有 $\Delta t\to\Delta t_0$、$L\to L_0$；若算出"钟变快、尺变长"，一定是把 $\gamma$ 乘除弄反了。</div>
+        <div class="fe-l"><b>两个公式不矛盾</b>：钟慢是"同地两事件"（$\Delta x'=0$），尺缩是"同时测两端"（$\Delta t=0$），约束条件不同，从同一洛伦兹变换的不同特例得出。<b>$\mu$ 子问题里"寿命延长"与"大气层变薄"是同一件事的两种说法</b>，别同时用两遍（会重复计入 $\gamma$）。</div>
+        <div class="fe-l"><b>适用条件</b>：惯性系、匀速相对运动、标准构型；"钟慢"对任何周期性过程（粒子寿命、原子钟、生物衰老）一律成立，不是机械钟特有。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 给相对速度与原时/原长求另一系的时间/长度（本章最高频题型）；② $\mu$ 子寿命、粒子加速器、星际航行等应用题；③ 判断"谁是原时、谁是原长"的概念题；④ 求"要缩短到一半/延缓到两倍"需要多大 $\beta$；⑤ 双生子佯谬、尺缩悖论的定性解释。</div>
+    <div class="method">做题先问自己一句「<b>谁跟着被测对象一起走？</b>」：跟着走的那系给出的时间是 $\Delta t_0$（最小）、长度是 $L_0$（最大）；然后再乘或除 $\gamma$。判断乘除的口诀：<b>时间越测越长（乘 $\gamma$），长度越测越短（除 $\gamma$）</b>。若题目问"要多大速度"，就反解 $\beta=\sqrt{1-1/\gamma^2}$。</div>
+    <div class="tip">四个高频坑：① 把 $\gamma$ 乘反（记住 $\Delta t\ge\Delta t_0$、$L\le L_0$）；② 忘记尺缩只沿运动方向；③ 在非同时的条件下套尺缩公式；④ 把 $\mu$ 子的"寿命延长"和"大气尺缩"叠加使用。另一个易错点：原时必须是<b>同一只钟</b>，若在两地把两只钟的读数相减，那不是原时。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 16-4（3 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>$\mu$ 子静止平均寿命 $\tau_0=2.2\ \mu\mathrm s$，以 $u=0.99c$ 相对地面运动。求地面观测到的平均寿命与平均飞行距离；并在 $\mu$ 子自身参考系中说明为何仍能到达地面（大气厚度 $L_0=10\ \mathrm{km}$）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\beta=0.99\Rightarrow\gamma=\dfrac{1}{\sqrt{1-0.9801}}=\dfrac{1}{0.1411}\approx7.09$。</p>
+          <p>地面看寿命 $\tau=\gamma\tau_0=7.09\times2.2\ \mu\mathrm s\approx15.6\ \mu\mathrm s$；飞行距离 $d=u\tau\approx0.99\times3\times10^8\times15.6\times10^{-6}\approx4.6\ \mathrm{km}$。</p>
+          <p>$\mu$ 子自己看：寿命仍是 $2.2\ \mu\mathrm s$，但大气层以 $0.99c$ 迎面而来且被尺缩为 $L=L_0/\gamma=10/7.09\approx1.41\ \mathrm{km}$；$0.99c\times2.2\ \mu\mathrm s\approx0.65\ \mathrm{km}$ 量级，量级一致（数值差异来自本题中 $L_0$ 与 $\tau_0$ 只是量级估计）。<b>两种解释等价，不能同时用。</b></p>
+          <p class="final">答案：地面看寿命约 $15.6\ \mu$s、飞行约 $4.6$ km；$\mu$ 子系中大气尺缩到约 $1.41$ km。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>一飞船静止时长 $L_0=100\ \mathrm m$，以速度 $u$ 飞过地面观测站。地面测得其长度为 $60\ \mathrm m$。求：(1) $u$ 与 $\gamma$；(2) 飞船上钟走过 $1.0\ \mathrm s$ 时，地面钟走过多少；(3) 飞船横向（垂直运动方向）的宽度会变吗？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $L=L_0/\gamma\Rightarrow\gamma=L_0/L=100/60=5/3$；$\beta=\sqrt{1-1/\gamma^2}=\sqrt{1-0.36}=0.8$，故 $u=0.8c$。</p>
+          <p>(2) 飞船上的钟与自身同地 ⇒ $1.0\ \mathrm s$ 是原时；地面测得 $\Delta t=\gamma\Delta t_0=\dfrac53\times1.0\approx1.67\ \mathrm s$。</p>
+          <p>(3) 不变。$y'=y,z'=z$，长度收缩只沿相对运动方向。</p>
+          <p class="final">答案：$u=0.8c,\ \gamma=5/3$；地面钟走 $1.67$ s；横向宽度不变。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>要使运动时钟走慢到静止时的 2 倍（即 $\Delta t=2\Delta t_0$），相对速度应为多少？此时沿运动方向测得的杆长为原长的百分之几？若把速度再提高到 $\beta=0.99$，两者又为多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\gamma=2\Rightarrow\beta=\sqrt{1-1/\gamma^2}=\sqrt{1-0.25}=\sqrt{0.75}\approx0.866$，即 $u\approx0.866c\approx2.60\times10^8\ \mathrm{m/s}$。</p>
+          <p>杆长 $L/L_0=1/\gamma=0.50$，即原长的 $50\%$。</p>
+          <p>$\beta=0.99$ 时 $\gamma\approx7.09$ ⇒ $\Delta t/\Delta t_0\approx7.09$ 倍，$L/L_0\approx0.141=14.1\%$。</p>
+          <p class="why">注意 $\gamma$ 与 $\beta$ 是<b>非线性</b>关系：$\beta$ 从 $0.866$ 提到 $0.99$（只增 14%），$\gamma$ 却从 $2$ 涨到 $7.09$（增 254%）——越接近光速，再加速带来的相对论效应越剧烈，也越难加速（见考点 16-6 质量增大）。</p>
+          <p class="final">答案：$\gamma=2$ 时 $u\approx0.866c$、杆长为原长 $50\%$；$\beta=0.99$ 时约 $7.09$ 倍与 $14.1\%$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16-5 -->
+  <div class="kp" id="kp16-5">
+    <h3><span class="no">考点 16-5</span> 洛伦兹速度变换</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>因为时间和空间都变了，速度不能再用 $v'=v-u$ 简单相减，而要改用<b>洛伦兹速度变换</b> $v'_x=\dfrac{v_x-u}{1-uv_x/c^2}$。它的神奇之处在于：<b>把 $v_x=c$ 代进去，结果还是 $c$</b>，光速不变自动成立；而且无论怎么叠加速度，永远不会超过 $c$。</div>
+
+    <div class="deep"><span class="dt">从坐标变换微分得到，再检验三个极限</span>
+      对洛伦兹变换取微分：$dx'=\gamma(dx-u\,dt)$，$dt'=\gamma\left(dt-\dfrac{u\,dx}{c^2}\right)$，二者相除（$\gamma$ 约掉）：
+      $$v'_x=\frac{dx'}{dt'}=\frac{dx-u\,dt}{dt-\dfrac{u\,dx}{c^2}}=\frac{\dfrac{dx}{dt}-u}{1-\dfrac{u}{c^2}\dfrac{dx}{dt}}=\frac{v_x-u}{1-\dfrac{uv_x}{c^2}}.$$
+      垂直方向因 $dy'=dy$ 但 $dt'$ 变了，故
+      $$v'_y=\frac{v_y}{\gamma\left(1-\dfrac{uv_x}{c^2}\right)},\qquad v'_z=\frac{v_z}{\gamma\left(1-\dfrac{uv_x}{c^2}\right)}.$$
+      <b>逆变换</b>只需 $u\to-u$、撇号互换：$v_x=\dfrac{v'_x+u}{1+uv'_x/c^2}$。<br>
+      <b>三个必验极限</b>：① <b>光速不变</b>：$v_x=c\Rightarrow v'_x=\dfrac{c-u}{1-u/c}=c$；$v_x=-c\Rightarrow v'_x=-c$。② <b>低速退回伽利略</b>：$u,v\ll c$ 时分母 $\to1$，得 $v'_x\approx v_x-u$。③ <b>光速是极限</b>：设 $v_x\le c,u&lt;c$，可证 $v'_x\le c$；例如 $u=0.9c$ 的飞船上向前发射 $v'_x=0.9c$ 的粒子，地面测得 $v_x=\dfrac{0.9c+0.9c}{1+0.81}\approx0.9945c$，仍小于 $c$。<br>
+      <b>垂直分量的物理后果</b>：即使物体在 $S'$ 中垂直向上运动（$v'_x=0,v'_y=v'$），在 $S$ 中也有 $v_x=u$、$v_y=v'/\gamma$，故<b>速度方向会偏转</b>（光行差效应），且 $\sqrt{v_x^2+v_y^2}$ 的合成速率仍不超过 $c$。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      正变换 $v'_x=\dfrac{v_x-u}{1-\dfrac{uv_x}{c^2}}$，$v'_y=\dfrac{v_y}{\gamma\left(1-\dfrac{uv_x}{c^2}\right)}$，$v'_z=\dfrac{v_z}{\gamma\left(1-\dfrac{uv_x}{c^2}\right)}$<br>
+      逆变换 $v_x=\dfrac{v'_x+u}{1+\dfrac{uv'_x}{c^2}}$，$v_y=\dfrac{v'_y}{\gamma\left(1+\dfrac{uv'_x}{c^2}\right)}$<br>
+      光速不变验证 $v_x=c\Rightarrow v'_x=c$；低速极限 $v'_x\approx v_x-u$<br>
+      合成速率上限：任意 $u&lt;c$ 与 $|v'|\le c$ 叠加仍有 $|v|\le c$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$v_x,v_y,v_z$</b>：物体（或光信号）在 $S$ 系中的速度分量（$\mathrm{m/s}$）；<b>$v'_x,v'_y,v'_z$</b>：在 $S'$ 系中的速度分量。<b>$u$</b>：两惯性系相对速度（沿 $+x$），与 $\gamma$ 中的 $u$ 是同一个量。<b>一定要区分"系间相对速度 $u$"和"物体速度 $v$"</b>，这是本章代数出错的头号原因。</div>
+        <div class="fe-l"><b>$1-\dfrac{uv_x}{c^2}$</b>：相对论修正分母（无量纲）。量纲检验 $\dfrac{(\mathrm{m/s})^2}{(\mathrm{m/s})^2}=1$ ✓。低速时 $uv_x/c^2\ll1$，分母 $\approx1$，退回简单相减；当两者都接近 $c$ 时分母显著变小/变大，恰好把结果"压"在 $c$ 以内。</div>
+        <div class="fe-l"><b>$\gamma$ 出现在垂直分量</b>：$y'=y$ 看似不变，但 $dt'=\gamma(dt-u\,dx/c^2)$ 变了，所以 $v'_y=dy'/dt'$ 要多除一个 $\gamma\left(1-\dfrac{uv_x}{c^2}\right)$。<b>别把垂直分量写成 $v'_y=v_y$</b>，那是坐标不是速度。</div>
+        <div class="fe-l"><b>正/逆变换的符号</b>：正变换（已知 $S$ 求 $S'$）分子是 $v_x-u$、分母是 $1-uv_x/c^2$；逆变换（已知 $S'$ 求 $S$）把 $u\to-u$、撇号互换，分子变 $v'_x+u$、分母变 $1+uv'_x/c^2$。<b>判断用哪套</b>：看已知量属于哪个系。</div>
+        <div class="fe-l"><b>$v_x=c\Rightarrow v'_x=c$</b>：$\dfrac{c-u}{1-u/c}=\dfrac{c-u}{(c-u)/c}=c$。这正是光速不变原理的数学体现——洛伦兹变换就是为了这个而设计的。任意方向的光也成立（可用垂直分量式验证合速率仍为 $c$）。</div>
+        <div class="fe-l"><b>合成不超光速</b>：用逆变换，设 $u=c(1-\varepsilon)$、$v'_x=c$ 得 $v_x=c$；设两者都小于 $c$，分母 $1+uv'_x/c^2&gt;1+uv'_x/c^2$ 的构造保证结果 $&lt;c$。<b>物理含义</b>：光速是速度上限，不能通过"在高速飞船上再加速"突破。</div>
+        <div class="fe-l"><b>适用条件</b>：惯性系、标准构型（相对运动沿 $x$）、速度指相对各自参考系测得的坐标速度；不适用于加速过程中的瞬时叠加（那时仍需对每一瞬间用此式，但系不再全局惯性）。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 已知一系中物体速度求另一系速度（正用/逆用）；② 两束光或两粒子"相向而行"，求彼此相对速度（易错：不能用 $2c$）；③ 验证光速不变与低速极限；④ 垂直分量与速度方向偏转（光行差）计算；⑤ 与第 12 章机械波多普勒公式对照的概念题。</div>
+    <div class="method">四步：<b>①</b> 画出"物体相对谁、谁相对谁"，标清 $u$ 与 $v$ 归属；<b>②</b> 判断正/逆变换；<b>③</b> 先算 $\beta=u/c$、$\gamma$，再代入分母 $1\mp uv_x/c^2$；<b>④</b> 用"结果不超过 $c$、低速退回 $v-u$"验算。若题目出现"接近光速的两物体相向运动"，一律用速度变换，绝不能简单相加。</div>
+    <div class="tip">三个坑：① 相向两物体相对速度写成 $v_1+v_2$（若接近 $c$ 必须用变换式，如 $0.9c$ 与 $-0.9c$ 的相对速度为 $\dfrac{1.8c}{1+0.81}\approx0.9945c$）；② 垂直分量漏掉 $\gamma$ 与分母；③ 正逆变换符号用反。另外别把它与<b>相对论多普勒效应</b>混淆：速度变换算"速度"，多普勒算"频率/波长"，公式不同。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 16-5（2 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>飞船以 $u=0.8c$ 相对地面沿 $+x$ 飞行，从飞船上向前发射一粒子，相对飞船速度 $v'_x=0.6c$。求地面测得的粒子速度；若改用伽利略变换会得多少？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>用逆变换：$v_x=\dfrac{v'_x+u}{1+\dfrac{uv'_x}{c^2}}=\dfrac{0.6c+0.8c}{1+0.48}=\dfrac{1.4c}{1.48}\approx0.946c$。</p>
+          <p>伽利略（错误做法）：$v_x=0.6c+0.8c=1.4c&gt;c$，违反光速不变。</p>
+          <p class="final">答案：约 $0.946c$；伽利略会给出超光速的 $1.4c$（错误）。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 2</span></div>
+        <p>两粒子各以 $0.9c$ 相向运动（在地面系中速度分别为 $+0.9c$ 与 $-0.9c$）。求其中一个粒子相对另一个粒子的速率，并说明为什么不是 $1.8c$。再验证：若其中一束是光（$v_x=-c$），结果如何？</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>取 $S'$ 为随 $+0.9c$ 粒子运动的系（$u=0.9c$），另一粒子在地面系中 $v_x=-0.9c$。用正变换：
+          $v'_x=\dfrac{v_x-u}{1-\dfrac{uv_x}{c^2}}=\dfrac{-0.9c-0.9c}{1+0.81}=\dfrac{-1.8c}{1.81}\approx-0.9945c$，速率约 $0.9945c$。</p>
+          <p>简单相加 $1.8c$ 是伽利略速度叠加，只在 $u,v\ll c$ 时成立；相对论中分母 $1-uv_x/c^2$ 把结果压到 $c$ 以内，这是<b>光速为极限速度</b>的直接体现。</p>
+          <p>若 $v_x=-c$（光）：$v'_x=\dfrac{-c-0.9c}{1+0.9}=\dfrac{-1.9c}{1.9}=-c$，仍是 $c$ ⇒ <b>光速不变</b>，与观察者运动无关。</p>
+          <p class="final">答案：相对速率约 $0.9945c$；不是 $1.8c$（分母修正）；光速情形仍为 $c$。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16-6 -->
+  <div class="kp" id="kp16-6">
+    <h3><span class="no">考点 16-6</span> 相对论的质量、动量与能量（质能关系）</h3>
+    <div class="easy"><b class="lead">一句话讲明白：</b>为了让动量守恒和能量守恒在洛伦兹变换下仍成立，动力学也得改写：质量随速度变大 $m=\gamma m_0$，动量 $\vec p=\gamma m_0\vec v$，总能量 $E=mc^2$，静止时也有能量 $E_0=m_0c^2$，动能变成 $E_k=(\gamma-1)m_0c^2$。于是质量和能量成了同一件事的两种记账方式——<b>$\Delta E=\Delta m\,c^2$</b>。</div>
+
+    <div class="deep"><span class="dt">为什么质量必须变，以及 $E=mc^2$ 的来龙去脉</span>
+      若坚持 $\vec p=m_0\vec v$，碰撞中的动量守恒在洛伦兹变换下不再成立（经典动量不是四维矢量的空间分量）。要求守恒律形式不变，只能把动量改成 $\vec p=\dfrac{m_0\vec v}{\sqrt{1-v^2/c^2}}=\gamma m_0\vec v$，等价于定义<b>相对论质量</b> $m=\gamma m_0$。<br>
+      动力学基本方程随之改为 $\vec F=\dfrac{d\vec p}{dt}=\dfrac{d}{dt}\left(\dfrac{m_0\vec v}{\sqrt{1-v^2/c^2}}\right)$。<b>注意 $\vec F\ne m\vec a$ 了</b>：同样大小的力，速度越接近 $c$ 越难再加速（$\gamma$ 急剧增大），这就是有静止质量物体达不到光速的动力学原因。<br>
+      <b>动能与总能量</b>：仍用动能定理 $E_k=\int\vec F\cdot d\vec s=\int v\,dp$，代入 $\vec p$ 积分得 $E_k=mc^2-m_0c^2=(\gamma-1)m_0c^2$。爱因斯坦把 $mc^2$ 解释为<b>总能量</b> $E$，剩下的 $m_0c^2$ 就是<b>静止能量</b> $E_0$：<b>即使物体不动，仅因其有质量就蕴含巨大能量</b>。低速展开 $\gamma\approx1+\frac12\beta^2$ ⇒ $E_k\approx\frac12m_0v^2$，回到牛顿动能 ✓。<br>
+      <b>能量-动量关系</b>：由 $E=\gamma m_0c^2$ 与 $p=\gamma m_0v$ 消去 $v$ 得 $E^2=E_0^2+p^2c^2=m_0^2c^4+p^2c^2$。对<b>光子</b>（$m_0=0$）得 $E=pc$ ⇒ $p=E/c=h\nu/c=h/\lambda$，光子有动量却无静止质量，这正是光压、康普顿效应的基础（衔接第 17 章）。<br>
+      <b>质能关系的实验含义</b>：核反应中质量亏损 $\Delta m$ 释放能量 $\Delta E=\Delta m c^2$；常用换算 $1\ \mathrm u=1.6605\times10^{-27}\ \mathrm{kg}\leftrightarrow931.5\ \mathrm{MeV}/c^2$，$1\ \mathrm{MeV}=1.602\times10^{-13}\ \mathrm J$。因为 $c^2\approx9\times10^{16}\ \mathrm{m^2/s^2}$，极小的质量亏损对应巨大能量（核电站、太阳发光、粒子对产生与湮灭）。
+    </div>
+
+    <div class="formula"><span class="ft">核心公式</span>
+      相对论质量 $m=\gamma m_0=\dfrac{m_0}{\sqrt{1-v^2/c^2}}$，$\gamma=\dfrac{1}{\sqrt{1-v^2/c^2}}$<br>
+      动量 $\vec p=m\vec v=\gamma m_0\vec v$；动力学方程 $\vec F=\dfrac{d\vec p}{dt}=\dfrac{d}{dt}\left(\dfrac{m_0\vec v}{\sqrt{1-v^2/c^2}}\right)$<br>
+      总能量 $E=mc^2=\gamma m_0c^2$；静止能量 $E_0=m_0c^2$；动能 $E_k=E-E_0=(\gamma-1)m_0c^2$<br>
+      能量-动量关系 $E^2=E_0^2+p^2c^2=m_0^2c^4+p^2c^2$；光子 $m_0=0$ ⇒ $E=pc=h\nu$，$p=h/\lambda$<br>
+      质能关系 $\Delta E=\Delta m\,c^2$；换算 $1\ \mathrm u\leftrightarrow931.5\ \mathrm{MeV}/c^2$，$1\ \mathrm{MeV}=1.602\times10^{-13}\ \mathrm J$<br>
+      低速极限 $E_k\approx\dfrac12m_0v^2$，$m\approx m_0$
+      <div class="fexp"><span class="fe-t">🔍 公式详解（逐符号）</span>
+        <div class="fe-l"><b>$m_0$</b>：<b>静止质量</b>（kg），物体在自身静止系中测得的质量，是<b>洛伦兹不变量</b>（不随参考系变）。<b>$m$</b>：<b>相对论质量</b>（kg），$m=\gamma m_0\ge m_0$，随速度增大。现代教材更倾向只用 $m_0$ 并把 $\gamma$ 写进 $p,E$ 里，但考研/期末常仍用 $m=\gamma m_0$，两种写法等价。</div>
+        <div class="fe-l"><b>$\gamma$ 里的 $v$</b>：<b>注意</b>这里 $\gamma=1/\sqrt{1-v^2/c^2}$ 用的是<b>物体相对该参考系的速度 $v$</b>，而考点 16-2~16-5 里的 $\gamma$ 用的是<b>两惯性系相对速度 $u$</b>。同一个符号、同一个函数形式，但物理对象不同，看题时先分清。</div>
+        <div class="fe-l"><b>$\vec p=\gamma m_0\vec v$</b>：动量（$\mathrm{kg\cdot m/s}$）。低速时 $\gamma\to1$ 退回 $m_0\vec v$；$v\to c$ 时 $p\to\infty$，说明把有质量物体加速到 $c$ 需要无穷大动量/能量。</div>
+        <div class="fe-l"><b>$\vec F=d\vec p/dt$</b>：相对论动力学基本方程（N）。<b>它不再等于 $m\vec a$</b>：因为 $m$ 本身随 $v$ 变，$d\vec p/dt$ 展开后含 $\gamma^3$ 等因子，力与加速度不再简单正比，且一般<b>不同向</b>。判断题常考"$\vec F=m\vec a$ 是否仍成立"（答：不成立）。</div>
+        <div class="fe-l"><b>$E,\ E_0,\ E_k$</b>：总能量、静止能量、动能（J 或 $\mathrm{eV}$/$\mathrm{MeV}$）。$E_k=E-E_0$ 是"总能量减去静止就有的那份"，不再是 $\frac12m_0v^2$。量纲检验 $m_0c^2=\mathrm{kg\cdot(m/s)^2}=\mathrm J$ ✓。低速展开 $\gamma\approx1+\frac12\frac{v^2}{c^2}$ ⇒ $E_k\approx\frac12m_0v^2$，与牛顿力学自洽。</div>
+        <div class="fe-l"><b>$E^2=m_0^2c^4+p^2c^2$</b>：<b>能量-动量关系</b>，最重要的用途是处理<b>无静止质量粒子</b>。$m_0=0$ ⇒ $E=pc$；结合量子关系 $E=h\nu$ 得 $p=h\nu/c=h/\lambda$（光子动量）。也可用来由 $E,p$ 反求静止质量 $m_0=\dfrac{1}{c^2}\sqrt{E^2-p^2c^2}$。</div>
+        <div class="fe-l"><b>$\Delta E=\Delta m c^2$</b>：$\Delta m$ 为质量亏损（kg，反应前后静止质量之差），$\Delta E$ 为释放/吸收的能量（J）。$c^2\approx8.99\times10^{16}\ \mathrm{m^2/s^2}$ 是巨大的换算系数：亏损 $1\ \mathrm g$ 对应约 $9\times10^{13}\ \mathrm J$。<b>换算技巧</b>：用 $1\ \mathrm u=931.5\ \mathrm{MeV}/c^2$ 时，$\Delta E(\mathrm{MeV})=\Delta m(\mathrm u)\times931.5$，无需再乘 $c^2$。</div>
+        <div class="fe-l"><b>适用条件与守恒律</b>：孤立系统的<b>总能量与总动量守恒</b>在相对论中仍成立（且合并为四维动量守恒），但<b>静止质量不守恒</b>——核反应中"质量亏损"正是静止质量转化为动能/光子能量的体现。别把"质能守恒"误解成"质量守恒"。</div>
+      </div>
+    </div>
+
+    <div class="exam">① 给 $v$ 求 $m,p,E_k$（本章计算量最大的题型）；② 由动能反求速度或 $\gamma$；③ 核反应的质量亏损与释放能量（$\mathrm u\leftrightarrow\mathrm{MeV}$ 换算）；④ 光子能量、动量、光压；⑤ 概念题：$\vec F=m\vec a$ 是否成立、能否把电子加速到光速、静止质量是否守恒。</div>
+    <div class="method">计算题通用套路：<b>①</b> 先把 $v$ 化成 $\beta=v/c$，算 $\gamma$；<b>②</b> 所有量都写成 $\gamma$ 与 $m_0,c$ 的组合（$m=\gamma m_0$、$p=\gamma m_0v$、$E=\gamma m_0c^2$、$E_k=(\gamma-1)m_0c^2$）；<b>③</b> 用 $E^2=m_0^2c^4+p^2c^2$ 验算；<b>④</b> 核反应题直接 $\Delta E(\mathrm{MeV})=\Delta m(\mathrm u)\times931.5$。涉及电子/质子时常用静止能量 $m_ec^2=0.511\ \mathrm{MeV}$、$m_pc^2=938\ \mathrm{MeV}$ 简化运算。</div>
+    <div class="tip">四个易错点：① 把 $\gamma$ 里的 $v$ 与两系相对速度 $u$ 搞混；② 忘记 $E_k\ne\frac12m_0v^2$（高速时差别巨大）；③ 认为质能关系违反质量守恒（其实是静止质量可转化为能量，总能量仍守恒）；④ 光子题里给光子套 $m=\gamma m_0$ 或 $E_k=(\gamma-1)m_0c^2$（光子 $m_0=0$，只能用 $E=pc=h\nu$）。</div>
+
+    <div class="quiz">
+      <div class="q-title">📝 习题 16-6（3 题）</div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-b">基础</span><span class="qn">题 1</span></div>
+        <p>电子静止质量 $m_0=9.11\times10^{-31}\ \mathrm{kg}$，以 $v=0.8c$ 运动。求：(1) $\gamma$ 与相对论质量；(2) 动量；(3) 总能量、静止能量与动能（分别用 J 和 $\mathrm{MeV}$ 表示）。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\beta=0.8\Rightarrow\gamma=5/3\approx1.667$；$m=\gamma m_0\approx1.52\times10^{-30}\ \mathrm{kg}$。</p>
+          <p>(2) $p=\gamma m_0v=\dfrac53\times9.11\times10^{-31}\times0.8\times3\times10^8\approx3.64\times10^{-22}\ \mathrm{kg\cdot m/s}$。</p>
+          <p>(3) $E_0=m_0c^2=9.11\times10^{-31}\times9\times10^{16}=8.20\times10^{-14}\ \mathrm J=0.511\ \mathrm{MeV}$；$E=\gamma E_0=\dfrac53\times0.511\approx0.852\ \mathrm{MeV}$（$1.37\times10^{-13}\ \mathrm J$）；$E_k=(\gamma-1)E_0=\dfrac23\times0.511\approx0.341\ \mathrm{MeV}$（$5.46\times10^{-14}\ \mathrm J$）。</p>
+          <p>对比经典值 $\frac12m_0v^2=\frac12\times9.11\times10^{-31}\times(2.4\times10^8)^2=2.62\times10^{-14}\ \mathrm J=0.164\ \mathrm{MeV}$，仅为相对论动能的一半——高速下经典公式严重低估。</p>
+          <p class="final">答案：$\gamma=5/3$，$m\approx1.52\times10^{-30}$ kg，$p\approx3.64\times10^{-22}\ \mathrm{kg\cdot m/s}$；$E_0=0.511$ MeV，$E\approx0.852$ MeV，$E_k\approx0.341$ MeV。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-m">提高</span><span class="qn">题 2</span></div>
+        <p>某粒子动能为静止能量的 3 倍。求其速度、动量（用 $m_0c$ 表示），并验证能量-动量关系。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$E_k=(\gamma-1)m_0c^2=3m_0c^2\Rightarrow\gamma=4$。</p>
+          <p>$\beta=\sqrt{1-1/\gamma^2}=\sqrt{1-1/16}=\sqrt{15}/4\approx0.968$，即 $v\approx0.968c$。</p>
+          <p>$p=\gamma m_0v=4m_0\times\dfrac{\sqrt{15}}{4}c=\sqrt{15}\,m_0c\approx3.873\,m_0c$。总能量 $E=\gamma m_0c^2=4m_0c^2$。</p>
+          <p>验算：$E_0^2+p^2c^2=(m_0c^2)^2+15(m_0c^2)^2=16(m_0c^2)^2=(4m_0c^2)^2=E^2$ ✓。</p>
+          <p class="final">答案：$v\approx0.968c$，$p=\sqrt{15}\,m_0c$，能量动量关系成立。</p>
+        </div></details>
+      </div>
+      <div class="qitem">
+        <div class="qh"><span class="lv lv-h">综合</span><span class="qn">题 3</span></div>
+        <p>某核反应前后静止质量亏损 $\Delta m=0.020\ \mathrm u$。求释放的能量（$\mathrm{MeV}$ 与 J）；若这些能量全部变成一个 $\lambda=500\ \mathrm{nm}$ 光子的能量，需要多少个这样的光子？已知 $h=6.626\times10^{-34}\ \mathrm{J\cdot s}$。</p>
+        <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\Delta E=\Delta m\times931.5\ \mathrm{MeV}=0.020\times931.5=18.63\ \mathrm{MeV}$。</p>
+          <p>换算成 J：$18.63\times1.602\times10^{-13}\approx2.98\times10^{-12}\ \mathrm J$。（也可直接 $\Delta m\,c^2=0.020\times1.6605\times10^{-27}\times9\times10^{16}\approx2.99\times10^{-12}\ \mathrm J$ ✓）</p>
+          <p>单个光子能量 $E_\gamma=\dfrac{hc}{\lambda}=\dfrac{6.626\times10^{-34}\times3\times10^8}{5.0\times10^{-7}}\approx3.98\times10^{-19}\ \mathrm J\approx2.48\ \mathrm{eV}$。</p>
+          <p>光子数 $N=\dfrac{\Delta E}{E_\gamma}=\dfrac{2.98\times10^{-12}}{3.98\times10^{-19}}\approx7.5\times10^{6}$ 个。</p>
+          <p class="why">一个小小的 $0.02\ \mathrm u$ 质量亏损就足以放出约 750 万个可见光光子——这就是 $c^2$ 这个巨大换算系数的直观含义。</p>
+          <p class="final">答案：$18.63\ \mathrm{MeV}\approx2.98\times10^{-12}\ \mathrm J$；约 $7.5\times10^6$ 个 $500$ nm 光子。</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章末自测 16 -->
+  <div class="selftest">
+    <h3>✅ 第 16 章 章末自测（4 题）</h3>
+    <p class="st-note">把洛伦兹变换、钟慢尺缩、速度变换、质能关系串成一条线，重点练"谁是原时/原长、正逆变换用哪套"。</p>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 1</span></div>
+      <p>$S'$ 相对 $S$ 以 $u=0.6c$ 沿 $+x$ 运动。$S$ 中两事件同时发生、相距 $\Delta x=3.0\times10^8\ \mathrm m$（事件 2 在前方）。(1) 求 $S'$ 中两事件的时间差与先后；(2) 求 $\Delta x'$；(3) 这两事件能否有因果联系？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $\gamma=1.25$，$\Delta t'=\gamma(0-u\Delta x/c^2)=-1.25\times\dfrac{0.6c\times3.0\times10^8}{c^2}=-1.25\times0.6=-0.75\ \mathrm s$。$\Delta t'&lt;0$ ⇒ <b>前方事件 2 先发生</b>，早 $0.75$ s。</p>
+          <p>(2) $\Delta x'=\gamma\Delta x=1.25\times3.0\times10^8=3.75\times10^8\ \mathrm m$。</p>
+          <p>(3) $S$ 中 $\Delta t=0,\ \Delta x=3.0\times10^8\ \mathrm m&gt;c\Delta t=0$ ⇒ <b>类空间隔，无因果联系</b>，故时序可随参考系改变（这也正是 $\Delta t'$ 变号不违反因果律的原因）。</p>
+          <p class="final">答案：$\Delta t'=-0.75$ s（前方先发生）；$\Delta x'=3.75\times10^8$ m；类空间隔、无因果联系。</p>
+        </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-m">提高</span><span class="qn">自测 2</span></div>
+      <p>一根静止长 $L_0=1.0\ \mathrm m$ 的杆沿其长度方向以 $u=0.8c$ 飞过，同时杆上一只钟走过 $\Delta t_0=1.0\ \mathrm s$。求地面测得杆长与这段时间；并求地面看到杆通过某固定点所需的时间。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>$\gamma=5/3$。杆长 $L=L_0/\gamma=0.60\ \mathrm m$；地面测得时间 $\Delta t=\gamma\Delta t_0=1.67\ \mathrm s$。</p>
+          <p>杆通过固定点：地面系中杆以 $u=0.8c$ 运动、长度 $L=0.60\ \mathrm m$，故 $\Delta t_{通过}=\dfrac{L}{u}=\dfrac{0.60}{0.8\times3\times10^8}=2.5\times10^{-9}\ \mathrm s$。</p>
+          <p>也可在杆静止系算：固定点以 $0.8c$ 掠过长度 $L_0=1.0\ \mathrm m$，用时 $\dfrac{1.0}{0.8c}=4.17\times10^{-9}\ \mathrm s$ 为<b>原时</b>（该系中前后两事件同地吗？不，是"点经过杆头"与"点经过杆尾"，在杆系中<b>不同地</b>，故不是原时）。这里用地面系直接算最稳妥。</p>
+          <p class="why">后一问专门检验"原时必须是同地两事件"——很多同学会误把杆系的时间当原时再乘 $\gamma$，得到错误的两倍修正。</p>
+          <p class="final">答案：$L=0.60$ m，$\Delta t=1.67$ s；通过固定点约 $2.5\times10^{-9}$ s。</p>
+        </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 3</span></div>
+      <p>两艘飞船各以 $0.8c$ 相对地面沿相反方向飞行。求一艘相对另一艘的速率；若其中一艘向前发出光信号，另一艘测得该光信号的速度是多少？</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>取 $S'$ 随 $+0.8c$ 飞船运动（$u=0.8c$），另一飞船在地面系 $v_x=-0.8c$：$v'_x=\dfrac{-0.8c-0.8c}{1+0.64}=\dfrac{-1.6c}{1.64}\approx-0.976c$，速率约 $0.976c$（伽利略会错给 $1.6c$）。</p>
+          <p>光信号在地面系 $v_x=-c$：$v'_x=\dfrac{-c-0.8c}{1+0.8}=\dfrac{-1.8c}{1.8}=-c$，即 <b>$c$，与观察者运动无关</b>（光速不变原理）。</p>
+          <p class="final">答案：相对速率约 $0.976c$；光信号仍为 $c$。</p>
+        </div></details>
+    </div>
+
+    <div class="qitem"><div class="qh"><span class="lv lv-h">综合</span><span class="qn">自测 4</span></div>
+      <p>质子静止能量 $m_0c^2=938\ \mathrm{MeV}$。把它加速到动能 $E_k=3752\ \mathrm{MeV}$（即 $4$ 倍静止能量）。求：(1) $\gamma$ 与速度 $\beta$；(2) 动量 $pc$（用 $\mathrm{MeV}$ 表示）；(3) 说明为什么继续加速越来越困难。</p>
+      <details class="answer"><summary>查看答案与解析</summary><div class="ans-body">
+          <p>(1) $E_k=(\gamma-1)m_0c^2=4m_0c^2\Rightarrow\gamma=5$；$\beta=\sqrt{1-1/25}=\sqrt{24}/5\approx0.980$，即 $v\approx0.980c$。</p>
+          <p>(2) 总能量 $E=E_k+m_0c^2=5\times938=4690\ \mathrm{MeV}$。由 $E^2=E_0^2+p^2c^2$：$(pc)^2=E^2-E_0^2=(25-1)\times938^2=24\times938^2$，故 $pc=938\sqrt{24}\approx4.90\times938\approx4594\ \mathrm{MeV}$（也可由 $p=\gamma m_0v$ 得 $pc=\gamma\beta m_0c^2=5\times0.980\times938\approx4594\ \mathrm{MeV}$ ✓）。</p>
+          <p>(3) $\gamma=1/\sqrt{1-\beta^2}$ 随 $\beta\to1$ 急剧发散：$v$ 从 $0.98c$ 再提到 $0.99c$，$\gamma$ 从 $5$ 涨到 $7.09$，所需动能接近翻倍；而 $v\to c$ 需 $\gamma\to\infty$、能量无穷大。且 $\vec F=d\vec p/dt$ 不再等于 $m\vec a$，同样的力产生的加速度越来越小 ⇒ <b>有静止质量的物体无法达到光速</b>。</p>
+          <p class="final">答案：$\gamma=5$，$\beta\approx0.980$；$pc\approx4594\ \mathrm{MeV}$；$\gamma$ 发散使进一步加速所需能量趋于无穷。</p>
+        </div></details>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= 公式速查 ======================= -->
 <section class="chapter" id="summary">
   <div class="chap-head"><div class="chap-badge b1">∑</div><h2>全章公式速查表</h2></div>
@@ -2752,6 +3214,20 @@
       <tr><td>旋光</td><td>$\varphi=\alpha l$；溶液 $\varphi=[\alpha]Cl$；微观 $\varphi=\dfrac{\pi l}{\lambda}(n_L-n_R)$；旋光色散 $\alpha\propto1/\lambda^2$</td></tr>
     </table>
 
+    <h3>第 16 章 · 狭义相对论</h3>
+    <table class="sumtable">
+      <tr><th>主题</th><th>公式 / 结论</th></tr>
+      <tr><td>经典时空观</td><td>伽利略变换 $x'=x-ut,\ t'=t$；$v'_x=v_x-u$，$a'=a$；迈克耳孙-莫雷预期条纹数 $N=\dfrac{2Lv^2}{\lambda c^2}$，实测为 0</td></tr>
+      <tr><td>两条原理</td><td>相对性原理（一切惯性系中物理定律形式相同）+ 光速不变原理（$c$ 与光源/观察者运动无关）</td></tr>
+      <tr><td>洛伦兹变换</td><td>$\gamma=\dfrac{1}{\sqrt{1-\beta^2}},\ \beta=\dfrac{u}{c}$；$x'=\gamma(x-ut),\ t'=\gamma\left(t-\dfrac{ux}{c^2}\right)$；逆变换 $x=\gamma(x'+ut'),\ t=\gamma\left(t'+\dfrac{ux'}{c^2}\right)$</td></tr>
+      <tr><td>间隔不变</td><td>$c^2\Delta t^2-\Delta x^2=$ 不变量；$\Delta t'=\gamma\left(\Delta t-\dfrac{u\Delta x}{c^2}\right)$，$\Delta x'=\gamma(\Delta x-u\Delta t)$</td></tr>
+      <tr><td>同时相对</td><td>$S$ 中同时异地 ⇒ $\Delta t'=-\dfrac{\gamma u\Delta x}{c^2}\ne0$；$u&gt;0,\Delta x&gt;0$ 时前方事件先发生；同地同时绝对；因果事件时序不变</td></tr>
+      <tr><td>钟慢 / 尺缩</td><td>$\Delta t=\gamma\Delta t_0$（原时最短）；$L=\dfrac{L_0}{\gamma}=L_0\sqrt{1-\beta^2}$（原长最长，仅沿运动方向）；$y'=y,z'=z$</td></tr>
+      <tr><td>速度变换</td><td>$v'_x=\dfrac{v_x-u}{1-uv_x/c^2}$，$v'_y=\dfrac{v_y}{\gamma(1-uv_x/c^2)}$；逆 $v_x=\dfrac{v'_x+u}{1+uv'_x/c^2}$；$v_x=c\Rightarrow v'_x=c$</td></tr>
+      <tr><td>相对论动力学</td><td>$m=\gamma m_0$，$\vec p=\gamma m_0\vec v$，$\vec F=\dfrac{d\vec p}{dt}$；$E=\gamma m_0c^2$，$E_0=m_0c^2$，$E_k=(\gamma-1)m_0c^2$</td></tr>
+      <tr><td>质能关系</td><td>$E^2=m_0^2c^4+p^2c^2$；光子 $m_0=0\Rightarrow E=pc=h\nu,\ p=h/\lambda$；$\Delta E=\Delta m c^2$，$1\ \mathrm u\leftrightarrow931.5\ \mathrm{MeV}/c^2$</td></tr>
+    </table>
+
     <div class="tip" style="margin-top:16px">全书最容易混的一组：<b>干涉明纹 $\delta=k\lambda$</b> ⇔ <b>衍射暗纹 $a\sin\varphi=k\lambda$</b>；<b>光栅主极大 $d\sin\varphi=k\lambda$</b> 与 <b>单缝暗纹 $a\sin\varphi=k'\lambda$</b> 相撞 ⇒ 缺级 $k=(d/a)k'$。把"谁在加强、谁在抵消"想清楚，就不会记反。</div>
   </div>
 </section>
@@ -2760,7 +3236,7 @@
 
 <button class="backtop" id="backtop" title="回到顶部">↑</button>
 <footer>
-  依据高等教育出版社《大学物理学（第二版）》下册第 11–15 章整理 · 仅供学习参考，公式与数据请以教材为准<br>
+  依据高等教育出版社《大学物理学（第二版）》下册第 11–16 章整理 · 仅供学习参考，公式与数据请以教材为准<br>
   MorGlory 的电子笔记 · <a href="index.html" style="color:var(--brand)">返回首页</a>
 </footer>
 
